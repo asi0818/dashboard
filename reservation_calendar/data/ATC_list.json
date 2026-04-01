@@ -1,0 +1,270 @@
+{
+    "schema": "AQup_ATC_PHRASEOLOGY_V2_ROLE_SPLIT",
+    "meta": {
+        "title": "ATC Phraseology - Role Split (Pilot / ATC)",
+        "language": "en",
+        "voice_hint": "en-US",
+        "version": "2.3.0",
+        "design_note": "Standard Call Structure: Pilot=[FACILITY]+[CALLSIGN], ATC=[CALLSIGN]+[FACILITY]"
+    },
+    "roles": [
+        {
+            "id": "pilot_request",
+            "name": "Pilot Request"
+        },
+        {
+            "id": "pilot_report",
+            "name": "Pilot Report"
+        },
+        {
+            "id": "atc_clearance",
+            "name": "ATC Clearance"
+        },
+        {
+            "id": "atc_instruction",
+            "name": "ATC Instruction"
+        },
+        {
+            "id": "atc_information",
+            "name": "ATC Information"
+        }
+    ],
+    "facilities": [
+        {
+            "name": "Ground",
+            "categories": [
+                {
+                    "name": "Pushback & Startup",
+                    "items": [
+                        {
+                            "role": "pilot_request",
+                            "phrase": "[FACILITY], [CALLSIGN], Request pushback and startup",
+                            "meaning": "The pilot requests permission to push back from the stand and start the engines.",
+                            "readback_required": false
+                        },
+                        {
+                            "role": "atc_clearance",
+                            "phrase": "[CALLSIGN], [FACILITY], Pushback and startup approved",
+                            "meaning": "ATC grants permission for pushback and engine start.",
+                            "readback_required": false,
+                            "pilot_readback_template": "Pushback and startup approved, [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Pushback approved, face [DIRECTION]",
+                            "meaning": "ATC instructs the aircraft to push back and position the nose toward a specified direction.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Pushback approved, facing [DIRECTION], [CALLSIGN]"
+                        },
+                        {
+                            "role": "pilot_report",
+                            "phrase": "[FACILITY], [CALLSIGN], Ready for taxi",
+                            "meaning": "The pilot reports that engine start is complete and the aircraft is ready to taxi.",
+                            "readback_required": false
+                        }
+                    ]
+                },
+                {
+                    "name": "Taxi",
+                    "items": [
+                        {
+                            "role": "pilot_request",
+                            "phrase": "[FACILITY], [CALLSIGN], Request taxi to active runway",
+                            "meaning": "The pilot requests taxi clearance to the runway in use.",
+                            "readback_required": false
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Taxi to holding point Runway [RWY] via [ROUTE]",
+                            "meaning": "ATC instructs the aircraft to taxi to the runway holding point using a specified taxi route.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Taxi to holding point Runway [RWY] via [ROUTE], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Hold position",
+                            "meaning": "ATC instructs the aircraft to stop and remain at its present position.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Holding position, [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Hold short of Runway [RWY]",
+                            "meaning": "ATC instructs the aircraft to stop before entering or crossing the specified runway.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Hold short of Runway [RWY], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_clearance",
+                            "phrase": "[CALLSIGN], [FACILITY], Cross Runway [RWY]",
+                            "meaning": "ATC clears the aircraft to cross the specified runway.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Cross Runway [RWY], [CALLSIGN]"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Tower",
+            "categories": [
+                {
+                    "name": "Takeoff",
+                    "items": [
+                        {
+                            "role": "pilot_report",
+                            "phrase": "[FACILITY], [CALLSIGN], Ready for departure",
+                            "meaning": "The pilot reports readiness for takeoff while holding short of the runway.",
+                            "readback_required": false
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Runway [RWY] line up and wait",
+                            "meaning": "ATC instructs the aircraft to enter the runway, align with the centerline, and wait.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Line up and wait Runway [RWY], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_clearance",
+                            "phrase": "[CALLSIGN], [FACILITY], Cleared for take-off Runway [RWY]",
+                            "meaning": "ATC authorizes the aircraft to take off from the specified runway.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Cleared for take-off Runway [RWY], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Cancel take-off",
+                            "meaning": "ATC cancels the previously issued takeoff clearance.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Cancel take-off, holding, [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Stop immediately",
+                            "meaning": "ATC instructs the aircraft to stop immediately due to an urgent safety reason.",
+                            "readback_required": false,
+                            "pilot_readback_template": "Stopping, [CALLSIGN]"
+                        }
+                    ]
+                },
+                {
+                    "name": "Landing",
+                    "items": [
+                        {
+                            "role": "pilot_report",
+                            "phrase": "[FACILITY], [CALLSIGN], Final",
+                            "meaning": "The pilot reports that the aircraft is on final approach.",
+                            "readback_required": false
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Continue approach",
+                            "meaning": "ATC instructs the aircraft to continue the approach; this is not a landing clearance.",
+                            "readback_required": false,
+                            "pilot_readback_template": "Continuing approach, [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_clearance",
+                            "phrase": "[CALLSIGN], [FACILITY], Cleared to land Runway [RWY]",
+                            "meaning": "ATC authorizes the aircraft to land on the specified runway.",
+                            "readback_required": false,
+                            "pilot_readback_template": "Cleared to land Runway [RWY], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Go around",
+                            "meaning": "ATC instructs the aircraft to discontinue the landing and execute a go-around.",
+                            "readback_required": false,
+                            "pilot_readback_template": "Going around, [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_information",
+                            "phrase": "[CALLSIGN], [FACILITY], Wind [DIR] at [SPEED], gust [GUST]",
+                            "meaning": "ATC provides current wind direction, speed, and gust information.",
+                            "readback_required": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Approach",
+            "categories": [
+                {
+                    "name": "Arrival",
+                    "items": [
+                        {
+                            "role": "pilot_request",
+                            "phrase": "[FACILITY], [CALLSIGN], Request approach clearance",
+                            "meaning": "The pilot requests clearance for an instrument or visual approach.",
+                            "readback_required": false
+                        },
+                        {
+                            "role": "pilot_report",
+                            "phrase": "[FACILITY], [CALLSIGN], with information [ATIS]",
+                            "meaning": "The pilot reports having received the current ATIS information.",
+                            "readback_required": false
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Turn [LEFT/RIGHT] heading [HDG]",
+                            "meaning": "ATC instructs the aircraft to turn to a specified heading for radar vectoring.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Turning [LEFT/RIGHT] heading [HDG], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_instruction",
+                            "phrase": "[CALLSIGN], [FACILITY], Descend and maintain [ALT]",
+                            "meaning": "ATC instructs the aircraft to descend to and maintain a specified altitude.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Descending and maintaining [ALT], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_clearance",
+                            "phrase": "[CALLSIGN], [FACILITY], Cleared ILS Runway [RWY] approach",
+                            "meaning": "ATC authorizes the aircraft to conduct an ILS approach to the specified runway.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Cleared ILS Runway [RWY] approach, [CALLSIGN]"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ACC",
+            "categories": [
+                {
+                    "name": "Enroute",
+                    "items": [
+                        {
+                            "role": "pilot_request",
+                            "phrase": "[FACILITY], [CALLSIGN], Request level change to [ALT]",
+                            "meaning": "The pilot requests a change in cruising altitude.",
+                            "readback_required": false
+                        },
+                        {
+                            "role": "atc_clearance",
+                            "phrase": "[CALLSIGN], [FACILITY], Climb and maintain [ALT]",
+                            "meaning": "ATC authorizes the aircraft to climb to and maintain a specified altitude.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Climb and maintain [ALT], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_clearance",
+                            "phrase": "[CALLSIGN], [FACILITY], Descend and maintain [ALT]",
+                            "meaning": "ATC authorizes the aircraft to descend to and maintain a specified altitude.",
+                            "readback_required": true,
+                            "pilot_readback_template": "Descend and maintain [ALT], [CALLSIGN]"
+                        },
+                        {
+                            "role": "atc_information",
+                            "phrase": "[CALLSIGN], [FACILITY], Traffic [clock], [distance], [direction], [altitude]",
+                            "meaning": "ATC provides traffic information relative to the aircraft’s position.",
+                            "readback_required": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

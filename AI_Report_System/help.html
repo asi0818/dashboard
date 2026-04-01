@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>도움말/원칙 · Help & Principles</title>
+    <meta name="description" content="AI 오해 차단 및 공정문화 원칙 안내: AI 역할과 한계, 사실/추정/의견 분리, 개인정보/기밀 보호, 결정은 사람, 기록과 설명 가능성" />
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --panel: #111522;
+            --panel2: #0f1320;
+            --text: #e9ecf1;
+            --muted: #b9c0cc;
+            --border: rgba(255, 255, 255, 0.10);
+            --accent: #7aa2ff;
+            --accent2: #7cf0c7;
+            --warn: #ffd57a;
+            --bad: #ff7a7a;
+            --good: #77ffb1;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --radius2: 22px;
+            --max: 1120px;
+            --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f6f7fb;
+                --panel: #ffffff;
+                --panel2: #ffffff;
+                --text: #0f172a;
+                --muted: #475569;
+                --border: rgba(2, 6, 23, 0.10);
+                --accent: #2f6bff;
+                --accent2: #0fb981;
+                --warn: #b45309;
+                --bad: #b91c1c;
+                --good: #0f9b67;
+                --shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            background: radial-gradient(1200px 600px at 20% -10%, rgba(122, 162, 255, 0.18), transparent 60%),
+                radial-gradient(1000px 500px at 90% 0%, rgba(124, 240, 199, 0.14), transparent 55%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: color-mix(in srgb, var(--bg) 82%, transparent);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo:after {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 45%);
+            transform: rotate(25deg);
+        }
+
+        .brand .title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand .title strong {
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .brand .title span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .navlink {
+            padding: 8px 10px;
+            border-radius: 10px;
+            color: var(--muted);
+            border: 1px solid transparent;
+        }
+
+        .navlink:hover {
+            color: var(--text);
+            border-color: var(--border);
+            background: color-mix(in srgb, var(--panel) 65%, transparent);
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        button {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.08s ease, background 0.15s ease, filter 0.15s ease;
+            background: transparent;
+            color: var(--text);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:hover {
+            background: color-mix(in srgb, var(--panel) 60%, transparent);
+        }
+
+        .btnPrimary {
+            background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent2) 55%, var(--accent)));
+            color: #081018;
+            font-weight: 800;
+            border-color: transparent;
+        }
+
+        .btnPrimary:hover {
+            filter: brightness(1.03);
+        }
+
+        .btnGhost {
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .btnGhost:hover {
+            color: var(--text);
+        }
+
+        .banner {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(90deg,
+                    color-mix(in srgb, var(--panel) 90%, transparent),
+                    color-mix(in srgb, var(--panel2) 90%, transparent));
+        }
+
+        .bannerInner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel) 75%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .bannerText {
+            font-size: 13px;
+            color: var(--text);
+            opacity: 0.95;
+            max-width: 760px;
+        }
+
+        .bannerText strong {
+            color: var(--accent2);
+            font-weight: 800;
+        }
+
+        main {
+            padding: 18px 0 44px;
+        }
+
+        .pageTitle {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .pageTitle h1 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .pageTitle p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            max-width: 760px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        @media (max-width: 980px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand {
+                min-width: auto;
+            }
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel) 85%, transparent);
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .sectionHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sectionHeader h2 {
+            margin: 0;
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 80%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .bullets {
+            margin: 10px 0 0;
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .bullets li {
+            margin: 6px 0;
+        }
+
+        .bullets b {
+            color: var(--text);
+        }
+
+        .callout {
+            margin-top: 12px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px 12px;
+            background: color-mix(in srgb, var(--warn) 12%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .callout b {
+            color: var(--text);
+        }
+
+        .check {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 12px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 85%, transparent);
+            margin-top: 12px;
+        }
+
+        .check input {
+            margin-top: 3px;
+        }
+
+        .check b {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .check p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+            padding: 10px 10px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 85%, transparent);
+            color: var(--text);
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+        }
+
+        footer {
+            padding: 18px 0 28px;
+            color: var(--muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+            background: color-mix(in srgb, var(--bg) 85%, transparent);
+            margin-top: 18px;
+        }
+
+        /* Modal */
+        .modalBack {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 80;
+            padding: 20px;
+        }
+
+        .modal {
+            width: min(820px, 96vw);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: color-mix(in srgb, var(--panel) 92%, transparent);
+            box-shadow: var(--shadow);
+            padding: 14px;
+        }
+
+        .modalHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .modalHeader b {
+            font-size: 14px;
+        }
+
+        .modalBody {
+            color: var(--muted);
+            font-size: 13px;
+            white-space: pre-wrap;
+            max-height: 62vh;
+            overflow: auto;
+            padding-right: 6px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 90;
+            min-width: 260px;
+            max-width: 520px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--panel) 92%, transparent);
+            box-shadow: var(--shadow);
+            padding: 12px 12px;
+            display: none;
+        }
+
+        .toast strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .toast p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="topbar">
+                <div class="brand">
+                    <div class="logo" aria-hidden="true"></div>
+                    <div class="title">
+                        <strong>공정문화 대화형 안전보고 데모</strong>
+                        <span>Page 6 · 도움말/원칙 (Help & Principles)</span>
+                    </div>
+                </div>
+
+                <nav aria-label="주요 메뉴">
+                    <a class="navlink" href="index.html">홈</a>
+                    <a class="navlink" href="report.html">보고하기</a>
+                    <a class="navlink" href="draft.html">초안 결과</a>
+                    <a class="navlink" href="submitted.html">제출 완료</a>
+                    <a class="navlink" href="review.html">심의 대시보드</a>
+                </nav>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+                    <button class="btnGhost" id="btnShowPolicy" type="button">📌 정책 문구</button>
+                    <button class="btnGhost" id="btnCopyAll" type="button">📋 전체 복사</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="banner" role="note" aria-label="화면 목적">
+            <div class="container">
+                <div class="bannerInner">
+                    <span class="pill">4.12 화면 목적</span>
+                    <div class="bannerText">
+                        이 화면은 <strong>‘AI 오해’를 차단</strong>하고, <strong>공정문화 원칙</strong>을 선명히 하기 위해 제공됩니다.
+                        사용자는 아래 원칙을 이해한 상태에서 보고/심의 프로세스를 진행해야 합니다.
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btnGhost" id="btnFAQ" type="button">FAQ</button>
+                        <button class="btnGhost" id="btnPrint" type="button">🖨️ 인쇄</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="pageTitle">
+                <div>
+                    <h1>도움말/원칙 (Help & Principles)</h1>
+                    <p>
+                        공정문화 시스템에서 AI는 “초안 생성/근거 연결/일관성 점검”을 지원하지만,
+                        <b>최종 판단(처벌/비처벌/조치 결정)은 사람(심의기구)</b>이 수행합니다.
+                        아래 원칙은 보고자/분석자/심의자 모두에게 동일하게 적용됩니다.
+                    </p>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <span class="chip">No citation, no claim</span>
+                    <span class="chip">사실·추정·의견 분리</span>
+                </div>
+            </div>
+
+            <section class="grid" aria-label="필수 섹션">
+                <!-- 1) AI 역할과 한계 -->
+                <article class="card" id="sec-ai">
+                    <div class="sectionHeader">
+                        <h2>1) AI의 역할과 한계</h2>
+                        <span class="chip">오해 방지</span>
+                    </div>
+                    <ul class="bullets">
+                        <li><b>역할</b>: 음성 전사 기반 입력을 구조화하여 <b>초안(후보)</b>을 만들고, 주장–근거 연결(문서/기록)을 돕습니다.</li>
+                        <li><b>역할</b>: 불확실 항목(누락/모호/근거 부족)을 자동 탐지하여 <b>추가 확인 질문</b>을 제안합니다.</li>
+                        <li><b>한계</b>: AI는 실제 사실을 “확정”하지 못하며, 기록/증거 없이 결론을 보장할 수 없습니다.</li>
+                        <li><b>한계</b>: 전사 오류, 편향, 데이터 누락에 취약할 수 있으므로, <b>인간 검토</b>가 필수입니다.</li>
+                        <li><b>원칙</b>: <b>AI 출력은 ‘권고/후보’</b>이며, 판단의 책임 주체가 아닙니다.</li>
+                    </ul>
+                    <div class="callout">
+                        <b>핵심 문장</b><br />
+                        AI는 “결론”이 아니라 “검토 가능한 초안”을 만들며, 최종 판단의 책임은 AI가 아닌 사람에게 있습니다.
+                    </div>
+                </article>
+
+                <!-- 2) 사실/추정/의견 분리 기준 -->
+                <article class="card" id="sec-sep">
+                    <div class="sectionHeader">
+                        <h2>2) 사실/추정/의견 분리 기준</h2>
+                        <span class="chip">일관성</span>
+                    </div>
+                    <ul class="bullets">
+                        <li><b>사실(Fact)</b>: 로그/기록/측정값/확정 진술 등으로 <b>검증 가능한 항목</b> (예: 15:32, 118.100, ATC 기록 존재).</li>
+                        <li><b>추정(Inference)</b>: 일부 근거가 있으나 완전 확정은 아닌 <b>가능성 판단</b> (예: “업무부하가 높았을 가능성”).</li>
+                        <li><b>의견(Opinion)</b>: 가치 판단/평가/규범적 표현 등 <b>주관적 해석</b> (예: “부주의했다”, “태도가 나쁘다”).</li>
+                        <li><b>강제 규칙</b>: 불확실이 남아 있으면 <b>책임/처벌 결론으로 직행 금지</b>.</li>
+                        <li><b>문서화 규칙</b>: 추정/의견에는 반드시 <b>근거</b> 또는 “근거 없음(추정)” 표기를 남깁니다.</li>
+                    </ul>
+                    <div class="callout">
+                        <b>실무 체크</b><br />
+                        “숫자/시각/절차명”이 들어간 문장은 사실로 만들기 쉬우며, 모호 표현(아마/대충/그쯤)은 불확실 항목으로 분리합니다.
+                    </div>
+                </article>
+
+                <!-- 3) 개인정보/기밀 보호 원칙 -->
+                <article class="card" id="sec-privacy">
+                    <div class="sectionHeader">
+                        <h2>3) 개인정보/기밀 보호 원칙</h2>
+                        <span class="chip">보안</span>
+                    </div>
+                    <ul class="bullets">
+                        <li><b>최소수집</b>: 사건 분석에 필요한 정보만 수집합니다. 불필요한 실명/연락처/식별정보는 금지합니다.</li>
+                        <li><b>익명화/가명화</b>: 보고서에는 개인 식별자를 제거하고, 역할 기반 표기(예: “조종사 A”)를 사용합니다.</li>
+                        <li><b>기밀통제</b>: 군/보안/회사 기밀 정보는 사전에 분류하여 접근 권한을 제한합니다.</li>
+                        <li><b>전사 관리</b>: 음성 전사는 오탈자/오인식이 발생할 수 있으므로, 민감정보는 자동 마스킹과 수동 검토를 병행합니다.</li>
+                        <li><b>보관/삭제</b>: 법령·규정에 따른 보관기간을 준수하며, 목적 달성 후 최소화/삭제를 적용합니다.</li>
+                    </ul>
+                    <div class="callout">
+                        <b>현장 적용 문구(권장)</b><br />
+                        “이 시스템은 학습 목적의 안전 보고를 지원하며, 개인정보/기밀은 최소 수집·익명화 원칙을 적용합니다.”
+                    </div>
+                </article>
+
+                <!-- 4) 결정은 사람(심의기구)이 한다 -->
+                <article class="card" id="sec-human">
+                    <div class="sectionHeader">
+                        <h2>4) 결정은 사람(심의기구)이 한다</h2>
+                        <span class="chip">거버넌스</span>
+                    </div>
+                    <ul class="bullets">
+                        <li><b>책임 주체</b>: 처벌/비처벌/개선조치 등 모든 최종 결정은 <b>심의기구(사람)</b>가 수행합니다.</li>
+                        <li><b>AI의 위치</b>: AI는 심의기구가 검토할 <b>자료 정리·초안 제시</b> 역할만 합니다.</li>
+                        <li><b>공정성</b>: 동일/유사 사안에 대해 동일 기준을 적용하고, 예외는 반드시 이유를 기록합니다.</li>
+                        <li><b>권리 보호</b>: 보고자는 불이익 조치의 위험을 최소화할 수 있어야 하며, 결정 과정은 가능한 범위에서 투명해야 합니다.</li>
+                        <li><b>이의제기</b>: 필요 시 재심/이의 절차를 명시하고 안내합니다(조직 정책에 따라).</li>
+                    </ul>
+                    <div class="callout">
+                        <b>핵심 문장</b><br />
+                        AI는 “결정자”가 아니며, 심의기구가 “기준 + 근거 + 기록”을 바탕으로 최종 판단합니다.
+                    </div>
+                </article>
+
+                <!-- 5) 기록과 설명 가능성 -->
+                <article class="card" id="sec-explain">
+                    <div class="sectionHeader">
+                        <h2>5) 기록과 설명 가능성(왜 이렇게 분류되었는지)</h2>
+                        <span class="chip">설명가능성</span>
+                    </div>
+                    <ul class="bullets">
+                        <li><b>추적 가능</b>: 누가/언제/무엇을 근거로 판단했는지 심의 로그(감사추적)를 남깁니다.</li>
+                        <li><b>근거 연결</b>: 판단 문장마다 근거(문서/기록/규정)를 링크합니다. (<b>No citation, no claim</b>)</li>
+                        <li><b>불확실 관리</b>: 불확실 항목이 해소되기 전에는 결론을 “보류”하고, 추가자료 요청을 표준화합니다.</li>
+                        <li><b>유사사례 비교</b>: 유사사례 대비 결론이 달라지면 “차이점”을 문서로 남깁니다.</li>
+                        <li><b>학습 환류</b>: 종결 후 익명화된 형태로 학습/개선 조치를 조직에 공유합니다.</li>
+                    </ul>
+                    <div class="callout">
+                        <b>AI 활용 포인트</b><br />
+                        AI는 “주장–근거 연결”과 “유사사례 검색/비교”를 자동화하여, 심의 기록의 품질과 일관성을 높이는 데 유용합니다.
+                    </div>
+                </article>
+            </section>
+
+            <!-- 확인/버튼 -->
+            <section class="card" style="margin-top:14px;">
+                <div class="sectionHeader">
+                    <h2>원칙 확인(데모)</h2>
+                    <span class="chip">권장 흐름</span>
+                </div>
+
+                <div class="check">
+                    <input type="checkbox" id="ack" />
+                    <div>
+                        <b>위 원칙을 이해했습니다.</b>
+                        <p>
+                            (1) AI는 초안을 지원하고, (2) 사실·추정·의견을 분리하며,
+                            (3) 개인정보/기밀을 보호하고, (4) 최종 결정은 심의기구가 하며,
+                            (5) 모든 분류는 근거와 기록으로 설명 가능해야 함을 확인합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btnPrimary" id="btnContinue" type="button">➡️ 계속하기</button>
+                    <button class="btnGhost" id="btnGoReport" type="button">🎙️ 보고하기로</button>
+                    <button class="btnGhost" id="btnGoReview" type="button">📊 심의 대시보드로</button>
+                </div>
+
+                <div class="callout">
+                    <b>운영 팁</b><br />
+                    실제 서비스에서는 “원칙 확인(ack)”을 사건 단위로 기록해,
+                    보고자/분석자/심의자의 이해 수준을 확보하고 분쟁 가능성을 줄일 수 있습니다.
+                </div>
+            </section>
+
+            <!-- 정책 문구(복사 영역) -->
+            <section class="card" style="margin-top:14px;">
+                <div class="sectionHeader">
+                    <h2>정책 문구(복사/문서 삽입용)</h2>
+                    <span class="chip">강의/보고서 활용</span>
+                </div>
+
+                <textarea id="policyText" readonly></textarea>
+
+                <div class="actions">
+                    <button class="btnPrimary" id="btnCopy" type="button">📋 복사</button>
+                    <button class="btnGhost" id="btnOpenModal" type="button">🔎 크게 보기</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+                <div>© 2026 공정문화 데모 · Page 6(도움말/원칙) 목업</div>
+                <div>권장 키: <code>localStorage["jc_principles_ack_v1"]</code></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modalBack" id="modalBack" role="dialog" aria-modal="true" aria-label="모달">
+        <div class="modal">
+            <div class="modalHeader">
+                <b id="modalTitle">제목</b>
+                <button class="btnGhost" id="btnCloseModal" type="button">닫기</button>
+            </div>
+            <div class="modalBody" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <strong id="toastTitle">알림</strong>
+        <p id="toastMsg"></p>
+    </div>
+
+    <script>
+        // -----------------------------
+        // Toast
+        // -----------------------------
+        const toast = document.getElementById("toast");
+        const toastTitle = document.getElementById("toastTitle");
+        const toastMsg = document.getElementById("toastMsg");
+        function showToast(title, msg) {
+            toastTitle.textContent = title;
+            toastMsg.textContent = msg;
+            toast.style.display = "block";
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.style.display = "none", 2900);
+        }
+
+        // -----------------------------
+        // Modal
+        // -----------------------------
+        const modalBack = document.getElementById("modalBack");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+        document.getElementById("btnCloseModal").addEventListener("click", () => modalBack.style.display = "none");
+        modalBack.addEventListener("click", (e) => { if (e.target === modalBack) modalBack.style.display = "none"; });
+        function openModal(title, body) {
+            modalTitle.textContent = title;
+            modalBody.textContent = body;
+            modalBack.style.display = "flex";
+        }
+
+        // -----------------------------
+        // Policy text (copy-ready)
+        // -----------------------------
+        const POLICY =
+            `[공정문화 AI 지원 시스템 안내(요약)]
+
+1) AI의 역할과 한계
+- AI는 음성 전사 기반 보고를 구조화하여 ‘초안(후보)’을 제시하고, 주장–근거 연결을 지원한다.
+- AI는 사실을 확정하거나 최종 결정을 내리지 못한다. 출력은 권고/후보이며 오류 가능성이 있다.
+
+2) 사실/추정/의견 분리 기준
+- 사실(Fact): 기록/측정값/검증 가능한 근거로 확인 가능한 정보.
+- 추정(Inference): 일부 단서에 기반한 가능성 판단(확정 아님).
+- 의견(Opinion): 가치 판단/평가/규범적 표현(주관적 해석).
+- 불확실 항목이 남아 있는 상태에서 책임/처벌 결론으로 직행하지 않는다.
+
+3) 개인정보/기밀 보호 원칙
+- 최소수집/익명화/가명화 원칙을 적용한다.
+- 민감정보는 자동 마스킹과 수동 검토를 병행한다.
+- 접근 권한, 보관기간, 삭제 기준을 조직 정책/법령에 따라 운영한다.
+
+4) 결정은 사람(심의기구)이 한다
+- 처벌/비처벌/개선조치 등 최종 결정은 심의기구(사람)가 수행한다.
+- AI는 심의를 위한 자료 정리와 초안 제시만 수행한다.
+
+5) 기록과 설명 가능성
+- 판단 문장마다 근거(문서/기록/규정)를 링크한다. (No citation, no claim)
+- 유사사례 대비 결론이 다르면 차이점(맥락/자료/위험도)을 문서화한다.
+- 심의 로그(감사추적)를 남겨 “왜 이렇게 분류되었는지” 설명 가능하도록 한다.`;
+
+        const policyText = document.getElementById("policyText");
+        policyText.value = POLICY;
+
+        // -----------------------------
+        // Buttons
+        // -----------------------------
+        document.getElementById("btnPrint").addEventListener("click", () => {
+            showToast("인쇄", "브라우저 인쇄 기능을 실행합니다.");
+            window.print();
+        });
+
+        document.getElementById("btnFAQ").addEventListener("click", () => {
+            openModal("FAQ(자주 묻는 질문)",
+                `Q1. AI가 “비처벌”이라고 하면 그대로 확정인가요?
+A. 아닙니다. AI는 후보를 제시할 뿐이며, 최종 결정은 심의기구가 합니다.
+
+Q2. 전사에 오류가 있으면 어떻게 하나요?
+A. 전사는 오류 가능성이 있으므로, 사실 확정은 로그/기록/재진술 등으로 검증합니다.
+
+Q3. 개인정보는 어떻게 보호하나요?
+A. 최소수집/익명화 원칙을 적용하고, 민감정보는 마스킹 및 접근통제로 관리합니다.
+
+Q4. 왜 ‘사실/추정/의견 분리’가 중요한가요?
+A. 주관적 결론을 줄이고, 일관성·신뢰성을 높이기 위해서입니다.
+
+Q5. 왜 “No citation, no claim”인가요?
+A. 근거 없는 결론을 방지하여 심의의 공정성과 설명가능성을 강화하기 위해서입니다.`);
+        });
+
+        document.getElementById("btnShowPolicy").addEventListener("click", () => {
+            openModal("정책 문구(복사/문서 삽입용)", POLICY);
+        });
+
+        document.getElementById("btnOpenModal").addEventListener("click", () => {
+            openModal("정책 문구(확대)", POLICY);
+        });
+
+        document.getElementById("btnCopy").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(POLICY);
+                showToast("복사 완료", "정책 문구가 클립보드에 복사되었습니다.");
+            } catch (e) {
+                // fallback
+                policyText.focus();
+                policyText.select();
+                document.execCommand("copy");
+                showToast("복사(대체)", "텍스트 선택 후 복사되었습니다.");
+            }
+        });
+
+        document.getElementById("btnCopyAll").addEventListener("click", async () => {
+            // 페이지 주요 섹션을 합쳐서 복사(강의 자료용)
+            const combined =
+                `[Help & Principles 화면 요약]
+- 목적: AI 오해 차단 + 공정문화 원칙 선명화
+- 필수 섹션: (1) AI 역할과 한계 (2) 사실/추정/의견 분리 (3) 개인정보/기밀 보호 (4) 결정은 사람 (5) 기록/설명 가능성
+
+` + POLICY;
+
+            try {
+                await navigator.clipboard.writeText(combined);
+                showToast("전체 복사 완료", "요약+정책 문구가 복사되었습니다.");
+            } catch (e) {
+                openModal("전체 복사(수동)", combined);
+                showToast("안내", "클립보드 권한이 없어 모달로 표시했습니다.");
+            }
+        });
+
+        // Ack flow (demo)
+        const ACK_KEY = "jc_principles_ack_v1";
+        const ack = document.getElementById("ack");
+
+        // load ack
+        try {
+            const saved = localStorage.getItem(ACK_KEY);
+            if (saved === "true") ack.checked = true;
+        } catch (_) { }
+
+        ack.addEventListener("change", () => {
+            try { localStorage.setItem(ACK_KEY, ack.checked ? "true" : "false"); } catch (_) { }
+            showToast("저장", ack.checked ? "원칙 확인이 저장되었습니다(데모)." : "원칙 확인이 해제되었습니다(데모).");
+        });
+
+        document.getElementById("btnContinue").addEventListener("click", () => {
+            if (!ack.checked) {
+                showToast("필수 확인", "원칙 확인 체크 후 계속할 수 있습니다(데모).");
+                return;
+            }
+            showToast("계속", "제출 완료 화면으로 이동합니다.");
+            setTimeout(() => window.location.href = "submitted.html", 600);
+        });
+
+        document.getElementById("btnGoReport").addEventListener("click", () => {
+            window.location.href = "report.html";
+        });
+        document.getElementById("btnGoReview").addEventListener("click", () => {
+            window.location.href = "review.html";
+        });
+    </script>
+</body>
+
+</html>

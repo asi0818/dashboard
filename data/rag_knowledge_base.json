@@ -1,0 +1,86 @@
+[
+    {
+        "id": "CASE-2024-089",
+        "title": "지상활주 중 유도로 경로 착오",
+        "category": "Ground Operation",
+        "summary": "복잡한 공항 구조와 관제 지시의 모호함으로 인해 다른 유도로로 진입함. 자진 신고 및 즉시 정지.",
+        "outcome": "비처벌(교육입과)",
+        "keywords": [
+            "taxiway",
+            "wrong turn",
+            "confusion",
+            "ground"
+        ],
+        "similar_point": "지상 이동 중 인지 오류"
+    },
+    {
+        "id": "CASE-2023-112",
+        "title": "관제 주파수 변경 지시 미이행",
+        "category": "Communication",
+        "summary": "이륙 직후 업무 부하가 높은 상황에서 관제사의 주파수 변경 지시를 놓침 (Lapse).",
+        "outcome": "비처벌(권고)",
+        "keywords": [
+            "frequency",
+            "communication",
+            "atc",
+            "missed"
+        ],
+        "similar_point": "통신 절차 누락 (Slip/Lapse)"
+    },
+    {
+        "id": "CASE-2024-015",
+        "title": "이륙 전 체크리스트 항목 누락",
+        "category": "Procedure",
+        "summary": "익숙한 비행 경로이나, 출발 시간이 지연되어 서두르던 중 체크리스트 일부 항목을 건너뜀.",
+        "outcome": "비처벌(재교육)",
+        "keywords": [
+            "checklist",
+            "procedure",
+            "omission",
+            "hurry"
+        ],
+        "similar_point": "절차 수행 미흡 (Time Pressure)"
+    },
+    {
+        "id": "CASE-2022-044",
+        "title": "접근 중 고도 제한 위반",
+        "category": "Flight Path",
+        "summary": "기상 악화로 인한 시정 제한 상황에서 계기 접근 절차 중 최저 고도를 일시적으로 하향 이탈.",
+        "outcome": "비처벌(안전정보 공유)",
+        "keywords": [
+            "altitude",
+            "approach",
+            "weather",
+            "deviation"
+        ],
+        "similar_point": "환경 요인에 의한 수행 오류"
+    },
+    {
+        "id": "CASE-2023-001",
+        "title": "정비 이력 기록 누락",
+        "category": "Maintenance",
+        "summary": "정비사가 작업을 완료했으나 로그북 기재를 깜빡 잊음. 후속 비행 전 발견됨.",
+        "outcome": "비처벌(주의조치)",
+        "keywords": [
+            "maintenance",
+            "logbook",
+            "forget",
+            "documentation"
+        ],
+        "similar_point": "행정적 실수 (Lapse)"
+    },
+    {
+        "id": "CASE-2025-003",
+        "title": "승무원 간 복창 절차(Call-out) 미준수",
+        "category": "CRM",
+        "summary": "고도 변경 시 부기장이 복창하지 않았으나 기장이 이를 확인하지 않고 강하 시작.",
+        "outcome": "비처벌(CRM 교육)",
+        "keywords": [
+            "crm",
+            "callout",
+            "communication",
+            "coordination"
+        ],
+        "similar_point": "팀워크/CRM 절차 준수 미흡"
+    }
+]

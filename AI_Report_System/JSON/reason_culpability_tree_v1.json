@@ -1,0 +1,226 @@
+{
+    "schema": "ASI_REASON_CULPABILITY_TREE_1997_KO",
+    "meta": {
+        "title": "James Reason's Culpability Decision Tree (1997) - Korean Translation",
+        "description": "James Reason(1997)의 'Engineering a Just Culture'에 제시된 불안전행위 책임 수준(Culpability) 판단 모델",
+        "version": "1.0",
+        "source": "James Reason, 'Managing the Risks of Organizational Accidents' (1997)",
+        "principles": [
+            "최고의 사람도 최악의 오류를 할 수 있다 (Johnston's Substitution Test)",
+            "책임 판별의 결정적 구분자는 의도의 성격이다 (Mens Rea)",
+            "처벌은 예외적인 개인 책임(무모, 악의, 태만)에 한정하며, 대다수는 시스템 개선 대상이다"
+        ]
+    },
+    "glossary": {
+        "intention": "의도: 목표를 규정하고 달성에 필요한 행동을 지정하는 과정",
+        "action": "행동: 의도에 의해 촉발된 계획된 움직임",
+        "consequence": "결과: 행동의 산출 (목표 달성 실패 가능)",
+        "substitution_test": "대체 검사: 동일 자격/경험을 가진 다른 사람도 같은 상황에서 유사하게 행동했을 것인가?",
+        "history_check": "이력 확인: 해당 불안전 행위가 반복적인가?"
+    },
+    "tree": {
+        "start_node_id": "Q1",
+        "nodes": [
+            {
+                "id": "Q1",
+                "type": "decision",
+                "title": "의도성 판단",
+                "question": "행위는 의도된 대로 되었는가? (Did the act proceed as intended?)",
+                "description": "당사자가 '무엇을 하려고 했는지'가 분명한지 확인. 아니오라면 전형적인 오류(Error)의 영역임.",
+                "options": [
+                    {
+                        "label": "예 (의도된 행동)",
+                        "next_node": "Q2"
+                    },
+                    {
+                        "label": "아니오 (의도와 다른 행동)",
+                        "next_node": "Q3"
+                    }
+                ]
+            },
+            {
+                "id": "Q2",
+                "type": "decision",
+                "title": "악의/파괴 목적 검토",
+                "question": "결과도 의도된 대로 되었는가? (Did the outcome proceed as intended?)",
+                "description": "나쁜 결과(피해/손상)를 처음부터 의도했는지 확인. 사보타주, 범죄적 의도 여부.",
+                "options": [
+                    {
+                        "label": "예 (결과도 의도됨)",
+                        "result": "MALEVOLENT_ACT"
+                    },
+                    {
+                        "label": "아니오 (결과는 의도치 않음)",
+                        "next_node": "Q3"
+                    }
+                ]
+            },
+            {
+                "id": "Q3",
+                "type": "decision",
+                "title": "약물/물질 관련 여부",
+                "question": "무단/불법 물질(약물)을 복용했는가?",
+                "description": "의도/비의도와 무관하게 인지·판단·수행도를 훼손하는 약물(음주 포함) 영향 여부.",
+                "options": [
+                    {
+                        "label": "예 (약물 사용)",
+                        "next_node": "Q4"
+                    },
+                    {
+                        "label": "아니오 (약물 없음)",
+                        "next_node": "Q5"
+                    }
+                ]
+            },
+            {
+                "id": "Q4",
+                "type": "decision",
+                "title": "의학적 상태 및 완화조치",
+                "question": "의학적 상태(질환) 및 완화조치(관리·치료 맥락)가 있는가?",
+                "description": "단순 남용이 아니라 치료/관리 프로그램 하에 있거나 의학적 사유가 인정되는가?",
+                "options": [
+                    {
+                        "label": "예 (완화조치 있음)",
+                        "result": "SUBSTANCE_WITH_MITIGATION"
+                    },
+                    {
+                        "label": "아니오 (완화조치 없음)",
+                        "result": "SUBSTANCE_WITHOUT_MITIGATION"
+                    }
+                ]
+            },
+            {
+                "id": "Q5",
+                "type": "decision",
+                "title": "고의 위반 여부",
+                "question": "안전 운항 절차를 알고도 위반했는가?",
+                "description": "약물 문제가 없다면, 규정 위반(Violation)의 고의성을 확인.",
+                "options": [
+                    {
+                        "label": "예 (알고도 위반)",
+                        "next_node": "Q6"
+                    },
+                    {
+                        "label": "아니오 (알고도 위반은 아님)",
+                        "next_node": "Q7"
+                    }
+                ]
+            },
+            {
+                "id": "Q6",
+                "type": "decision",
+                "title": "시스템 유발 여부(절차 품질)",
+                "question": "절차가 존재하고, 실행 가능하며, 이해 가능하고, 정확했는가?",
+                "description": "절차가 엉터리거나 지킬 수 없는 상황이었다면, 이는 시스템 유발 위반임.",
+                "options": [
+                    {
+                        "label": "예 (절차 적절함)",
+                        "result": "POSSIBLE_RECKLESS_VIOLATION"
+                    },
+                    {
+                        "label": "아니오 (절차 부적절)",
+                        "result": "SYSTEM_INDUCED_VIOLATION"
+                    }
+                ]
+            },
+            {
+                "id": "Q7",
+                "type": "decision",
+                "title": "대체 행동 검사 (Substitution Test)",
+                "question": "동일 자격/경험을 가진 다른 사람도 이 상황에서 유사하게 행동했을 것인가?",
+                "description": "'최고의 사람도 최악의 오류를 할 수 있다'는 전제 하에, 개인적 일탈인지 상황적 필연인지 판단.",
+                "options": [
+                    {
+                        "label": "예 (통과: 남들도 그랬을 것이다)",
+                        "next_node": "Q9"
+                    },
+                    {
+                        "label": "아니오 (미통과: 남들은 안 그랬을 것이다)",
+                        "next_node": "Q8"
+                    }
+                ]
+            },
+            {
+                "id": "Q8",
+                "type": "decision",
+                "title": "훈련/선발 결함 여부",
+                "question": "훈련·선발의 결함 또는 미숙(경험 부족)이 원인인가?",
+                "description": "대체 검사를 통과 못했지만, 애초에 조직이 훈련/배치를 잘못했는지 확인.",
+                "options": [
+                    {
+                        "label": "예 (조직적 결함)",
+                        "result": "SYSTEM_INDUCED_ERROR"
+                    },
+                    {
+                        "label": "아니오 (조직 결함 없음)",
+                        "result": "POSSIBLE_NEGLIGENT_ERROR"
+                    }
+                ]
+            },
+            {
+                "id": "Q9",
+                "type": "decision",
+                "title": "불안전 행위 이력",
+                "question": "불안전 행위 과거 이력이 있는가?",
+                "description": "비난 가능성은 낮으나, 반복적이라면 교정이 필요함.",
+                "options": [
+                    {
+                        "label": "예 (이력 있음)",
+                        "result": "BLAMELESS_ERROR_TRAINING"
+                    },
+                    {
+                        "label": "아니오 (이력 없음)",
+                        "result": "BLAMELESS_ERROR"
+                    }
+                ]
+            }
+        ]
+    },
+    "results": {
+        "MALEVOLENT_ACT": {
+            "label": "사보타주 / 악의적 행위",
+            "culpability": "매우 높음 (Criminal)",
+            "action": "격리, 수사 의뢰, 해고 등 최고 수위 처분"
+        },
+        "SUBSTANCE_WITHOUT_MITIGATION": {
+            "label": "완화조치 없는 약물 남용",
+            "culpability": "높음",
+            "action": "엄격한 행정·징계 조치 (개인 책임)"
+        },
+        "SUBSTANCE_WITH_MITIGATION": {
+            "label": "완화조치 있는 약물 남용",
+            "culpability": "중간 (Medical)",
+            "action": "치료, 복귀 프로그램, 직무 적합성 평가 (관리적 대응)"
+        },
+        "POSSIBLE_RECKLESS_VIOLATION": {
+            "label": "난폭(무모)한 위반 가능성",
+            "culpability": "높음 (Reckless)",
+            "action": "규범 무시에 대한 징계 검토, 고의성/무모성 정밀 재조사"
+        },
+        "SYSTEM_INDUCED_VIOLATION": {
+            "label": "시스템 유발 위반",
+            "culpability": "낮음 (System)",
+            "action": "절차 개선, 자원/환경 개선, 설계 변경 (개인 처벌 지양)"
+        },
+        "POSSIBLE_NEGLIGENT_ERROR": {
+            "label": "과실 오류 가능성",
+            "culpability": "중간 (Negligent)",
+            "action": "주의의무 위반에 대한 일정 수준 책임 논의, 재교육"
+        },
+        "SYSTEM_INDUCED_ERROR": {
+            "label": "시스템 유발 오류 (훈련/선발 결함)",
+            "culpability": "낮음 (System)",
+            "action": "조직의 훈련/선발/배치 시스템 개선"
+        },
+        "BLAMELESS_ERROR_TRAINING": {
+            "label": "비난 없는 오류 (교정 필요)",
+            "culpability": "없음 (Blameless)",
+            "action": "처벌 없음. 단, 재발 방지를 위한 코칭/상담/훈련 이수"
+        },
+        "BLAMELESS_ERROR": {
+            "label": "비난 없는 오류 (Blameless Error)",
+            "culpability": "없음 (Blameless)",
+            "action": "학습 및 공정문화 사례 공유, 시스템 안전 개선 (가장 권장되는 결론)"
+        }
+    }
+}

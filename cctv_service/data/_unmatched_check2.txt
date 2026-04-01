@@ -1,0 +1,40 @@
+전체 행 수: 832
+미매칭 항목 수: 29
+
+FILLED | 경부고속도로 / 건천IC | CCTVID=E901384
+FILLED | 경부고속도로 / 기흥동탄 | CCTVID=E910081
+FILLED | 경부고속도로 / 반포IC | CCTVID=L010102
+FILLED | 서울도시고속도로 / 고려대역 | CCTVID=L010024
+FILLED | 서울도시고속도로 / 고척교 | CCTVID=L010025
+FILLED | 서울도시고속도로 / 동호대교남단 | CCTVID=L010082
+FILLED | 서울도시고속도로 / 성수대교남단 | CCTVID=L010153
+FILLED | 서울도시고속도로 / 수서IC | CCTVID=L010164
+FILLED | 서울도시고속도로 / 양화대교남단 | CCTVID=L010195
+FILLED | 서울도시고속도로 / 여의하류IC | CCTVID=L010205
+FILLED | 서울도시고속도로 / 원효대교남단 | CCTVID=L010243
+FILLED | 서울도시고속도로 / 창동교 | CCTVID=L010291
+FILLED | 서울도시고속도로 / 천호대교남단 | CCTVID=L010292
+FILLED | 서울도시고속도로 / 철산대교 | CCTVID=L010295
+FILLED | 서울도시고속도로 / 탄천2교 | CCTVID=L010309
+FILLED | 서울도시고속도로 / 한강대교북단 | CCTVID=L010480
+FILLED | 서울도시고속도로 / 한남대교남단 | CCTVID=L010487
+FILLED | 서울도시고속도로 / 홍남교 | CCTVID=L010329
+FILLED | 영동고속도로 / 두원교 | CCTVID=E912858
+FILLED | 중앙고속도고 / 만종졸음쉼터 | CCTVID=E913827
+FILLED | 영동고속도로 / 상대1,2교 | CCTVID=E912913
+FILLED | 영동고속도로 / 적금졸음쉼터 | CCTVID=E913002
+FILLED | 인천공항고속도로 / 영종대교(공항12.5) | CCTVID=E913228
+FILLED | 인천공항고속도로 / 신인천공항영업소 | CCTVID=E913227
+FILLED | 제2경인고속도로 / 송도5교사거리 | CCTVID=L020097
+FILLED | 중부내륙고속도로 / 명리1육교 | CCTVID=E913445
+FILLED | 호남고속도로 / 산덕 | CCTVID=E914645
+FILLED | 호남고속도로 / 용비IC | CCTVID=L010432
+FILLED | 호남고속도로 / 잠실대교북단 | CCTVID=L010268
+
+채워진 항목: 29, 빈 항목: 0
+
+=== 매칭결과별 집계 ===
+  미매칭: 29
+  부분일치: 60
+  완전일치: 731
+  이름일치(노선불일치): 12

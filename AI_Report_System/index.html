@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>공정문화 대화형 안전보고 데모</title>
+    <meta name="description" content="대화 기반 보고(STT) → 확인 질문 → 표준 초안 자동 생성(RAG)" />
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --panel: #111522;
+            --panel2: #0f1320;
+            --text: #e9ecf1;
+            --muted: #b9c0cc;
+            --border: rgba(255, 255, 255, 0.10);
+            --accent: #7aa2ff;
+            --accent2: #7cf0c7;
+            --warn: #ffd57a;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --radius2: 22px;
+            --max: 1120px;
+            --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f6f7fb;
+                --panel: #ffffff;
+                --panel2: #ffffff;
+                --text: #0f172a;
+                --muted: #475569;
+                --border: rgba(2, 6, 23, 0.10);
+                --accent: #2f6bff;
+                --accent2: #0fb981;
+                --warn: #b45309;
+                --shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            background: radial-gradient(1200px 600px at 20% -10%, rgba(122, 162, 255, 0.18), transparent 60%),
+                radial-gradient(1000px 500px at 90% 0%, rgba(124, 240, 199, 0.14), transparent 55%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: color-mix(in srgb, var(--bg) 82%, transparent);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 240px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo:after {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 45%);
+            transform: rotate(25deg);
+        }
+
+        .brand .title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand .title strong {
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .brand .title span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .navlink {
+            padding: 8px 10px;
+            border-radius: 10px;
+            color: var(--muted);
+            border: 1px solid transparent;
+        }
+
+        .navlink:hover {
+            color: var(--text);
+            border-color: var(--border);
+            background: color-mix(in srgb, var(--panel) 65%, transparent);
+        }
+
+        .roleBox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 240px;
+            justify-content: flex-end;
+        }
+
+        .roleBox label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        select {
+            font: inherit;
+            color: var(--text);
+            background: color-mix(in srgb, var(--panel) 85%, transparent);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 10px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+        }
+
+        /* Banner */
+        .banner {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(90deg,
+                    color-mix(in srgb, var(--panel) 90%, transparent),
+                    color-mix(in srgb, var(--panel2) 90%, transparent));
+        }
+
+        .bannerInner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 10px 0;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel) 75%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .bannerText {
+            font-size: 13px;
+            color: var(--text);
+            opacity: 0.95;
+        }
+
+        .bannerText strong {
+            color: var(--accent2);
+            font-weight: 700;
+        }
+
+        .bannerActions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .ghostBtn {
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .ghostBtn:hover {
+            color: var(--text);
+            background: color-mix(in srgb, var(--panel) 65%, transparent);
+        }
+
+        /* Main sections */
+        main {
+            padding: 26px 0 48px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+            align-items: stretch;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .roleBox {
+                min-width: auto;
+            }
+
+            .brand {
+                min-width: auto;
+            }
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel) 85%, transparent);
+            box-shadow: var(--shadow);
+            padding: 22px;
+        }
+
+        .heroLeft h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+            letter-spacing: -0.6px;
+            line-height: 1.15;
+        }
+
+        .heroLeft p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .ctaRow {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.08s ease, background 0.15s ease;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btnPrimary {
+            background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent2) 55%, var(--accent)));
+            color: #081018;
+            font-weight: 700;
+            border-color: transparent;
+        }
+
+        .btnPrimary:hover {
+            filter: brightness(1.03);
+        }
+
+        .btnSecondary {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .btnSecondary:hover {
+            background: color-mix(in srgb, var(--panel) 60%, transparent);
+        }
+
+        .heroRight {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .mini {
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 85%, transparent);
+            padding: 16px;
+        }
+
+        .mini h3 {
+            margin: 0 0 8px;
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .mini ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .mini li {
+            margin: 6px 0;
+        }
+
+        /* Steps */
+        .sectionTitle {
+            margin: 26px 0 14px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .sectionTitle h2 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .sectionTitle span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 980px) {
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .heroLeft h1 {
+                font-size: 30px;
+            }
+        }
+
+        .step {
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel) 70%, transparent);
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .stepIcon {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: color-mix(in srgb, var(--accent) 18%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+            flex: 0 0 auto;
+        }
+
+        .step h3 {
+            margin: 0 0 6px;
+            font-size: 14px;
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Details panel */
+        details {
+            margin-top: 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel) 65%, transparent);
+            padding: 14px 16px;
+        }
+
+        summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            font-size: 14px;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .chev {
+            color: var(--muted);
+            font-weight: 900;
+            transform: rotate(0deg);
+            transition: transform 0.18s ease;
+        }
+
+        details[open] .chev {
+            transform: rotate(90deg);
+        }
+
+        .detailsBody {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 75%, transparent);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 10px;
+            border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--border));
+            background: color-mix(in srgb, var(--warn) 15%, transparent);
+            color: var(--warn);
+            font-weight: 900;
+            flex: 0 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 18px 0 30px;
+            color: var(--muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+            background: color-mix(in srgb, var(--bg) 85%, transparent);
+        }
+
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 60;
+            min-width: 260px;
+            max-width: 420px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--panel) 92%, transparent);
+            box-shadow: var(--shadow);
+            padding: 12px 12px;
+            display: none;
+        }
+
+        .toast strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .toast p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="topbar">
+                <a href="https://www.aqup.kr/index.jsp" class="brand">
+                    <div class="logo" aria-hidden="true"></div>
+                    <div class="title">
+                        <strong>공정문화 대화형 안전보고 데모</strong>
+                        <span>Conversation-based Reporting · STT · Draft (RAG)</span>
+                    </div>
+                </a>
+
+                <nav aria-label="주요 메뉴">
+                    <a class="navlink" href="report.html">보고하기</a>
+                    <a class="navlink" href="#" data-nav="my">내 보고서(데모)</a>
+                    <a class="navlink" href="review.html">심의용 보기(데모)</a>
+                    <a class="navlink" href="help.html">도움말/원칙</a>
+                </nav>
+
+                <div class="roleBox">
+                    <label for="roleSelect">역할(데모)</label>
+                    <select id="roleSelect" aria-label="사용자 역할 선택">
+                        <option value="reporter">보고자</option>
+                        <option value="analyst">분석자</option>
+                        <option value="reviewer">심의위원</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="banner" role="note" aria-label="중요 안내">
+            <div class="container">
+                <div class="bannerInner">
+                    <span class="pill">원칙</span>
+                    <div class="bannerText">
+                        본 시스템은 <strong>‘초안 작성’</strong>을 지원하며, 처분/비처벌 판단은 <strong>인간 심의기구</strong>가 수행합니다.
+                    </div>
+                    <div class="bannerActions">
+                        <button class="ghostBtn" id="btnPrinciples" type="button">원칙 보기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero" aria-label="홈 소개">
+                <div class="card heroLeft">
+                    <h1>텍스트 대신 <span style="color: var(--accent2);">대화</span>로 안전보고를 시작합니다.</h1>
+                    <p>
+                        음성으로 사건을 설명하면 STT로 전사하고, 누락·모호·불일치 항목을 확인 질문으로 확정한 뒤,
+                        표준 구조(JSON) 기반 초안 보고서를 자동 생성합니다. (AI는 판단이 아니라 <b>초안</b>만 제공합니다.)
+                    </p>
+
+                    <div class="ctaRow">
+                        <button class="btn btnPrimary" id="btnStart" type="button">
+                            🎤 대화로 보고 시작하기
+                        </button>
+                        <button class="btn btnSecondary" id="btnExample" type="button">
+                            📄 데모 보고서 예시 보기
+                        </button>
+                    </div>
+
+                    <details>
+                        <summary>
+                            보안/권한 안내(접기·펼치기)
+                            <span class="chev">›</span>
+                        </summary>
+                        <div class="detailsBody">
+                            <div class="notice">
+                                <div class="badge">i</div>
+                                <div>
+                                    <b>개인정보 자동 마스킹</b><br />
+                                    이름·사번·연락처 등 개인식별정보는 전사 단계에서 자동 마스킹(*** 처리)됩니다.
+                                </div>
+                            </div>
+                            <div class="notice">
+                                <div class="badge">i</div>
+                                <div>
+                                    <b>오디오 저장 정책(데모)</b><br />
+                                    데모에서는 오디오를 저장하지 않으며, 전사 텍스트만 예시로 표시합니다(운영 정책은 조직 설정).
+                                </div>
+                            </div>
+                            <div class="notice">
+                                <div class="badge">i</div>
+                                <div>
+                                    <b>최종 제출 전 본인 확인</b><br />
+                                    제출은 보고자 확인(체크/서명) 이후에만 가능하도록 설계됩니다.
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="heroRight">
+                    <div class="mini">
+                        <h3>이 데모가 해결하려는 문제</h3>
+                        <ul>
+                            <li>비처벌 판단의 주관성 → 일관성/신뢰성 저하</li>
+                            <li>분석 전문가 역량 편차 → 품질 불균등/병목</li>
+                            <li>보고 부담 → 보고 감소 → 학습 데이터 고갈</li>
+                        </ul>
+                    </div>
+
+                    <div class="mini">
+                        <h3>핵심 차별점(시연 포인트)</h3>
+                        <ul>
+                            <li>사실/불확실/의견 분리</li>
+                            <li>숫자(시간·주파수·고도·속도) 확인 질문</li>
+                            <li>근거(규정·절차) 링크 + 유사사례 비교(데모)</li>
+                        </ul>
+                    </div>
+
+                    <div class="mini">
+                        <h3>역할에 따른 화면 변화(데모)</h3>
+                        <ul>
+                            <li><b>보고자</b>: 빠른 보고·검토·제출 중심</li>
+                            <li><b>분석자</b>: 불확실 항목·추가자료 요청 중심</li>
+                            <li><b>심의위원</b>: 구조화 요약·근거·형평성 중심</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="sectionTitle">
+                <h2>3단계로 이해하는 전체 흐름</h2>
+                <span>3~5분 시연용</span>
+            </div>
+
+            <section class="steps" aria-label="3단계 요약">
+                <div class="step">
+                    <div class="stepIcon" aria-hidden="true">①</div>
+                    <div>
+                        <h3>말로 보고합니다(1분)</h3>
+                        <p>시간·장소·운항단계·이상징후·조치를 자연스럽게 설명합니다.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="stepIcon" aria-hidden="true">②</div>
+                    <div>
+                        <h3>누락을 질문합니다(30초)</h3>
+                        <p>모호한 숫자/시간/절차 인지 여부 등을 확인 질문으로 확정합니다.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="stepIcon" aria-hidden="true">③</div>
+                    <div>
+                        <h3>초안이 자동 생성됩니다(10초)</h3>
+                        <p>사실/불확실 분리 + 구조화(JSON) + 근거 링크(데모)를 제공합니다.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+                <div>© 2026 공정문화 데모 · 본 페이지는 시연 목적의 목업(홈 화면)입니다.</div>
+                <div>문의/제안: (데모) safety-justculture@example.com</div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <strong id="toastTitle">알림</strong>
+        <p id="toastMsg"></p>
+    </div>
+
+    <script>
+        const toast = document.getElementById("toast");
+        const toastTitle = document.getElementById("toastTitle");
+        const toastMsg = document.getElementById("toastMsg");
+
+        function showToast(title, msg) {
+            toastTitle.textContent = title;
+            toastMsg.textContent = msg;
+            toast.style.display = "block";
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.style.display = "none", 2800);
+        }
+
+        // Demo navigation handlers
+        document.querySelectorAll("[data-nav]").forEach(a => {
+            a.addEventListener("click", (e) => {
+                e.preventDefault();
+                const where = a.getAttribute("data-nav");
+                const map = {
+                    my: "내 보고서(데모) 목록 화면은 별도 페이지로 구성합니다.",
+                    help: "도움말/원칙 페이지는 AI 역할·보안·절차를 설명하는 페이지입니다."
+                };
+                if (map[where]) showToast("데모 안내", map[where]);
+            });
+        });
+
+        // Role selector
+        const roleSelect = document.getElementById("roleSelect");
+        roleSelect.addEventListener("change", () => {
+            const role = roleSelect.value;
+            const text = {
+                reporter: "보고자 모드: ‘대화로 보고 시작’ 중심의 안내가 강조됩니다.",
+                analyst: "분석자 모드: 불확실 항목/추가자료 요청 관점 안내가 강조됩니다.",
+                reviewer: "심의위원 모드: 구조화 요약·근거·형평성 관점 안내가 강조됩니다."
+            };
+            showToast("역할 변경", text[role] || "변경되었습니다.");
+        });
+
+        // CTA buttons
+        document.getElementById("btnStart").addEventListener("click", () => {
+            location.href = "report.html";
+        });
+
+        document.getElementById("btnExample").addEventListener("click", () => {
+            location.href = "draft.html";
+        });
+
+        document.getElementById("btnPrinciples").addEventListener("click", () => {
+            showToast("원칙", "AI는 초안만 작성하며, 최종 판단은 인간 심의기구가 수행합니다.");
+        });
+    </script>
+</body>
+
+</html>

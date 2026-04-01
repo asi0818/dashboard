@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block header %}Pilot Logbook{% endblock %}
+
+{% block content %}
+<div class="card" style="background: white; border-radius: 0.75rem; padding: 1.5rem;">
+    <!-- Filter -->
+    <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+        <input type="date" style="padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 0.375rem;">
+        <input type="date" style="padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 0.375rem;">
+        <button class="btn btn-primary">조회</button>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Pilot</th>
+                <th>Aircraft</th>
+                <th>Duration</th>
+                <th>Route/Subject</th>
+                <th>Review</th>
+            </tr>
+        </thead>
+        <tbody id="logTableBody">
+            <!-- Loaded via JS -->
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function loadLogs() {
+        // Add cache breaker
+        const url = `/api/logs?_=${new Date().getTime()}`;
+
+        fetch(url)
+            .then(r => r.json())
+            .then(res => {
+                console.log("Logs received:", res);
+                if (!res.ok) {
+                    alert("Error loading logs: " + res.error);
+                    return;
+                }
+                const body = document.getElementById('logTableBody');
+                body.innerHTML = ""; // Clear existing
+
+                if (res.data.length === 0) {
+                    body.innerHTML = '<tr><td colspan="6" style="text-align:center">No logs found.</td></tr>';
+                }
+
+                res.data.forEach(log => {
+                    // Formatting Date: YYYYMMDD -> YYYY-MM-DD
+                    let flDate = String(log.fl_date || "");
+                    if (flDate.length === 8 && !flDate.includes('-')) {
+                        flDate = `${flDate.substring(0, 4)}-${flDate.substring(4, 6)}-${flDate.substring(6, 8)}`;
+                    }
+
+                    // Formatting Time: Already formatted as HH:MM:SS by server (handled previously by app.py update)
+                    let rawTime = log.dep_time;
+                    let hhmm = "00:00";
+                    const parts = String(rawTime || "00:00:00").split(':');
+                    if (parts.length >= 2) {
+                        hhmm = `${parts[0].padStart(2, '0')}:${parts[1].padStart(2, '0')}`;
+                    }
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                    <td>${flDate} <br><small style="color:#64748b">${hhmm}</small></td>
+                    <td>${log.user_name || log.user_id}</td>
+                    <td><span class="badge badge-primary" style="background:#e0f2fe; color:#0369a1">${log.ac_type}</span></td>
+                    <td>${log.duration_sec ? Math.round(log.duration_sec / 60) + ' min' : '-'}</td>
+                    <td>${log.sub_id || '-'}</td>
+                    <td>
+                        <a href="/debriefing" class="btn btn-primary" style="text-decoration:none; padding: 0.25rem 0.5rem; font-size: 0.875rem;">Analyze</a>
+                    </td>
+                `;
+                    body.appendChild(tr);
+                });
+            })
+            .catch(err => {
+                console.error("Fetch error:", err);
+            });
+    }
+
+    // Initialize
+    loadLogs();
+
+    // Attach to the "조회" button
+    document.querySelector('.btn-primary').addEventListener('click', loadLogs);
+</script>
+{% endblock %}

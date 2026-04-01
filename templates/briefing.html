@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block header %}비행 브리핑 (Flight Briefing){% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 350px 1fr; gap: 1.5rem; height: 100%;">
+    <!-- Curriculum Tree -->
+    <div class="card" style="background: white; border-radius: 0.75rem; padding: 1.5rem; overflow-y: auto;">
+        <h3 style="font-weight: 600; margin-top: 0;">교육과정 세부목록</h3>
+        <div style="margin-bottom: 1rem;">
+            <select id="acsCategory" onchange="loadACS()"
+                style="width: 100%; padding: 0.5rem; border-radius: 0.375rem; border: 1px solid #cbd5e1; font-family: inherit;">
+                <option value="helicopter_private">헬리콥터 자가용 (PPL-H)</option>
+                <option value="helicopter_instrument">헬리콥터 계기 (IR-H)</option>
+                <option value="airplane_private">비행기 자가용 (PPL-A)</option>
+                <option value="airplane_instrument">비행기 계기 (IR-A)</option>
+            </select>
+        </div>
+        <div id="curriculumTree">
+            커리큘럼 로딩 중...
+        </div>
+    </div>
+
+    <!-- Content Viewer -->
+    <div class="card" style="background: white; border-radius: 0.75rem; padding: 2rem; overflow-y: auto;">
+        <h2 id="contentTitle" style="margin-top: 0;">주제 선택</h2>
+        <div id="contentBody" style="line-height: 1.6; color: #334155;">
+            <p>왼쪽 메뉴에서 브리핑할 커리큘럼 항목을 선택해주세요.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let acsData = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadACS();
+    });
+
+    function loadACS() {
+        const category = document.getElementById('acsCategory').value;
+        const treeContainer = document.getElementById('curriculumTree');
+        treeContainer.innerHTML = '커리큘럼 로딩 중...';
+
+        fetch(`/api/curriculum/acs?category=${category}`)
+            .then(r => r.json())
+            .then(res => {
+                if (!res.ok) {
+                    treeContainer.innerText = "ACS 데이터를 불러오는데 실패했습니다: " + (res.error || "Unknown error");
+                    return;
+                }
+                acsData = res.data;
+                renderTree(acsData);
+            });
+    }
+
+    function renderTree(data) {
+        const container = document.getElementById('curriculumTree');
+        container.innerHTML = '';
+
+        const areas = data.areas_of_operation;
+        if (!areas || areas.length === 0) {
+            container.innerText = "커리큘럼 데이터가 없습니다.";
+            return;
+        }
+
+        areas.forEach(area => {
+            const details = document.createElement('details');
+            details.open = false;
+            details.innerHTML = `
+            <summary style="cursor: pointer; font-weight: 700; padding: 0.5rem; background: #e0e7ff; color: #3730a3; border-radius: 0.375rem; margin-bottom: 0.5rem;">
+                ${area.id}. ${area.title}
+            </summary>
+            <ul style="list-style: none; padding-left: 0.5rem; margin-top: 0.5rem;" class="taskList"></ul>
+        `;
+            container.appendChild(details);
+
+            const list = details.querySelector('.taskList');
+            area.tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.style.marginBottom = "0.5rem";
+                // Make the whole task row clickable
+                li.innerHTML = `
+                <div style="cursor: pointer; font-weight: 600; padding: 0.5rem; background: #f1f5f9; border-radius: 0.375rem; font-size: 0.9rem; transition: background 0.2s;" 
+                     onmouseover="this.style.background='#e2e8f0'" 
+                     onmouseout="this.style.background='#f1f5f9'"
+                     onclick="showTask('${area.id}', '${task.id}')">
+                    Task ${task.id}. ${task.title}
+                </div>
+            `;
+                list.appendChild(li);
+            });
+        });
+    }
+
+    function showTask(areaId, taskId) {
+        const area = acsData.areas_of_operation.find(a => a.id === areaId);
+        if (!area) return;
+        const task = area.tasks.find(t => t.id === taskId);
+        if (!task) return;
+
+        document.getElementById('contentTitle').innerText = `Area ${area.id}, Task ${task.id}. ${task.title}`;
+
+        // Generate HTML for all sections
+        let html = `
+        <div style="margin-bottom: 2rem;">
+            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: #334155;">목표 (Objective)</h4>
+            <p style="font-size: 1rem; color: #1e293b;">${task.objective}</p>
+             <div style="background:#f8fafc; padding:0.75rem; border-radius:0.5rem; border-left: 4px solid #94a3b8; color: #475569; font-size: 0.9rem; margin-top: 0.5rem;">
+                <strong>참고자료 (References):</strong> ${task.references || 'N/A'}
+            </div>
+        </div>
+    `;
+
+        // Helper to create sections
+        const createSection = (title, items, colorClass, prefix) => {
+            if (!items || items.length === 0) return '';
+            let listHtml = items.map(item => `
+            <li style="margin-bottom: 0.5rem; display: flex; align-items: flex-start;">
+                <span style="font-weight: 700; min-width: 80px; margin-right: 10px; color: ${colorClass};">${item.code}</span>
+                <span>${item.text}</span>
+            </li>
+        `).join('');
+
+            return `
+            <div style="margin-bottom: 2rem;">
+                <h4 style="font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 2px solid ${colorClass}; padding-bottom: 0.5rem; color: #334155;">${title}</h4>
+                <ul style="list-style: none; padding-left: 0;">${listHtml}</ul>
+            </div>
+        `;
+        };
+
+        html += createSection('지식 (Knowledge Elements)', task.knowledge, '#2563eb'); // Blue heading
+        html += createSection('위험 관리 (Risk Management)', task.risk_management, '#dc2626'); // Red heading
+        html += createSection('기술 (Skills)', task.skills, '#059669'); // Green heading
+
+        document.getElementById('contentBody').innerHTML = html;
+    }
+</script>
+{% endblock %}

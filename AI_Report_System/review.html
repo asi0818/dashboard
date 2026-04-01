@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>심의용 보기 · 공정문화 대화형 안전보고 데모</title>
+    <meta name="description" content="심의위원용 검토 화면: AI 초안 기반 최종 판정" />
+    <style>
+        :root {
+            /* Light Mode Default as requested */
+            --bg: #f6f7fb;
+            --panel: #ffffff;
+            --panel2: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --accent: #2f6bff;
+            --accent2: #059669;
+            /* Darker Green for visibility on white */
+            --warn: #b45309;
+            --bad: #ef4444;
+            --good: #10b981;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            --radius: 12px;
+            --max: 1200px;
+            --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+        }
+
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: color-mix(in srgb, var(--bg) 82%, transparent);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand .title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand .title strong {
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .brand .title span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navlink {
+            padding: 8px 10px;
+            border-radius: 10px;
+            color: var(--muted);
+            border: 1px solid transparent;
+        }
+
+        .navlink:hover {
+            color: var(--text);
+            border-color: var(--border);
+            background: color-mix(in srgb, var(--panel) 65%, transparent);
+        }
+
+        main {
+            padding: 22px 0 44px;
+        }
+
+        .pageTitle {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+        }
+
+        .pageTitle h1 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .pageTitle p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Layout */
+        .gridMain {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 1000px) {
+            .gridMain {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel) 85%, transparent);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sectionHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sectionHeader h2 {
+            margin: 0;
+            font-size: 15px;
+            letter-spacing: -0.2px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            background: color-mix(in srgb, var(--panel2) 80%, transparent);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .chip.ai {
+            background: color-mix(in srgb, var(--accent) 15%, transparent);
+            color: var(--accent);
+            border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+
+        /* Report View */
+        .infoGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .infoItem label {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .infoItem div {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .transcriptBox {
+            background: color-mix(in srgb, var(--panel2) 50%, transparent);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+        }
+
+        /* AI Analysis Block */
+        .aiBlock {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent);
+            border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+        }
+
+        .aiTitle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .aiReasonList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .aiReasonList li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .aiReasonList li::before {
+            content: "•";
+            position: absolute;
+            left: 4px;
+            color: var(--accent);
+        }
+
+        /* RAG / Similar Cases */
+        .ragCard {
+            background: color-mix(in srgb, var(--panel2) 40%, transparent);
+            border-radius: 14px;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .ragCard h4 {
+            margin: 0 0 6px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .ragItem {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .ragItem:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .ragScore {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--accent2);
+            min-width: 40px;
+        }
+
+        .ragContent {
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        /* Decision Panel (Right) */
+        .decisionForm {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .radioGroup {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .radioOption {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .radioOption:hover {
+            background: color-mix(in srgb, var(--panel) 100%, transparent);
+        }
+
+        .radioOption.selected {
+            background: color-mix(in srgb, var(--accent) 15%, transparent);
+            border-color: var(--accent);
+        }
+
+        .radioOption input {
+            accent-color: var(--accent);
+        }
+
+        .radioText b {
+            font-size: 14px;
+            display: block;
+        }
+
+        .radioText span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        textarea.commentBox {
+            width: 100%;
+            min-height: 120px;
+            background: color-mix(in srgb, var(--bg) 50%, transparent);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--text);
+            font-family: var(--font);
+            resize: vertical;
+        }
+
+        .btnLarge {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            background: var(--accent);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btnLarge:hover {
+            filter: brightness(1.1);
+        }
+
+        .historyItem {
+            font-size: 12px;
+            color: var(--muted);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 90;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: none;
+            color: var(--text);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="topbar">
+                <div class="brand">
+                    <div class="logo"></div>
+                    <div class="title">
+                        <strong>공정문화 대화형 안전보고 데모</strong>
+                        <span>심의 위원 모드 (Reviewer)</span>
+                    </div>
+                </div>
+                <nav>
+                    <a class="navlink" href="index.html">홈</a>
+                    <a class="navlink" href="report.html">보고하기</a>
+                    <a class="navlink" href="#" style="color:var(--text); border-color:var(--border);">심의용 보기</a>
+                    <a class="navlink" href="help.html">도움말/원칙</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="pageTitle">
+                <div>
+                    <h1>사건 심의 및 판정</h1>
+                    <p>AI 분석 초안과 RAG 유사사례를 참고하여 최종 처분(비처벌 여부)을 결정합니다.</p>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                    <span class="chip" id="connStatus">시스템 상태: 정상</span>
+                    <!-- Case Switcher -->
+                    <div style="display:flex; gap:6px;">
+                        <div style="display:flex; gap:6px;">
+                            <select id="caseSelector"
+                                style="padding:6px 10px; border-radius:12px; border:1px solid var(--border); background:var(--panel2); color:var(--text); width:280px; font-size:13px;">
+                                <option value="">사건을 선택하세요 (Loading...)</option>
+                            </select>
+                            <button class="btnGhost" id="btnRefreshList"
+                                style="padding:6px 12px; font-size:13px;">🔄</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gridMain">
+                <!-- Left Column: Case View & AI Analysis -->
+                <div class="leftCol">
+
+                    <!-- 1. Case Info -->
+                    <div class="card">
+                        <div class="sectionHeader">
+                            <h2>1. 사건 개요 (Case Overview)</h2>
+                            <span class="chip" id="caseId">ID: -</span>
+                        </div>
+
+                        <div class="infoGrid" id="infoGrid">
+                            <div class="infoItem"><label>보고자 역할</label>
+                                <div id="valRole">-</div>
+                            </div>
+                            <div class="infoItem"><label>발생 시각</label>
+                                <div id="valTime">-</div>
+                            </div>
+                            <div class="infoItem"><label>운항 단계</label>
+                                <div id="valPhase">-</div>
+                            </div>
+                            <div class="infoItem"><label>장소/공항</label>
+                                <div id="valLoc">-</div>
+                            </div>
+                            <div class="infoItem"><label>사건 태그</label>
+                                <div id="valTag">-</div>
+                            </div>
+                            <div class="infoItem"><label>규정 인지</label>
+                                <div id="valAware">-</div>
+                            </div>
+                        </div>
+
+                        <div class="transcriptBox">
+                            <strong>[전사 원문 요약]</strong><br />
+                            <span id="valTranscript">데모 데이터를 불러오는 중입니다...</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. AI Analysis -->
+                    <div class="card">
+                        <div class="sectionHeader">
+                            <h2>2. AI 분석 초안 (AI Analysis Draft)</h2>
+                            <span class="chip ai">AI RAG Engine v2.0</span>
+                        </div>
+
+                        <div class="aiBlock" id="aiAnalysisContainer">
+                            <div style="padding:20px; text-align:center; color:#666;">
+                                AI 분석 결과가 이곳에 표시됩니다. (우측 'AI 초안 생성' 클릭)
+                            </div>
+                        </div>
+
+                        <!-- RAG Relevance -->
+                        <div class="ragCard">
+                            <h4>🔍 RAG 기반 유사 사례 (Similar Cases)</h4>
+                            <div id="ragList">
+                                <div class="ragItem">
+                                    <span class="ragScore">92%</span>
+                                    <div class="ragContent">
+                                        <b>CASE-2024-089 (지상활주 중 경로 착오)</b><br />
+                                        비처벌(교육입과). 업무부하로 인한 단순 착오로 판단됨.
+                                    </div>
+                                </div>
+                                <div class="ragItem">
+                                    <span class="ragScore">85%</span>
+                                    <div class="ragContent">
+                                        <b>CASE-2023-112 (주파수 미변경)</b><br />
+                                        비처벌(권고). 관제 지시 혼선이 기여요인으로 인정됨.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RAG Regulations -->
+                        <div class="ragCard">
+                            <h4>📜 관련 규정 (Regulations)</h4>
+                            <div class="ragItem">
+                                <span class="ragScore">Ref</span>
+                                <div class="ragContent">
+                                    <b>FOM 2.3.1 (통신 절차)</b>: 조종사는 주파수 변경 시 등화 및 계기를 교차 확인해야 한다.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Decision Actions -->
+                <div class="rightCol">
+                    <div class="card" style="position:sticky; top:90px;">
+                        <div class="sectionHeader">
+                            <h2>3. 최종 판정 (Decision)</h2>
+                            <span class="chip" style="background:var(--accent); color:#000;">Reviewer Action</span>
+                        </div>
+
+                        <form class="decisionForm" id="formDecision">
+                            <div class="radioGroup">
+                                <label class="radioOption" onclick="selectOption(this, 'non_punitive')">
+                                    <input type="radio" name="decision" value="non_punitive" checked>
+                                    <div class="radioText">
+                                        <b>비처벌 (Non-Punitive)</b>
+                                        <span>단순 오류, 무의도적 실수, 시스템 미비</span>
+                                    </div>
+                                </label>
+
+                                <label class="radioOption" onclick="selectOption(this, 'gray')">
+                                    <input type="radio" name="decision" value="gray">
+                                    <div class="radioText">
+                                        <b>판단 보류 / 추가 조사</b>
+                                        <span>사실 관계 불명확, 회색 영역</span>
+                                    </div>
+                                </label>
+
+                                <label class="radioOption" onclick="selectOption(this, 'punitive')">
+                                    <input type="radio" name="decision" value="punitive">
+                                    <div class="radioText">
+                                        <b>처벌 대상 (Punitive)</b>
+                                        <span>의도적 위반, 음주/약물, 반복적 무시</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div>
+                                <label style="display:block; margin-bottom:6px; font-size:12px; color:var(--muted);">심의
+                                    의견 및 조치 사항</label>
+                                <textarea class="commentBox" id="commentBox"
+                                    placeholder="판정 사유 및 조치 사항(교육, 권고 등)을 입력하세요."></textarea>
+                            </div>
+
+                            <button type="button" class="btnLarge" id="btnSave">판정 저장 및 종결</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="sectionHeader">
+                            <h2>심의 이력</h2>
+                        </div>
+                        <div id="historyList">
+                            <div class="historyItem">이력이 없습니다.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast">저장되었습니다.</div>
+
+    <script>
+        // API Base (relative)
+        const API_RAG_SEARCH = "/api/rag/search";
+
+        // Helper
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.style.display = "block";
+            setTimeout(() => el.style.display = "none", 3000);
+        }
+
+        // Radio logic
+        window.selectOption = function (el, val) {
+            document.querySelectorAll(".radioOption").forEach(r => r.classList.remove("selected"));
+            el.classList.add("selected");
+            el.querySelector("input").checked = true;
+        };
+
+        // Initialize Option Highlight
+        document.querySelectorAll(".radioOption input:checked").forEach(inp => {
+            inp.parentElement.classList.add("selected");
+        });
+
+        // Current Case ID
+        let currentCaseId = null;
+
+        async function loadData() {
+            // Priority: URL Param > LocalStorage (Migration)
+            const urlParams = new URLSearchParams(window.location.search);
+            let caseId = urlParams.get("id");
+
+            // For Demo: If no ID, try to get from localStorage and SYNC to Server first
+            if (!caseId) {
+                const lsKey = "jc_demo_case_v1";
+                const raw = localStorage.getItem(lsKey);
+                if (raw) {
+                    try {
+                        const localData = JSON.parse(raw);
+                        // Sync to server
+                        const res = await fetch("/api/report/submit", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(localData)
+                        });
+                        const j = await res.json();
+                        if (j.ok) {
+                            caseId = j.case_id;
+                            // Update URL to reflect proper state
+                            history.replaceState(null, "", "?id=" + caseId);
+                        }
+                    } catch (e) {
+                        console.error("Sync failed", e);
+                    }
+                }
+            }
+
+            if (!caseId) {
+                document.getElementById("valTranscript").textContent = "불러올 사건 ID가 없습니다. '보고하기'에서 제출해주세요.";
+                return;
+            }
+            currentCaseId = caseId;
+
+            // Fetch from Server
+            try {
+                const res = await fetch(`/api/report/${caseId}`);
+                if (!res.ok) throw new Error("Report not found");
+                const data = await res.json();
+                renderReport(data);
+
+                renderReport(data);
+
+                // Check if AI Analysis already exists (Persistence)
+                if (data.ai_analysis) {
+                    renderAiAnalysis(data.ai_analysis);
+                    // Still fetch RAG similar cases? Maybe yes, but separate valid analysis from RAG search?
+                    // The current architecture couples them. 
+                    // Ideally we want to show the saved analysis but maybe refresh RAG cases list if needed.
+                    // For now, if we have analysis, we assume RAG cases were also part of that flow or we can skip re-fetching.
+                    // Actually, RAG list is separate in UI. Let's try to just load saved analysis. 
+                    // BUT `fetchRag` does both RAG list AND AI Analysis generation.
+                    // Refinement: We should probably still fetch RAG similar cases list if not saved?
+                    // Currently backend doesn't save rag_results explicitly in 'ai_analysis' block of DB, just returns them.
+                    // To keep it simple: If analysis exists, show it. RAG List might be missing until we decouple them.
+                    // However, for user satisfaction of "keeping analysis same", showing saved analysis is key.
+                    // We can call fetchRag for the list but prevent it from overwriting the analysis?
+                    // Or just accept that RAG list reloads. 
+                    // Let's stick to: If saved analysis exists, show it. 
+                    // We still call fetchRag to get similar cases, but we pass the saved analysis to prevent re-generation?
+                    // The API `/api/rag/search` always generates.
+                    // Modification: Let's use the Saved Analysis and SKIP fetchRag for now, 
+                    // OR call fetchRag but ignore its `ai_analysis` part if we already have one?
+                    // Better: loadData shows saved analysis. fetchRag is only called if NO saved analysis exists.
+                } else {
+                    const transcript = (data.input && data.input.transcript_masked) || (data.transcript_masked) || "";
+                    if (transcript) fetchRag(transcript, data.interview_data);
+                }
+
+            } catch (e) {
+                document.getElementById("valTranscript").textContent = "데이터 로드 실패: " + e.message;
+            }
+        }
+
+        function renderReport(data) {
+            // Bind Basic Info
+            document.getElementById("caseId").textContent = "ID: " + (data._case_id || data.case_id || "-");
+
+            const grid = document.getElementById("infoGrid");
+            grid.innerHTML = ""; // Clear placeholders
+
+            // Helper
+            const addItem = (label, value) => {
+                if (!value) return;
+                const div = document.createElement("div");
+                div.className = "infoItem";
+                // Simple label formatting
+                const niceLabel = label.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+                div.innerHTML = `<label>${niceLabel}</label><div>${value}</div>`;
+                grid.appendChild(div);
+            };
+
+            // 1. Dynamic Interview Data
+            if (data.interview_data) {
+                for (const [key, val] of Object.entries(data.interview_data)) {
+                    let displayVal = val;
+                    if (Array.isArray(val)) displayVal = val.join(", ");
+                    if (typeof val === 'object' && val !== null && !Array.isArray(val)) displayVal = JSON.stringify(val); // Fallback
+                    addItem(key, displayVal);
+                }
+            }
+            // 2. Fallback Legacy Confirmations
+            else if (data.confirmations) {
+                const conf = data.confirmations;
+                addItem("Event Time", conf.event_time);
+                addItem("Phase", conf.phase);
+                addItem("Rule Awareness", (conf.rule_awareness === "예" ? "인지함" : conf.rule_awareness));
+                if (conf.recent_training) addItem("Training", conf.recent_training);
+            }
+
+            // Meta Info (Always shown)
+            const meta = data.meta || {};
+            if (meta.role) addItem("Report Role", meta.role);
+            if (meta.location_tag) addItem("Location Tag", meta.location_tag);
+            if (meta.case_tag) addItem("Case Tag", meta.case_tag);
+
+            // Transcript
+            // Support both root-level (new) and input-level (legacy) structure
+            const trans = data.transcript_masked || (data.input && data.input.transcript_masked) || "(내용 없음)";
+            document.getElementById("valTranscript").textContent = trans;
+
+            // Render Review History
+            if (data.review) {
+                const r = data.review;
+                if (r.decision) {
+                    const radios = document.getElementsByName("decision");
+                    radios.forEach(rd => {
+                        if (rd.value === r.decision) {
+                            rd.checked = true;
+                            selectOption(rd.parentElement, r.decision); // UI Update
+                        }
+                    });
+                }
+                if (r.comment) {
+                    document.getElementById("commentBox").value = r.comment;
+                }
+
+                const d = new Date(r.reviewed_at);
+                const hist = document.getElementById("historyList");
+                hist.innerHTML = `<div class="historyItem">📅 ${d.toLocaleString()} - 심의 종결 (서버 저장됨)</div>`;
+            }
+        }
+
+        function renderAiAnalysis(analysis) {
+            const container = document.getElementById("aiAnalysisContainer");
+            const tem = analysis.tem_analysis || {};
+            const mgmt = analysis.tem_management || [];
+            const path = analysis.culpability_path || [];
+
+            // Helper: Remove "- " and "[CODE]"
+            const clean = (s) => s.replace(/^-\s*/, '').replace(/\[.*?\]\s*/, '').trim();
+
+            // Helper: Render Management Table
+            const renderMgmt = (filter) => {
+                const items = mgmt.filter(m => m.category.includes(filter));
+                if (items.length === 0) return '';
+                return `
+                    <div style="background:rgba(0,0,0,0.02); border-left:3px solid var(--accent); padding:10px; margin:5px 0 15px 0;">
+                        <div style="font-size:0.85em; font-weight:bold; color:var(--muted); margin-bottom:5px;">🛡️ 관리 활동 평가</div>
+                        <table style="width:100%; border-collapse:collapse; font-size:0.9em;">
+                            ${items.map(m => {
+                    let c = '#ef4444';
+                    if (m.score === 1) c = '#f59e0b';
+                    if (m.score === 2) c = '#10b981';
+                    return `
+                                    <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+                                        <td style="padding:4px; font-weight:bold; color:${c}; width:40px; vertical-align:top;">${m.score}/2</td>
+                                        <td style="padding:4px; color:var(--text); vertical-align:top;">${m.evidence} <span style="font-size:0.8em; color:var(--muted);">(${m.code})</span></td>
+                                    </tr>
+                                `;
+                }).join('')}
+                        </table>
+                    </div>
+                `;
+            };
+
+            container.innerHTML = `
+                <div style="padding:10px;">
+                    <h3 style="font-size:15px; color:var(--accent); margin-top:0; margin-bottom:10px;">💡 불안전행위에 대한 책임 수준 제언</h3>
+                    <div style="background:rgba(0,0,0,0.04); padding:12px; border-radius:6px; margin-bottom:10px; font-weight:bold; font-size:1.05em; line-height:1.4; color:var(--text); border:1px solid rgba(0,0,0,0.05);">
+                        ${analysis.culpability_suggestion || '(결과 없음)'}
+                    </div>
+
+                    ${path.length > 0 ? `
+                        <div style="background:rgba(0,0,0,0.02); padding:10px; border-radius:6px; margin-bottom:20px; font-size:0.9em; border:1px solid rgba(0,0,0,0.05);">
+                            <div style="font-weight:bold; color:var(--muted); margin-bottom:6px;">⚖️ 판단 경로 (Decision Path):</div>
+                            <ul style="margin:0; padding-left:20px; color:var(--text); line-height:1.5;">
+                                ${path.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+
+                    <h3 style="font-size:15px; color:var(--text); margin-bottom:10px; border-top:1px solid #e2e8f0; padding-top:15px;">📊 TEM 분류</h3>
+                    <div style="background:rgba(0,0,0,0.04); padding:15px; border-radius:6px; margin-bottom:20px; font-size:0.95em; border:1px solid rgba(0,0,0,0.05);">
+                        
+                        <div style="margin-bottom:5px;"><strong style="color:#d946ef;">위협 (Threats):</strong></div>
+                        <ul style="margin-top:0; margin-bottom:5px; padding-left:20px; color:var(--text); line-height:1.5;">
+                            ${(tem.threats && tem.threats.length > 0) ? tem.threats.map(t => `<li>${clean(t)}</li>`).join('') : '<li>식별된 위협 없음</li>'}
+                        </ul>
+                        ${renderMgmt('Threat')}
+
+                        <div style="margin-bottom:5px; margin-top:15px;"><strong style="color:#f59e0b;">오류 (Errors):</strong></div>
+                        <ul style="margin-top:0; margin-bottom:5px; padding-left:20px; color:var(--text); line-height:1.5;">
+                            ${(tem.errors && tem.errors.length > 0) ? tem.errors.map(e => `<li>${clean(e)}</li>`).join('') : '<li>식별된 오류 없음</li>'}
+                        </ul>
+                        ${renderMgmt('Unsafe Act')}
+
+                        <div style="margin-bottom:5px; margin-top:15px;"><strong style="color:#ef4444;">불안전한 항공기 상태 (UAS):</strong></div>
+                        <ul style="margin-top:0; margin-bottom:5px; padding-left:20px; color:var(--text); line-height:1.5;">
+                            ${(tem.uas && tem.uas.length > 0) ? tem.uas.map(u => `<li>${clean(u)}</li>`).join('') : '<li>식별된 상태 없음</li>'}
+                        </ul>
+                        ${renderMgmt('UAS')}
+
+                        <div style="margin-bottom:5px; margin-top:15px;"><strong style="color:#10b981;">결과 (Result):</strong></div>
+                        <div style="padding-left:5px; color:var(--text);">
+                           ${tem.result || '-'}
+                        </div>
+                    </div>
+
+                    <h3 style="font-size:15px; color:var(--text); margin-bottom:10px; border-top:1px solid #e2e8f0; padding-top:15px;">📝 종합 (Synthesis)</h3>
+                    <div style="background:rgba(0,0,0,0.04); padding:15px; border-radius:6px; line-height:1.6; white-space: pre-wrap; color:var(--text); border:1px solid rgba(0,0,0,0.05);">
+                        ${analysis.overall_synthesis || '(종합 의견 없음)'}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function fetchRag(queryText, interviewData) {
+            try {
+                // Send POST with Transcript + Interview Data
+                const res = await fetch(API_RAG_SEARCH, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        query: queryText,
+                        interview_data: interviewData || {}
+                    })
+                });
+                const j = await res.json();
+
+                if (j.ok && j.results) {
+                    const listEl = document.getElementById("ragList");
+                    listEl.innerHTML = "";
+                    j.results.forEach(r => {
+                        const div = document.createElement("div");
+                        div.className = "ragItem";
+                        div.innerHTML = `
+                            <span class="ragScore">${Math.round(r.score * 100)}%</span>
+                            <div class="ragContent">
+                                <b>${r.title}</b><br/>
+                                ${r.summary}<br/>
+                                <span style="font-size:11px;color:#7aa2ff;">(유사점: ${r.similar_point})</span>
+                            </div>
+                        `;
+                        listEl.appendChild(div);
+                    });
+
+                    // Update AI Analysis from Server
+                    if (j.ai_analysis) {
+                        renderAiAnalysis(j.ai_analysis);
+
+                        // PERSIST: Save this analysis to the backend immediately
+                        if (currentCaseId) {
+                            fetch(`/api/report/${currentCaseId}/analysis`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(j.ai_analysis)
+                            }).catch(console.error); // Background save
+                        }
+                    }
+
+                }
+            } catch (e) {
+                console.error("RAG Error", e);
+                document.getElementById("aiAnalysisContainer").innerHTML = `<div style="padding:20px; color:red;">AI 분석 중 오류 발생: ${e.message}</div>`;
+            }
+        }
+
+        // Save Action
+        document.getElementById("btnSave").addEventListener("click", async () => {
+            if (!currentCaseId) return;
+
+            const decision = document.querySelector('input[name="decision"]:checked').value;
+            const comment = document.getElementById("commentBox").value;
+
+            try {
+                const res = await fetch(`/api/report/${currentCaseId}/review`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        decision: decision,
+                        comment: comment,
+                        reviewer_id: "demo_reviewer" // Mock
+                    })
+                });
+                const j = await res.json();
+                if (j.ok) {
+                    showToast("서버에 판정 결과가 저장되었습니다.");
+
+                    // Update History UI
+                    const hist = document.getElementById("historyList");
+                    hist.innerHTML = `<div class="historyItem">📅 ${new Date().toLocaleString()} - 심의 종결 (${decision})</div>` + hist.innerHTML;
+                } else {
+                    showToast("저장 실패: " + (j.error || "Unknown"));
+                }
+            } catch (e) {
+                showToast("통신 오류: " + e.message);
+            }
+        });
+
+        // Init
+        // 1. Populate Dropdown
+        async function populateCaseList() {
+            const selector = document.getElementById("caseSelector");
+            try {
+                const res = await fetch("/api/report/list");
+                const data = await res.json();
+
+                selector.innerHTML = '<option value="">사건을 선택하세요</option>';
+
+                if (data.ok && data.cases) {
+                    data.cases.forEach(c => {
+                        const opt = document.createElement("option");
+                        opt.value = c.case_id;
+                        // Format: [YYYY-MM-DD] Case ID
+                        const dateStr = c.updated_at ? c.updated_at.split(' ')[0] : 'N/A';
+                        opt.textContent = `[${dateStr}] ${c.case_id}`;
+                        selector.appendChild(opt);
+                    });
+                }
+            } catch (e) {
+                selector.innerHTML = '<option value="">목록 로드 실패</option>';
+                console.error(e);
+            }
+        }
+
+        window.onload = async () => {
+            await populateCaseList();
+
+            // Check URL param or default
+            const urlParams = new URLSearchParams(window.location.search);
+            const caseId = urlParams.get('id'); // Note: previous code used 'id'
+
+            if (caseId) {
+                currentCaseId = caseId;
+                document.getElementById("caseSelector").value = caseId;
+                loadData(caseId);
+            } else {
+                // If no ID, maybe load the first one?
+                // loadData(); // Default demo logic
+            }
+
+            // Change Event
+            document.getElementById("caseSelector").addEventListener("change", (e) => {
+                const val = e.target.value;
+                if (val) {
+                    // Update URL
+                    const newUrl = new URL(window.location);
+                    newUrl.searchParams.set('id', val);
+                    window.history.pushState({}, '', newUrl);
+
+                    loadData(val);
+                }
+            });
+
+            // Refresh List
+            document.getElementById("btnRefreshList").addEventListener("click", populateCaseList);
+        };
+
+    </script>
+</body>
+
+</html>

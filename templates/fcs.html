@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQup Flight Control System</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; height: 100vh; overflow: hidden; display: flex; }
+
+        /* Left Panel - Station List */
+        .panel-left {
+            width: 200px; min-width: 200px;
+            background: #1e293b; border-right: 1px solid #334155;
+            display: flex; flex-direction: column;
+        }
+        .panel-left h2 {
+            padding: 12px 16px; font-size: 14px; color: #94a3b8;
+            border-bottom: 1px solid #334155; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .station-list { flex: 1; overflow-y: auto; padding: 8px; }
+        .station-item {
+            padding: 10px 12px; border-radius: 8px; margin-bottom: 4px;
+            cursor: pointer; transition: background 0.15s; display: flex; align-items: center; gap: 10px;
+        }
+        .station-item:hover { background: #334155; }
+        .station-item.selected { background: #1d4ed8; }
+        .station-dot {
+            width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+        }
+        .dot-connected { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+        .dot-disconnected { background: #64748b; }
+        .station-info { flex: 1; min-width: 0; }
+        .station-id { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+        .station-user { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .quick-actions { padding: 8px; border-top: 1px solid #334155; }
+        .btn-action {
+            width: 100%; padding: 8px; margin-bottom: 4px; border: none; border-radius: 6px;
+            font-size: 12px; cursor: pointer; font-weight: 600;
+        }
+        .btn-freeze { background: #dc2626; color: white; }
+        .btn-reset { background: #334155; color: #e2e8f0; }
+        .btn-freeze:hover { background: #b91c1c; }
+        .btn-reset:hover { background: #475569; }
+
+        /* Center - Map */
+        .panel-center { flex: 1; position: relative; }
+        .panel-center iframe { width: 100%; height: 100%; border: none; }
+        .ws-status {
+            position: absolute; top: 8px; left: 8px; padding: 4px 10px;
+            border-radius: 4px; font-size: 11px; font-weight: 600; z-index: 10;
+        }
+        .ws-connected { background: rgba(34,197,94,0.2); color: #22c55e; }
+        .ws-disconnected { background: rgba(239,68,68,0.2); color: #ef4444; }
+
+        /* Right Panel - Telemetry + Controls */
+        .panel-right {
+            width: 280px; min-width: 280px;
+            background: #1e293b; border-left: 1px solid #334155;
+            display: flex; flex-direction: column; overflow-y: auto;
+        }
+        .telem-section {
+            padding: 12px 16px; border-bottom: 1px solid #334155;
+        }
+        .telem-section h3 {
+            font-size: 11px; color: #64748b; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 8px;
+        }
+        .telem-row {
+            display: flex; justify-content: space-between; padding: 3px 0;
+            font-size: 13px;
+        }
+        .telem-label { color: #94a3b8; }
+        .telem-value { color: #e2e8f0; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .telem-value.big { font-size: 20px; color: #3b82f6; }
+
+        .selected-title {
+            padding: 12px 16px; border-bottom: 1px solid #334155;
+            font-size: 15px; font-weight: 700; color: #e2e8f0;
+        }
+        .no-selection {
+            padding: 40px 16px; text-align: center; color: #64748b; font-size: 13px;
+        }
+
+        /* Control buttons */
+        .controls { padding: 12px 16px; }
+        .controls h3 {
+            font-size: 11px; color: #64748b; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 8px;
+        }
+        .ctrl-btn {
+            width: 100%; padding: 10px; margin-bottom: 6px; border: 1px solid #334155;
+            border-radius: 8px; background: #0f172a; color: #e2e8f0;
+            cursor: pointer; font-size: 13px; text-align: left; transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: #3b82f6; background: #1e293b; }
+        .ctrl-btn i { margin-right: 8px; color: #3b82f6; width: 16px; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Left Panel: Station List -->
+    <div class="panel-left">
+        <h2><i class="fas fa-tower-broadcast"></i> Stations</h2>
+        <div class="station-list" id="stationList"></div>
+        <div class="quick-actions">
+            <button class="btn-action btn-freeze" onclick="sendAll('pause',{paused:true})">
+                <i class="fas fa-pause"></i> 전체 정지
+            </button>
+            <button class="btn-action btn-reset" onclick="sendAll('reset_failures',{})">
+                <i class="fas fa-redo"></i> 전체 복구
+            </button>
+        </div>
+    </div>
+
+    <!-- Center: Map -->
+    <div class="panel-center">
+        <div class="ws-status ws-disconnected" id="wsStatus">Disconnected</div>
+        <iframe id="mapFrame" src="https://map.aqup.kr/" allow="fullscreen"></iframe>
+    </div>
+
+    <!-- Right Panel: Telemetry + Controls -->
+    <div class="panel-right" id="rightPanel">
+        <div class="no-selection" id="noSelection">
+            <i class="fas fa-helicopter" style="font-size:32px; margin-bottom:12px; display:block; color:#334155;"></i>
+            스테이션을 선택하세요
+        </div>
+        <div id="telemPanel" style="display:none;">
+            <div class="selected-title" id="selectedTitle">SIM-01</div>
+
+            <div class="telem-section">
+                <h3>Position</h3>
+                <div class="telem-row"><span class="telem-label">ALT (MSL)</span><span class="telem-value big" id="tAlt">---</span></div>
+                <div class="telem-row"><span class="telem-label">ALT (AGL)</span><span class="telem-value" id="tAgl">---</span></div>
+                <div class="telem-row"><span class="telem-label">HDG</span><span class="telem-value" id="tHdg">---</span></div>
+                <div class="telem-row"><span class="telem-label">LAT</span><span class="telem-value" id="tLat">---</span></div>
+                <div class="telem-row"><span class="telem-label">LON</span><span class="telem-value" id="tLon">---</span></div>
+            </div>
+
+            <div class="telem-section">
+                <h3>Speed</h3>
+                <div class="telem-row"><span class="telem-label">IAS</span><span class="telem-value big" id="tIas">---</span></div>
+                <div class="telem-row"><span class="telem-label">GS</span><span class="telem-value" id="tGs">---</span></div>
+                <div class="telem-row"><span class="telem-label">VS</span><span class="telem-value" id="tVs">---</span></div>
+            </div>
+
+            <div class="telem-section">
+                <h3>Attitude</h3>
+                <div class="telem-row"><span class="telem-label">Pitch</span><span class="telem-value" id="tPitch">---</span></div>
+                <div class="telem-row"><span class="telem-label">Roll</span><span class="telem-value" id="tRoll">---</span></div>
+            </div>
+
+            <div class="telem-section">
+                <h3>Engine</h3>
+                <div class="telem-row"><span class="telem-label">RPM</span><span class="telem-value" id="tRpm">---</span></div>
+                <div class="telem-row"><span class="telem-label">MP</span><span class="telem-value" id="tMp">---</span></div>
+                <div class="telem-row"><span class="telem-label">Fuel</span><span class="telem-value" id="tFuel">---</span></div>
+            </div>
+
+            <div class="controls">
+                <h3>Controls</h3>
+                <button class="ctrl-btn" onclick="cmdReposition()"><i class="fas fa-map-marker-alt"></i>위치 이동</button>
+                <button class="ctrl-btn" onclick="cmdFailure()"><i class="fas fa-exclamation-triangle"></i>고장 설정</button>
+                <button class="ctrl-btn" onclick="cmdTime()"><i class="fas fa-clock"></i>시간 변경</button>
+                <button class="ctrl-btn" onclick="cmdPause()"><i class="fas fa-pause-circle"></i>일시정지 / 재개</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ─── State ───
+        let ws = null;
+        let stations = {};  // station_id -> telemetry data
+        let selectedStation = null;
+        const WS_URL = (location.protocol === 'https:' ? 'wss://' : 'ws://') +
+                        location.host + '/ws/fcs/instructor';
+
+        // ─── WebSocket ───
+        function connectWS() {
+            ws = new WebSocket(WS_URL);
+
+            ws.onopen = () => {
+                document.getElementById('wsStatus').className = 'ws-status ws-connected';
+                document.getElementById('wsStatus').textContent = 'Connected';
+            };
+
+            ws.onclose = () => {
+                document.getElementById('wsStatus').className = 'ws-status ws-disconnected';
+                document.getElementById('wsStatus').textContent = 'Disconnected';
+                setTimeout(connectWS, 3000);
+            };
+
+            ws.onerror = () => {
+                ws.close();
+            };
+
+            ws.onmessage = (evt) => {
+                const msg = JSON.parse(evt.data);
+                if (msg.type === 'stations_update') {
+                    stations = msg.stations;
+                    renderStations();
+                    if (selectedStation && stations[selectedStation]) {
+                        renderTelemetry(stations[selectedStation]);
+                    }
+                    // Update map overlay
+                    updateMapOverlay(stations);
+                } else if (msg.type === 'station_event') {
+                    // handled via next stations_update
+                } else if (msg.type === 'cmd_ack') {
+                    console.log('CMD ACK:', msg);
+                }
+            };
+        }
+
+        // ─── Render Station List ───
+        function renderStations() {
+            const list = document.getElementById('stationList');
+            const allIds = ['SIM-01','SIM-02','SIM-03','SIM-04','SIM-05','SIM-06','SIM-07','SIM-08'];
+            let html = '';
+            allIds.forEach(sid => {
+                const data = stations[sid];
+                const connected = data && data.pos;
+                const userName = data ? (data.user_name || '--') : '--';
+                const sel = selectedStation === sid ? ' selected' : '';
+                html += `<div class="station-item${sel}" onclick="selectStation('${sid}')">
+                    <div class="station-dot ${connected ? 'dot-connected' : 'dot-disconnected'}"></div>
+                    <div class="station-info">
+                        <div class="station-id">${sid}</div>
+                        <div class="station-user">${userName}</div>
+                    </div>
+                </div>`;
+            });
+            list.innerHTML = html;
+        }
+
+        // ─── Select Station ───
+        function selectStation(sid) {
+            selectedStation = sid;
+            document.getElementById('noSelection').style.display = 'none';
+            document.getElementById('telemPanel').style.display = '';
+            document.getElementById('selectedTitle').textContent =
+                sid + (stations[sid]?.user_name ? ' - ' + stations[sid].user_name : '');
+            renderStations();
+            if (stations[sid]) renderTelemetry(stations[sid]);
+        }
+
+        // ─── Render Telemetry ───
+        function renderTelemetry(t) {
+            if (!t || !t.pos) return;
+            document.getElementById('tAlt').textContent = Math.round(t.pos.alt_msl_ft) + ' ft';
+            document.getElementById('tAgl').textContent = Math.round(t.pos.alt_agl_ft) + ' ft';
+            document.getElementById('tHdg').textContent = Math.round(t.att.hdg) + '\u00B0';
+            document.getElementById('tLat').textContent = t.pos.lat.toFixed(4);
+            document.getElementById('tLon').textContent = t.pos.lon.toFixed(4);
+            document.getElementById('tIas').textContent = Math.round(t.spd.ias_kts) + ' kts';
+            document.getElementById('tGs').textContent = Math.round(t.spd.gs_kts) + ' kts';
+            document.getElementById('tVs').textContent = Math.round(t.spd.vsi_fpm) + ' fpm';
+            document.getElementById('tPitch').textContent = t.att.pitch.toFixed(1) + '\u00B0';
+            document.getElementById('tRoll').textContent = t.att.roll.toFixed(1) + '\u00B0';
+            document.getElementById('tRpm').textContent = Math.round(t.eng.rpm);
+            document.getElementById('tMp').textContent = t.eng.mp_inhg.toFixed(1) + ' inHg';
+            document.getElementById('tFuel').textContent = t.eng.fuel_lbs.toFixed(0) + ' lbs';
+        }
+
+        // ─── Map Overlay (postMessage to AeroMap iframe) ───
+        function updateMapOverlay(stationsData) {
+            const mapFrame = document.getElementById('mapFrame');
+            if (mapFrame && mapFrame.contentWindow) {
+                mapFrame.contentWindow.postMessage({
+                    type: 'fcs_update',
+                    stations: stationsData
+                }, '*');
+            }
+        }
+
+        // ─── Send Command ───
+        function sendCmd(target, action, params) {
+            if (!ws || ws.readyState !== WebSocket.OPEN) return;
+            ws.send(JSON.stringify({
+                type: 'cmd',
+                target: target,
+                action: action,
+                cmd_id: crypto.randomUUID(),
+                params: params || {}
+            }));
+        }
+
+        function sendAll(action, params) { sendCmd('ALL', action, params); }
+
+        // ─── Control Actions (Phase 2 stubs) ───
+        function cmdReposition() {
+            if (!selectedStation) return;
+            const lat = prompt('위도 (Latitude):', '37.46');
+            const lon = prompt('경도 (Longitude):', '126.44');
+            const alt = prompt('고도 (ft):', '3000');
+            const hdg = prompt('방위 (Heading):', '0');
+            if (lat && lon) {
+                sendCmd(selectedStation, 'reposition', {
+                    lat: parseFloat(lat), lon: parseFloat(lon),
+                    alt_ft: parseInt(alt), hdg: parseInt(hdg)
+                });
+            }
+        }
+
+        function cmdFailure() {
+            if (!selectedStation) return;
+            alert('고장 설정 기능은 Phase 2에서 구현됩니다.');
+        }
+
+        function cmdTime() {
+            if (!selectedStation) return;
+            alert('시간 변경 기능은 Phase 2에서 구현됩니다.');
+        }
+
+        function cmdPause() {
+            if (!selectedStation) return;
+            sendCmd(selectedStation, 'pause', { paused: true });
+        }
+
+        // ─── Init ───
+        renderStations();
+        connectWS();
+    </script>
+</body>
+</html>

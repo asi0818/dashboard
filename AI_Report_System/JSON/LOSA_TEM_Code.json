@@ -1,0 +1,3107 @@
+{
+    "schema": "TEM_LOSA_CODES_V1",
+    "meta": {
+        "title": "TEM (Threat-Error-Undesired Aircraft State) code table based on LOSA appendices",
+        "source_document": "한국공군 공중기동기 LOSA 매뉴얼",
+        "source_document_date": "2017-12-15",
+        "extracted_from_pdf": "한국공군공중기동기LOSA매뉴얼_JK_TJ_1204.pdf",
+        "extraction_timestamp": "2026-01-01T10:56:58",
+        "notes_ko": [
+            "본 JSON은 LOSA 부록(별지) 코드표를 TEM 체계(위협-에러-불안전한 항공기 상태)로 정리한 데이터베이스용 분류표입니다.",
+            "동일 코드(예: GR1)는 '위협(지상지원)'과 '불안전한 항공기 상태(지상항법)'에 중복 등장할 수 있으므로, 전역 식별자로는 id 필드(예: THREAT_GR1, UAS_GR1)를 사용하십시오.",
+            "원문 표에서 'z – Other ...'는 기타(Other) 범주를 의미합니다. intent/other 플래그는 설명 문자열을 기반으로 자동 부여되었습니다."
+        ]
+    },
+    "tem": {
+        "threats": {
+            "categories": [
+                {
+                    "category_id": "WEATHER",
+                    "category_name_en": "Weather",
+                    "category_name_ko": "기상",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "W"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_W1",
+                            "code": "W1",
+                            "description_en": "Crosswind, tailwind, gusty or high winds aloft",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_W2",
+                            "code": "W2",
+                            "description_en": "Icing only",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_W3",
+                            "code": "W3",
+                            "description_en": "IMC only",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_W4",
+                            "code": "W4",
+                            "description_en": "Thunderstorms/turbulence",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_W5",
+                            "code": "W5",
+                            "description_en": "Windshear",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_W6",
+                            "code": "W6",
+                            "description_en": "z – Other adverse weather threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "AIRSTRIP",
+                    "category_name_en": "Airstrip",
+                    "category_name_ko": "비행장/활주로·유도로",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "A"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_A1",
+                            "code": "A1",
+                            "description_en": "Airstrip construction",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_A2",
+                            "code": "A2",
+                            "description_en": "Contaminated taxiway/runway",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_A3",
+                            "code": "A3",
+                            "description_en": "Lack of or faded signage/markings",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_A4",
+                            "code": "A4",
+                            "description_en": "Complex takeoff/approach requirements(difficult SID/STAR, non-radar environment or noise abatement procedures)",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_A5",
+                            "code": "A5",
+                            "description_en": "Out–of–service/malfunctioning NAVAID/ILS/PAPI",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_A6",
+                            "code": "A6",
+                            "description_en": "Other runway threats",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_A7",
+                            "code": "A7",
+                            "description_en": "Other taxiway/ramp threats",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_A8",
+                            "code": "A8",
+                            "description_en": "z – Other airstrip threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "ATC",
+                    "category_name_en": "ATC",
+                    "category_name_ko": "관제(ATC)",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "AT"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_AT1",
+                            "code": "AT1",
+                            "description_en": "ATC command – challenging clearances, late changes",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AT2",
+                            "code": "AT2",
+                            "description_en": "ATC error",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AT3",
+                            "code": "AT3",
+                            "description_en": "ATC language difficulty",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AT4",
+                            "code": "AT4",
+                            "description_en": "ATC non–standard phraseology",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AT5",
+                            "code": "AT5",
+                            "description_en": "ATC radio congestion",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AT6",
+                            "code": "AT6",
+                            "description_en": "ATC runway change",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AT7",
+                            "code": "AT7",
+                            "description_en": "Similar call signs",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AT8",
+                            "code": "AT8",
+                            "description_en": "z – Other ATC threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "ENV_OP_PRESSURE",
+                    "category_name_en": "Environment Operational Pressure",
+                    "category_name_ko": "환경·운항 압력",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "EO"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_EO1",
+                            "code": "EO1",
+                            "description_en": "ATIS or ACARS communication",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_EO2",
+                            "code": "EO2",
+                            "description_en": "GPWS warning",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_EO3",
+                            "code": "EO3",
+                            "description_en": "TCAS RA",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_EO4",
+                            "code": "EO4",
+                            "description_en": "Terrain",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_EO5",
+                            "code": "EO5",
+                            "description_en": "Traffic (air or ground congestion)",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_EO6",
+                            "code": "EO6",
+                            "description_en": "z –Other environmental operational pressure threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "AIRCRAFT_MALFUNCTION",
+                    "category_name_en": "Aircraft Malfunction",
+                    "category_name_ko": "항공기 고장/이상",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "AM"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_AM1",
+                            "code": "AM1",
+                            "description_en": "Aircraft malfunction unexpected by crew",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AM2",
+                            "code": "AM2",
+                            "description_en": "Automation event or anomaly",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AM3",
+                            "code": "AM3",
+                            "description_en": "MEL/CDL with operational implications",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AM4",
+                            "code": "AM4",
+                            "description_en": "z – Other aircraft malfunction threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "OP_MISSION_PRESSURE",
+                    "category_name_en": "Operational Mission Pressure",
+                    "category_name_ko": "운항/임무 압력",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "AO"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_AO1",
+                            "code": "AO1",
+                            "description_en": "Crewing event",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AO2",
+                            "code": "AO2",
+                            "description_en": "Operational time pressure (mission delay, unplanned mission or aircraft availability)",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_AO3",
+                            "code": "AO3",
+                            "description_en": "z – Other military operational mission pressure threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "REAR_FUSELAGE",
+                    "category_name_en": "Rear Fuselage",
+                    "category_name_ko": "후방 동체/화물·램프",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "C"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_C1",
+                            "code": "C1",
+                            "description_en": "Loading/Offloading event/distraction/interruption",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_C2",
+                            "code": "C2",
+                            "description_en": "Load Master error",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_C3",
+                            "code": "C3",
+                            "description_en": "Rear Ramp event",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_C4",
+                            "code": "C4",
+                            "description_en": "z – Other rear fuselage threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "DISPATCH_PAPERWORK",
+                    "category_name_en": "Dispatch/Paperwork",
+                    "category_name_ko": "운항관리/서류",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "D"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_D1",
+                            "code": "D1",
+                            "description_en": "Dispatch/paperwork error",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_D2",
+                            "code": "D2",
+                            "description_en": "Dispatch/paperwork event",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_D3",
+                            "code": "D3",
+                            "description_en": "z – Other dispatch/paperwork threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "GROUND_SUPPORT",
+                    "category_name_en": "Ground Support",
+                    "category_name_ko": "지상지원",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "GR"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_GR1",
+                            "code": "GR1",
+                            "description_en": "Ground crew error",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_GR2",
+                            "code": "GR2",
+                            "description_en": "Ground handling event",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_GR3",
+                            "code": "GR3",
+                            "description_en": "z – Other support threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 56
+                        }
+                    ]
+                },
+                {
+                    "category_id": "GROUND_MAINTENANCE",
+                    "category_name_en": "Ground Maintenance",
+                    "category_name_ko": "정비",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "GM"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_GM1",
+                            "code": "GM1",
+                            "description_en": "Maintenance error",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_GM2",
+                            "code": "GM2",
+                            "description_en": "Maintenance event",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 56
+                        },
+                        {
+                            "id": "THREAT_GM3",
+                            "code": "GM3",
+                            "description_en": "z – Other ground maintenance threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 57
+                        }
+                    ]
+                },
+                {
+                    "category_id": "MANUALS_CHARTS",
+                    "category_name_en": "Aircraft Manuals/Charts",
+                    "category_name_ko": "매뉴얼/차트",
+                    "type": "THREAT",
+                    "code_prefixes": [
+                        "M"
+                    ],
+                    "codes": [
+                        {
+                            "id": "THREAT_M1",
+                            "code": "M1",
+                            "description_en": "Chart error",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 57
+                        },
+                        {
+                            "id": "THREAT_M2",
+                            "code": "M2",
+                            "description_en": "Manual error",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 57
+                        },
+                        {
+                            "id": "THREAT_M3",
+                            "code": "M3",
+                            "description_en": "z – Other manuals/chart threat",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 57
+                        }
+                    ]
+                }
+            ]
+        },
+        "errors": {
+            "operational_errors": {
+                "categories": [
+                    {
+                        "category_id": "AUTOMATION",
+                        "category_name_en": "Automation",
+                        "category_name_ko": "자동화",
+                        "type": "ERROR",
+                        "code_prefixes": [
+                            "AU"
+                        ],
+                        "codes": [
+                            {
+                                "id": "ERROR_AU1",
+                                "code": "AU1",
+                                "description_en": "Discretionary omission of FMC/FMGC data",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU2",
+                                "code": "AU2",
+                                "description_en": "Failure to execute a FMC/FMGC mode when needed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU3",
+                                "code": "AU3",
+                                "description_en": "Failure to execute a MCP/FCU mode when needed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU4",
+                                "code": "AU4",
+                                "description_en": "Failure to use flight directors",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU5",
+                                "code": "AU5",
+                                "description_en": "Manual aircraft control with MCP/FCU mode engaged",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU6",
+                                "code": "AU6",
+                                "description_en": "Omitted/wrong waypoint or route settings entered into the FMC/FMGC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU7",
+                                "code": "AU7",
+                                "description_en": "Other MCP/FCU error",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU8",
+                                "code": "AU8",
+                                "description_en": "Other wrong FMC/FMGC entries",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU9",
+                                "code": "AU9",
+                                "description_en": "Wrong altitude entered into the FMC/FMGC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU10",
+                                "code": "AU10",
+                                "description_en": "Wrong approach selected in FMC/FMGC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU11",
+                                "code": "AU11",
+                                "description_en": "Wrong FMC/FMGC format for input",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU12",
+                                "code": "AU12",
+                                "description_en": "Wrong FMC/FMGC page displayed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU13",
+                                "code": "AU13",
+                                "description_en": "Wrong MCP/FCU altitude setting dialed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU14",
+                                "code": "AU14",
+                                "description_en": "Wrong MCP/FCU course setting dialed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU15",
+                                "code": "AU15",
+                                "description_en": "Wrong MCP/FCU heading set or dialed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU16",
+                                "code": "AU16",
+                                "description_en": "Wrong MCP/FCU mode executed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU17",
+                                "code": "AU17",
+                                "description_en": "Wrong MCP/FCU mode left engaged",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU18",
+                                "code": "AU18",
+                                "description_en": "Wrong MCP/FCU navigation select setting (NAV,GPS,ILS,VOR switch)",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU19",
+                                "code": "AU19",
+                                "description_en": "Wrong MCP/FCU setting on autothrottle switch",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU20",
+                                "code": "AU20",
+                                "description_en": "Wrong MCP/FCU speed setting dialed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU21",
+                                "code": "AU21",
+                                "description_en": "Wrong MCP/FCU vertical speed/flight path angle setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU22",
+                                "code": "AU22",
+                                "description_en": "Wrong mode executed in the FMC/FMGC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU23",
+                                "code": "AU23",
+                                "description_en": "Wrong mode left engaged in the FMC/FMGC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU24",
+                                "code": "AU24",
+                                "description_en": "Wrong present position entered into the FMC/FMGC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU25",
+                                "code": "AU25",
+                                "description_en": "Wrong setting on the MCP/FCU autopilot or flight director switch",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU26",
+                                "code": "AU26",
+                                "description_en": "Wrong speed setting entered into the FMC/FMGC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU27",
+                                "code": "AU27",
+                                "description_en": "Wrong weight and balance calculations entered into FMC/FMGC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU28",
+                                "code": "AU28",
+                                "description_en": "Intentional Noncompliance – Nonstandard or wrong MCP/FCU settings",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU29",
+                                "code": "AU29",
+                                "description_en": "Intentional Noncompliance – Nonstandard automation usage",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU30",
+                                "code": "AU30",
+                                "description_en": "Intentional Noncompliance – Other automation error",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_AU31",
+                                "code": "AU31",
+                                "description_en": "z – Other automation error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 58
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "FLIGHT_CONTROL",
+                        "category_name_en": "Flight Control",
+                        "category_name_ko": "비행조종/추력·구성",
+                        "type": "ERROR",
+                        "code_prefixes": [
+                            "FC"
+                        ],
+                        "codes": [
+                            {
+                                "id": "ERROR_FC1",
+                                "code": "FC1",
+                                "description_en": "Attempting to use INOP controls",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC2",
+                                "code": "FC2",
+                                "description_en": "Decision to use wrong thrust/power",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC3",
+                                "code": "FC3",
+                                "description_en": "Failure to engage thrust reversers on landing",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC4",
+                                "code": "FC4",
+                                "description_en": "Failure to raise or lower landing gear on schedule",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC5",
+                                "code": "FC5",
+                                "description_en": "Wrong autothrottle setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC6",
+                                "code": "FC6",
+                                "description_en": "Wrong autobrake setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC7",
+                                "code": "FC7",
+                                "description_en": "Wrong flaps setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC8",
+                                "code": "FC8",
+                                "description_en": "Wrong thrust/power settings",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC9",
+                                "code": "FC9",
+                                "description_en": "Wrong speed brakes setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC10",
+                                "code": "FC10",
+                                "description_en": "Wrong spoilers setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC11",
+                                "code": "FC11",
+                                "description_en": "Wrong stab trim settings",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC12",
+                                "code": "FC12",
+                                "description_en": "Wrong thrust reversers setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC13",
+                                "code": "FC13",
+                                "description_en": "Intentional Noncompliance – Failure to arm spoilers",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC14",
+                                "code": "FC14",
+                                "description_en": "Intentional Noncompliance – Use of excessive power on",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 58
+                            },
+                            {
+                                "id": "ERROR_FC15",
+                                "code": "FC15",
+                                "description_en": "Intentional Noncompliance – Other flight control error pushback",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_FC16",
+                                "code": "FC16",
+                                "description_en": "z – Other flight control error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 59
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "GROUND_NAV",
+                        "category_name_en": "Ground Navigation",
+                        "category_name_ko": "지상항법(지상활주)",
+                        "type": "ERROR",
+                        "code_prefixes": [
+                            "GN"
+                        ],
+                        "codes": [
+                            {
+                                "id": "ERROR_GN1",
+                                "code": "GN1",
+                                "description_en": "Attempting or turning down wrong gate/taxiway/ramp/hold spot",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN2",
+                                "code": "GN2",
+                                "description_en": "Attempting or turning down wrong runway",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN3",
+                                "code": "GN3",
+                                "description_en": "Attempting to taxi off C/L",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN4",
+                                "code": "GN4",
+                                "description_en": "Failure to hold short",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN5",
+                                "code": "GN5",
+                                "description_en": "Missed gate",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN6",
+                                "code": "GN6",
+                                "description_en": "Missed runway",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN7",
+                                "code": "GN7",
+                                "description_en": "Missed taxiway",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN8",
+                                "code": "GN8",
+                                "description_en": "Taxi on taxiway/runway with oncoming traffic",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN9",
+                                "code": "GN9",
+                                "description_en": "Taxi too close to other aircraft",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN10",
+                                "code": "GN10",
+                                "description_en": "Taxi too fast",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN11",
+                                "code": "GN11",
+                                "description_en": "Intentional Noncompliance – Taxi above speed limit",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN12",
+                                "code": "GN12",
+                                "description_en": "z.– Intentional Noncompliance – Other ground navigation error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_GN13",
+                                "code": "GN13",
+                                "description_en": "z – Other ground navigation error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 59
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "MANUAL_HANDLING",
+                        "category_name_en": "Manual Handling",
+                        "category_name_ko": "수동 조종",
+                        "type": "ERROR",
+                        "code_prefixes": [
+                            "MH"
+                        ],
+                        "codes": [
+                            {
+                                "id": "ERROR_MH1",
+                                "code": "MH1",
+                                "description_en": "Attempting or lining up for incorrect runway for landing",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH2",
+                                "code": "MH2",
+                                "description_en": "Unnecessary low maneuver on approach",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH3",
+                                "code": "MH3",
+                                "description_en": "Excessive brake use",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH4",
+                                "code": "MH4",
+                                "description_en": "Landing deviation by choice",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH5",
+                                "code": "MH5",
+                                "description_en": "Lateral or vertical deviation by choice",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH6",
+                                "code": "MH6",
+                                "description_en": "Decision to navigate through known bad weather that increased risk",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH7",
+                                "code": "MH7",
+                                "description_en": "Speed deviation by choice",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH8",
+                                "code": "MH8",
+                                "description_en": "Unintentional bank deviation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH9",
+                                "code": "MH9",
+                                "description_en": "Unintentional crosswind technique",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH10",
+                                "code": "MH10",
+                                "description_en": "Unintentional landing deviation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH11",
+                                "code": "MH11",
+                                "description_en": "Unintentional lateral deviation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH12",
+                                "code": "MH12",
+                                "description_en": "Unintentional pitch deviation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH13",
+                                "code": "MH13",
+                                "description_en": "Unintentional speed deviation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH14",
+                                "code": "MH14",
+                                "description_en": "Unintentional vertical deviation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH15",
+                                "code": "MH15",
+                                "description_en": "Unintentional vertical speed deviation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH16",
+                                "code": "MH16",
+                                "description_en": "Unintentional weather penetration",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH17",
+                                "code": "MH17",
+                                "description_en": "Unintentional yaw deviation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH18",
+                                "code": "MH18",
+                                "description_en": "Intentional Noncompliance – Intentionally flying below the G/S",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH19",
+                                "code": "MH19",
+                                "description_en": "Intentional Noncompliance – Intentionally flying a nonstandard visual approach",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH20",
+                                "code": "MH20",
+                                "description_en": "Intentional Noncompliance – Intentionally not following published Jepp procedures",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH21",
+                                "code": "MH21",
+                                "description_en": "Intentional Noncompliance – Unauthorized speed deviation",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH22",
+                                "code": "MH22",
+                                "description_en": "z – Intentional Noncompliance – Other manual flying error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_MH23",
+                                "code": "MH23",
+                                "description_en": "z – Other manual flying error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 59
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "SYSTEMS_INSTR_RADIO",
+                        "category_name_en": "Systems/Instrument/Radio",
+                        "category_name_ko": "계통/계기/무전",
+                        "type": "ERROR",
+                        "code_prefixes": [
+                            "SI"
+                        ],
+                        "codes": [
+                            {
+                                "id": "ERROR_SI1",
+                                "code": "SI1",
+                                "description_en": "Failure to respond to GPWS warnings",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI2",
+                                "code": "SI2",
+                                "description_en": "Failure to respond to TCAS warnings",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI3",
+                                "code": "SI3",
+                                "description_en": "Failure to turn on A/C packs (no pressurization)",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI4",
+                                "code": "SI4",
+                                "description_en": "Incorrect nav display setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI5",
+                                "code": "SI5",
+                                "description_en": "Wrong ACARS entries",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI6",
+                                "code": "SI6",
+                                "description_en": "Wrong altimeter settings",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI7",
+                                "code": "SI7",
+                                "description_en": "Wrong anti–ice setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI8",
+                                "code": "SI8",
+                                "description_en": "Wrong ATC frequency dialed/selected",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI9",
+                                "code": "SI9",
+                                "description_en": "Wrong ATIS frequency dialed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI10",
+                                "code": "SI10",
+                                "description_en": "Wrong bug settings",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI11",
+                                "code": "SI11",
+                                "description_en": "Wrong display switch setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 59
+                            },
+                            {
+                                "id": "ERROR_SI12",
+                                "code": "SI12",
+                                "description_en": "Wrong fuel switch setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI13",
+                                "code": "SI13",
+                                "description_en": "Wrong nav radio frequency dialed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI14",
+                                "code": "SI14",
+                                "description_en": "Wrong panel setup for engine start",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI15",
+                                "code": "SI15",
+                                "description_en": "Wrong radar settings",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI16",
+                                "code": "SI16",
+                                "description_en": "Wrong squawk",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI17",
+                                "code": "SI17",
+                                "description_en": "Wrong TCAS setting",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI18",
+                                "code": "SI18",
+                                "description_en": "Intentional Noncompliance – Failure to respond to GPWS warnings",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI19",
+                                "code": "SI19",
+                                "description_en": "Intentional Noncompliance – Failure to respond to TCAS warnings",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI20",
+                                "code": "SI20",
+                                "description_en": "Intentional Noncompliance – Setting altimeters before the transition altitude or trans level",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI21",
+                                "code": "SI21",
+                                "description_en": "Intentional Noncompliance – Using equipment placarded as INOP",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI22",
+                                "code": "SI22",
+                                "description_en": "Intentional Noncompliance – Failure to respond to overspeed warning",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI23",
+                                "code": "SI23",
+                                "description_en": "Intentional Noncompliance – Unauthorized response to aircraft warning",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI24",
+                                "code": "SI24",
+                                "description_en": "Intentional Noncompliance – Wrong bug settings",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI25",
+                                "code": "SI25",
+                                "description_en": "z – Intentional Noncompliance – Other systems/inst/radio error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 60
+                            },
+                            {
+                                "id": "ERROR_SI26",
+                                "code": "SI26",
+                                "description_en": "z – Other systems/inst/radio error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 60
+                            }
+                        ]
+                    }
+                ]
+            },
+            "procedural_errors": {
+                "categories": [
+                    {
+                        "category_id": "BRIEFING",
+                        "category_name_en": "Briefing",
+                        "category_name_ko": "브리핑",
+                        "type": "PROC_ERROR",
+                        "code_prefixes": [
+                            "B"
+                        ],
+                        "codes": [
+                            {
+                                "id": "PROC_ERROR_B1",
+                                "code": "B1",
+                                "description_en": "Brief performed late",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B2",
+                                "code": "B2",
+                                "description_en": "Incorrect/incomplete approach brief",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B3",
+                                "code": "B3",
+                                "description_en": "Incorrect/incomplete depart review/takeoff brief",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B4",
+                                "code": "B4",
+                                "description_en": "Incorrect/Incomplete crew brief",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B5",
+                                "code": "B5",
+                                "description_en": "Omitted approach briefing",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B6",
+                                "code": "B6",
+                                "description_en": "Omitted departure review/takeoff briefing",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B7",
+                                "code": "B7",
+                                "description_en": "Omitted required engine–out briefing",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B8",
+                                "code": "B8",
+                                "description_en": "Omitted loadmaster briefing",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B9",
+                                "code": "B9",
+                                "description_en": "Intentional Noncompliance – Incorrect/incomplete approach briefing",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B10",
+                                "code": "B10",
+                                "description_en": "Intentional Noncompliance – Omitted depart review/T/O briefing",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B11",
+                                "code": "B11",
+                                "description_en": "Intentional Noncompliance – Omitted handover briefing",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B12",
+                                "code": "B12",
+                                "description_en": "Intentional Noncompliance – Omitted required engine–out briefing",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B13",
+                                "code": "B13",
+                                "description_en": "Intentional Noncompliance – Incorrect/incomplete depart review/T/O briefing",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B14",
+                                "code": "B14",
+                                "description_en": "Intentional Noncompliance – Incorrect/Incomplete F/A brief",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B15",
+                                "code": "B15",
+                                "description_en": "Intentional Noncompliance – Intentional late brief",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B16",
+                                "code": "B16",
+                                "description_en": "Intentional Noncompliance – Omitted approach briefing",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B17",
+                                "code": "B17",
+                                "description_en": "Intentional Noncompliance – Omitted required flight attendant briefing",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B18",
+                                "code": "B18",
+                                "description_en": "z – Intentional Noncompliance Other briefing error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_B19",
+                                "code": "B19",
+                                "description_en": "z – Other briefing error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 61
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "CALLOUT",
+                        "category_name_en": "Callout",
+                        "category_name_ko": "콜아웃",
+                        "type": "PROC_ERROR",
+                        "code_prefixes": [
+                            "CO"
+                        ],
+                        "codes": [
+                            {
+                                "id": "PROC_ERROR_CO1",
+                                "code": "CO1",
+                                "description_en": "Incorrect approach callouts",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO2",
+                                "code": "CO2",
+                                "description_en": "Incorrect climb or descent callouts",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO3",
+                                "code": "CO3",
+                                "description_en": "Incorrect V–speed callouts",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO4",
+                                "code": "CO4",
+                                "description_en": "Omitted approach callouts",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO5",
+                                "code": "CO5",
+                                "description_en": "Omitted climb or descent callouts",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO6",
+                                "code": "CO6",
+                                "description_en": "Omitted landing callouts",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO7",
+                                "code": "CO7",
+                                "description_en": "Omitted altitude callouts",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO8",
+                                "code": "CO8",
+                                "description_en": "Omitted V–speed callouts",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO9",
+                                "code": "CO9",
+                                "description_en": "Intentional Noncompliance – Omitted altitude callouts",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO10",
+                                "code": "CO10",
+                                "description_en": "Intentional Noncompliance – Nonstandard altitude callouts",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO11",
+                                "code": "CO11",
+                                "description_en": "Intentional Noncompliance – Nonstandard approach callouts",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO12",
+                                "code": "CO12",
+                                "description_en": "Intentional Noncompliance – Omitted approach callouts",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO13",
+                                "code": "CO13",
+                                "description_en": "Intentional Noncompliance – Omitted climb or descent callouts",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO14",
+                                "code": "CO14",
+                                "description_en": "Intentional Noncompliance – Nonstandard climb or descent callouts",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO15",
+                                "code": "CO15",
+                                "description_en": "Intentional Noncompliance – Nonstandard V–speed callouts",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO16",
+                                "code": "CO16",
+                                "description_en": "Intentional Noncompliance – Omitted V–speed callouts",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO17",
+                                "code": "CO17",
+                                "description_en": "z – Intentional Noncompliance – Other callout error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CO18",
+                                "code": "CO18",
+                                "description_en": "z – Other callout error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 61
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "CHECKLIST",
+                        "category_name_en": "Checklist",
+                        "category_name_ko": "체크리스트",
+                        "type": "PROC_ERROR",
+                        "code_prefixes": [
+                            "CK"
+                        ],
+                        "codes": [
+                            {
+                                "id": "PROC_ERROR_CK1",
+                                "code": "CK1",
+                                "description_en": "Checklist not performed to completion",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK2",
+                                "code": "CK2",
+                                "description_en": "Checklist performed late or at the wrong time",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK3",
+                                "code": "CK3",
+                                "description_en": "Completed checklist not called 'complete'",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK4",
+                                "code": "CK4",
+                                "description_en": "Missed checklist item",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK5",
+                                "code": "CK5",
+                                "description_en": "Omitted abnormal checklist",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK6",
+                                "code": "CK6",
+                                "description_en": "Omitted checklist",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK7",
+                                "code": "CK7",
+                                "description_en": "Wrong checklist performed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK8",
+                                "code": "CK8",
+                                "description_en": "Wrong response to a challenge on a checklist",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK9",
+                                "code": "CK9",
+                                "description_en": "Intentional Noncompliance – Checklist performed from memory",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 61
+                            },
+                            {
+                                "id": "PROC_ERROR_CK10",
+                                "code": "CK10",
+                                "description_en": "Intentional Noncompliance – Completed checklist not called 'complete'",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK11",
+                                "code": "CK11",
+                                "description_en": "Intentional Noncompliance – Omitted abnormal checklist",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK12",
+                                "code": "CK12",
+                                "description_en": "Intentional Noncompliance – Self–initiated checklist (not called for by CA)",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK13",
+                                "code": "CK13",
+                                "description_en": "Intentional Noncompliance – Use of nonstandard checklist protocol",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK14",
+                                "code": "CK14",
+                                "description_en": "Intentional Noncompliance – Checklist not performed to completion",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK15",
+                                "code": "CK15",
+                                "description_en": "Intentional Noncompliance – Checklist performed as \"to–do\" checklist",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK16",
+                                "code": "CK16",
+                                "description_en": "Intentional Noncompliance – Checklist performed late or at wrong time",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK17",
+                                "code": "CK17",
+                                "description_en": "Intentional Noncompliance – Omitted checklist",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK18",
+                                "code": "CK18",
+                                "description_en": "Intentional Noncompliance – Self–initiated checklist (not called for by PF)",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK19",
+                                "code": "CK19",
+                                "description_en": "Intentional Noncompliance – Self–performed checklist – no challenge and response",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK20",
+                                "code": "CK20",
+                                "description_en": "z – Intentional Noncompliance – Other checklist error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_CK21",
+                                "code": "CK21",
+                                "description_en": "z – Other checklist error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 62
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "DOCUMENTATION",
+                        "category_name_en": "Documentation",
+                        "category_name_ko": "문서/기록",
+                        "type": "PROC_ERROR",
+                        "code_prefixes": [
+                            "DC"
+                        ],
+                        "codes": [
+                            {
+                                "id": "PROC_ERROR_DC1",
+                                "code": "DC1",
+                                "description_en": "Incorrect or failing to make an entry into the logbook",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC2",
+                                "code": "DC2",
+                                "description_en": "Miscalculation of hold times",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC3",
+                                "code": "DC3",
+                                "description_en": "Misinterpreted items on flight documentation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC4",
+                                "code": "DC4",
+                                "description_en": "Missed items on flight documentation (flight plan, NOTAM, dispatch release)",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC5",
+                                "code": "DC5",
+                                "description_en": "Wrong clearance recorded",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC6",
+                                "code": "DC6",
+                                "description_en": "Wrong fuel information recorded",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC7",
+                                "code": "DC7",
+                                "description_en": "Wrong or no ATIS information recorded",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC8",
+                                "code": "DC8",
+                                "description_en": "Wrong or no Jepp pages out",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC9",
+                                "code": "DC9",
+                                "description_en": "Wrong performance chart used",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC10",
+                                "code": "DC10",
+                                "description_en": "Wrong runway information recorded",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC11",
+                                "code": "DC11",
+                                "description_en": "Wrong times calculated in flight plan",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC12",
+                                "code": "DC12",
+                                "description_en": "Wrong V–speeds recorded",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC13",
+                                "code": "DC13",
+                                "description_en": "Wrong weight and balance information recorded",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC14",
+                                "code": "DC14",
+                                "description_en": "Intentional Noncompliance – Failure to make logbook entry",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC15",
+                                "code": "DC15",
+                                "description_en": "Intentional Noncompliance – No Jepp pages out",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC16",
+                                "code": "DC16",
+                                "description_en": "Intentional Noncompliance – T/O without proper weight & balance figures",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC17",
+                                "code": "DC17",
+                                "description_en": "z – Intentional Noncompliance – Other documentation error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_DC18",
+                                "code": "DC18",
+                                "description_en": "z – Other documentation error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 62
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "PF_PM_DUTY",
+                        "category_name_en": "PF/PM Duty",
+                        "category_name_ko": "PF/PM 역할",
+                        "type": "PROC_ERROR",
+                        "code_prefixes": [
+                            "PL"
+                        ],
+                        "codes": [
+                            {
+                                "id": "PROC_ERROR_PL1",
+                                "code": "PL1",
+                                "description_en": "PF makes own FMC/FMGC changes",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_PL2",
+                                "code": "PL2",
+                                "description_en": "PF makes own MCP/FCU changes",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_PL3",
+                                "code": "PL3",
+                                "description_en": "PM performs PF automation duties",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_PL4",
+                                "code": "PL4",
+                                "description_en": "Intentional Noncompliance – PF makes own FMC/FMGC changes",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_PL5",
+                                "code": "PL5",
+                                "description_en": "Intentional Noncompliance – PF sets own flight controls or switches",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_PL6",
+                                "code": "PL6",
+                                "description_en": "Intentional Noncompliance – PF makes own MCP/FCU changes",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_PL7",
+                                "code": "PL7",
+                                "description_en": "Intentional Noncompliance – PM carried out PF duties",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_PL8",
+                                "code": "PL8",
+                                "description_en": "z – Intentional Noncompliance – Other PF/PM duty error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_PL9",
+                                "code": "PL9",
+                                "description_en": "z – Other PF/PM duty error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 62
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "SOP_CROSS_VERIFICATION",
+                        "category_name_en": "SOP Cross Verification",
+                        "category_name_ko": "SOP 교차 확인",
+                        "type": "PROC_ERROR",
+                        "code_prefixes": [
+                            "SOP"
+                        ],
+                        "codes": [
+                            {
+                                "id": "PROC_ERROR_SOP1",
+                                "code": "SOP1",
+                                "description_en": "Failure to clarify MEL or logbook entry",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 62
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP2",
+                                "code": "SOP2",
+                                "description_en": "Failure to cross–verify altimeter settings",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP3",
+                                "code": "SOP3",
+                                "description_en": "Failure to cross–verify automation navigation with raw data",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP4",
+                                "code": "SOP4",
+                                "description_en": "Failure to cross–verify clearance",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP5",
+                                "code": "SOP5",
+                                "description_en": "Failure to cross–verify documentation or paperwork",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP6",
+                                "code": "SOP6",
+                                "description_en": "Failure to cross–verify FMC/FMGC inputs",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP7",
+                                "code": "SOP7",
+                                "description_en": "Failure to cross–verify MCP/FCU/altitude alerter changes",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP8",
+                                "code": "SOP8",
+                                "description_en": "Failure to cross–verify speed before flap selection",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP9",
+                                "code": "SOP9",
+                                "description_en": "Failure to monitor engine start",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP10",
+                                "code": "SOP10",
+                                "description_en": "Omitted flight mode annunciation",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP11",
+                                "code": "SOP11",
+                                "description_en": "Intentional Noncompliance – Failure to cross–verify paperwork",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP12",
+                                "code": "SOP12",
+                                "description_en": "Intentional Noncompliance – Failure to cross–verify altimeter settings",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP13",
+                                "code": "SOP13",
+                                "description_en": "Intentional Noncompliance – Failure to cross–verify FMC/FMGC/CDU changes",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP14",
+                                "code": "SOP14",
+                                "description_en": "Intentional Noncompliance – Failure to cross–verify manual with paperwork",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP15",
+                                "code": "SOP15",
+                                "description_en": "Intentional Noncompliance – Failure to cross–verify MCP/FCU/altitude alerter changes",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP16",
+                                "code": "SOP16",
+                                "description_en": "Intentional Noncompliance – Nonstandard cross–verification",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP17",
+                                "code": "SOP17",
+                                "description_en": "Intentional Noncompliance – Omitted flight mode annunciation",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP18",
+                                "code": "SOP18",
+                                "description_en": "z – Intentional Noncompliance – Other SOP cross verification error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_SOP19",
+                                "code": "SOP19",
+                                "description_en": "z – Other SOP cross verification error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 63
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "OTHER_PROCEDURAL",
+                        "category_name_en": "Other Procedural",
+                        "category_name_ko": "기타 절차",
+                        "type": "PROC_ERROR",
+                        "code_prefixes": [
+                            "OP"
+                        ],
+                        "codes": [
+                            {
+                                "id": "PROC_ERROR_OP1",
+                                "code": "OP1",
+                                "description_en": "Admin duties performed at inappropriate time",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP2",
+                                "code": "OP2",
+                                "description_en": "Decision not to ask FA to stay seated for bad weather",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP3",
+                                "code": "OP3",
+                                "description_en": "Decision not to turn on seat belt sign in bad WX",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP4",
+                                "code": "OP4",
+                                "description_en": "Failure to G/A after stabilized approach window",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP5",
+                                "code": "OP5",
+                                "description_en": "Omitted RVSM procedure",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP6",
+                                "code": "OP6",
+                                "description_en": "Pushback without clearing right or left",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP7",
+                                "code": "OP7",
+                                "description_en": "Taxi in position and hold with unready cabin",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP8",
+                                "code": "OP8",
+                                "description_en": "Unintentional operation with MEL",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP9",
+                                "code": "OP9",
+                                "description_en": "Wrong MEL action performed",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP10",
+                                "code": "OP10",
+                                "description_en": "Crew omitted cabin/flight attendant call",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP11",
+                                "code": "OP11",
+                                "description_en": "Intentional Noncompliance – Failure to use proper WX SOP",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP12",
+                                "code": "OP12",
+                                "description_en": "Intentional Noncompliance – Operation with unresolved aircraft malfunction",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP13",
+                                "code": "OP13",
+                                "description_en": "Intentional Noncompliance – Operation with unresolved MEL",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP14",
+                                "code": "OP14",
+                                "description_en": "Intentional Noncompliance – Admin duties performed at inappropriate times",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP15",
+                                "code": "OP15",
+                                "description_en": "Intentional Noncompliance – Failure to G/A after stabilized approach window",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP16",
+                                "code": "OP16",
+                                "description_en": "Intentional Noncompliance – Nonstandard \"ready to push\" procedures",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP17",
+                                "code": "OP17",
+                                "description_en": "Intentional Noncompliance – Taxi duties performed before leaving runway",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP18",
+                                "code": "OP18",
+                                "description_en": "Intentional Noncompliance – Taxi–in duties performed before crossing an active runway",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP19",
+                                "code": "OP19",
+                                "description_en": "Intentional Noncompliance – Taxi–in or out without wing walkers",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP20",
+                                "code": "OP20",
+                                "description_en": "z – Intentional Noncompliance – Other procedural error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 63
+                            },
+                            {
+                                "id": "PROC_ERROR_OP21",
+                                "code": "OP21",
+                                "description_en": "z – Other procedural error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 63
+                            }
+                        ]
+                    }
+                ]
+            },
+            "communication_errors": {
+                "categories": [
+                    {
+                        "category_id": "PILOT_TO_PILOT",
+                        "category_name_en": "Pilot to Pilot",
+                        "category_name_ko": "조종사-조종사",
+                        "type": "COMM_ERROR",
+                        "code_prefixes": [
+                            "PP"
+                        ],
+                        "codes": [
+                            {
+                                "id": "COMM_ERROR_PP1",
+                                "code": "PP1",
+                                "description_en": "Crew miscommunication of information",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP2",
+                                "code": "PP2",
+                                "description_en": "Failure to communicate approach information",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP3",
+                                "code": "PP3",
+                                "description_en": "Misinterpretation of ATIS",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP4",
+                                "code": "PP4",
+                                "description_en": "Missed command within crew",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP5",
+                                "code": "PP5",
+                                "description_en": "Wrong airport communicated",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP6",
+                                "code": "PP6",
+                                "description_en": "Wrong nav aid communicated",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP7",
+                                "code": "PP7",
+                                "description_en": "Wrong runway communicated",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP8",
+                                "code": "PP8",
+                                "description_en": "Wrong taxiway/ramp/gate/hold spot communicated",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP9",
+                                "code": "PP9",
+                                "description_en": "Intentional Noncompliance – Sterile cockpit violation",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP10",
+                                "code": "PP10",
+                                "description_en": "z – Intentional Noncompliance– Other pilot to pilot communication error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_PP11",
+                                "code": "PP11",
+                                "description_en": "z – Other pilot to pilot communication error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 64
+                            }
+                        ]
+                    },
+                    {
+                        "category_id": "CREW_TO_EXTERNAL",
+                        "category_name_en": "Crew to External",
+                        "category_name_ko": "승무원-외부(ATC 등)",
+                        "type": "COMM_ERROR",
+                        "code_prefixes": [
+                            "CE"
+                        ],
+                        "codes": [
+                            {
+                                "id": "COMM_ERROR_CE1",
+                                "code": "CE1",
+                                "description_en": "Crew did not repeat ATC clearance",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE2",
+                                "code": "CE2",
+                                "description_en": "Crew omitted ATC call",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE3",
+                                "code": "CE3",
+                                "description_en": "Failure to give readbacks or callbacks to ATC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE4",
+                                "code": "CE4",
+                                "description_en": "Incomplete clearance readback",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE5",
+                                "code": "CE5",
+                                "description_en": "Misinterpretation of ATC instructions",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE6",
+                                "code": "CE6",
+                                "description_en": "Misinterpretation of ground instructions",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE7",
+                                "code": "CE7",
+                                "description_en": "Misinterpretation of tower instructions",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE8",
+                                "code": "CE8",
+                                "description_en": "Missed ATC calls",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE9",
+                                "code": "CE9",
+                                "description_en": "Omitted call signs to ATC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE10",
+                                "code": "CE10",
+                                "description_en": "Omitted non–radar environment report to ATC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE11",
+                                "code": "CE11",
+                                "description_en": "Omitted position report to ATC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE12",
+                                "code": "CE12",
+                                "description_en": "Use of nonstandard ATC phraseology",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE13",
+                                "code": "CE13",
+                                "description_en": "Wrong position report",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE14",
+                                "code": "CE14",
+                                "description_en": "Wrong readbacks or callbacks to ATC",
+                                "intentional_noncompliance": false,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE15",
+                                "code": "CE15",
+                                "description_en": "Intentional Noncompliance – Accepting a landing clearance 10+ knot tailwind",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE16",
+                                "code": "CE16",
+                                "description_en": "Intentional Noncompliance – Omitted ATC calls",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE17",
+                                "code": "CE17",
+                                "description_en": "Intentional Noncompliance – Omitted call signs to ATC",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE18",
+                                "code": "CE18",
+                                "description_en": "Intentional Noncompliance – Omitted non–radar environment report to ATC",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE19",
+                                "code": "CE19",
+                                "description_en": "Intentional Noncompliance – Use of nonstandard ATC phraseology",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE20",
+                                "code": "CE20",
+                                "description_en": "Intentional Noncompliance – Omitted position report to ATC",
+                                "intentional_noncompliance": true,
+                                "other": false,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE21",
+                                "code": "CE21",
+                                "description_en": "z – Intentional Noncompliance – Other crew to external communication error",
+                                "intentional_noncompliance": true,
+                                "other": true,
+                                "source_page_index": 64
+                            },
+                            {
+                                "id": "COMM_ERROR_CE22",
+                                "code": "CE22",
+                                "description_en": "z – Other crew to external communication error",
+                                "intentional_noncompliance": false,
+                                "other": true,
+                                "source_page_index": 64
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "undesired_aircraft_states": {
+            "categories": [
+                {
+                    "category_id": "AIRCRAFT_HANDLING",
+                    "category_name_en": "Aircraft Handling",
+                    "category_name_ko": "항공기 취급(조종)",
+                    "type": "UAS",
+                    "code_prefixes": [
+                        "AH"
+                    ],
+                    "codes": [
+                        {
+                            "id": "UAS_AH1",
+                            "code": "AH1",
+                            "description_en": "Abrupt aircraft control (attitude)",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH2",
+                            "code": "AH2",
+                            "description_en": "Vertical deviation",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH3",
+                            "code": "AH3",
+                            "description_en": "Lateral deviation",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH4",
+                            "code": "AH4",
+                            "description_en": "Low speed deviation",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH5",
+                            "code": "AH5",
+                            "description_en": "High speed deviation",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH6",
+                            "code": "AH6",
+                            "description_en": "Unnecessary weather penetration",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH7",
+                            "code": "AH7",
+                            "description_en": "Unauthorized airspace penetration",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH8",
+                            "code": "AH8",
+                            "description_en": "Operation outside aircraft limitations",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH9",
+                            "code": "AH9",
+                            "description_en": "Unstable approach",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH10",
+                            "code": "AH10",
+                            "description_en": "Long landing",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH11",
+                            "code": "AH11",
+                            "description_en": "Short landing",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH12",
+                            "code": "AH12",
+                            "description_en": "Floated landing",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH13",
+                            "code": "AH13",
+                            "description_en": "Firm landing",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH14",
+                            "code": "AH14",
+                            "description_en": "Off centerline landing",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_AH15",
+                            "code": "AH15",
+                            "description_en": "z – Other aircraft handling undesired aircraft state",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 65
+                        }
+                    ]
+                },
+                {
+                    "category_id": "GROUND_NAV_UAS",
+                    "category_name_en": "Ground Navigation",
+                    "category_name_ko": "지상항법(침범/오진입)",
+                    "type": "UAS",
+                    "code_prefixes": [
+                        "GR"
+                    ],
+                    "codes": [
+                        {
+                            "id": "UAS_GR1",
+                            "code": "GR1",
+                            "description_en": "Runway incursion",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_GR2",
+                            "code": "GR2",
+                            "description_en": "Taxiway incursion",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_GR3",
+                            "code": "GR3",
+                            "description_en": "Wrong taxiway/ramp",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_GR4",
+                            "code": "GR4",
+                            "description_en": "Wrong hold spot",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_GR5",
+                            "code": "GR5",
+                            "description_en": "Taxi too fast",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_GR6",
+                            "code": "GR6",
+                            "description_en": "z – Other taxi undesired aircraft state",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 65
+                        }
+                    ]
+                },
+                {
+                    "category_id": "INCORRECT_CONFIG",
+                    "category_name_en": "Incorrect Aircraft Configuration",
+                    "category_name_ko": "항공기 구성 오류",
+                    "type": "UAS",
+                    "code_prefixes": [
+                        "IA"
+                    ],
+                    "codes": [
+                        {
+                            "id": "UAS_IA1",
+                            "code": "IA1",
+                            "description_en": "Incorrect automation configuration",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_IA2",
+                            "code": "IA2",
+                            "description_en": "Incorrect engine configuration",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_IA3",
+                            "code": "IA3",
+                            "description_en": "Incorrect flight control configuration",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_IA4",
+                            "code": "IA4",
+                            "description_en": "Incorrect systems/instruments/radio configuration",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_IA5",
+                            "code": "IA5",
+                            "description_en": "Incorrect weight and balance configuration",
+                            "intentional_noncompliance": false,
+                            "other": false,
+                            "source_page_index": 65
+                        },
+                        {
+                            "id": "UAS_IA6",
+                            "code": "IA6",
+                            "description_en": "z – Other configuration undesired aircraft state",
+                            "intentional_noncompliance": false,
+                            "other": true,
+                            "source_page_index": 65
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

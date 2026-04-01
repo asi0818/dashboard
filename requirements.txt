@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pymysql
+python-multipart
+python-dotenv
+requests
+jinja2
+google-generativeai
+gspread
+oauth2client

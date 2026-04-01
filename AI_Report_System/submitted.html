@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>제출 완료 · 진행 단계 타임라인</title>
+    <meta name="description" content="제출 완료 후 진행 단계(접수→초도분석→추가자료→심의→결과/학습) 타임라인" />
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --panel: #111522;
+            --panel2: #0f1320;
+            --text: #e9ecf1;
+            --muted: #b9c0cc;
+            --border: rgba(255, 255, 255, 0.10);
+            --accent: #7aa2ff;
+            --accent2: #7cf0c7;
+            --warn: #ffd57a;
+            --bad: #ff7a7a;
+            --good: #77ffb1;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --radius2: 22px;
+            --max: 1120px;
+            --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f6f7fb;
+                --panel: #ffffff;
+                --panel2: #ffffff;
+                --text: #0f172a;
+                --muted: #475569;
+                --border: rgba(2, 6, 23, 0.10);
+                --accent: #2f6bff;
+                --accent2: #0fb981;
+                --warn: #b45309;
+                --bad: #b91c1c;
+                --good: #0f9b67;
+                --shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            background: radial-gradient(1200px 600px at 20% -10%, rgba(122, 162, 255, 0.18), transparent 60%),
+                radial-gradient(1000px 500px at 90% 0%, rgba(124, 240, 199, 0.14), transparent 55%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: color-mix(in srgb, var(--bg) 82%, transparent);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo:after {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 45%);
+            transform: rotate(25deg);
+        }
+
+        .brand .title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand .title strong {
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .brand .title span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .navlink {
+            padding: 8px 10px;
+            border-radius: 10px;
+            color: var(--muted);
+            border: 1px solid transparent;
+        }
+
+        .navlink:hover {
+            color: var(--text);
+            border-color: var(--border);
+            background: color-mix(in srgb, var(--panel) 65%, transparent);
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        button {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.08s ease, background 0.15s ease;
+            background: transparent;
+            color: var(--text);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:hover {
+            background: color-mix(in srgb, var(--panel) 60%, transparent);
+        }
+
+        .btnPrimary {
+            background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent2) 55%, var(--accent)));
+            color: #081018;
+            font-weight: 800;
+            border-color: transparent;
+        }
+
+        .btnPrimary:hover {
+            filter: brightness(1.03);
+        }
+
+        .btnGhost {
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .btnGhost:hover {
+            color: var(--text);
+        }
+
+        .btnDanger {
+            background: color-mix(in srgb, var(--bad) 14%, transparent);
+            border-color: color-mix(in srgb, var(--bad) 35%, var(--border));
+        }
+
+        .banner {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(90deg,
+                    color-mix(in srgb, var(--panel) 90%, transparent),
+                    color-mix(in srgb, var(--panel2) 90%, transparent));
+        }
+
+        .bannerInner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel) 75%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .bannerText {
+            font-size: 13px;
+            color: var(--text);
+            opacity: 0.95;
+        }
+
+        .bannerText strong {
+            color: var(--accent2);
+            font-weight: 700;
+        }
+
+        main {
+            padding: 22px 0 44px;
+        }
+
+        .pageTitle {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .pageTitle h1 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .pageTitle p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel) 85%, transparent);
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        @media (max-width: 980px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand {
+                min-width: auto;
+            }
+        }
+
+        .sectionHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .sectionHeader h2 {
+            margin: 0;
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 80%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .metaGrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .metaGrid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metaBox {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--panel2) 85%, transparent);
+            padding: 12px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .metaBox b {
+            color: var(--text);
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 8px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 80%, transparent);
+            position: relative;
+        }
+
+        .step.active {
+            border-color: color-mix(in srgb, var(--accent2) 35%, var(--border));
+            background: color-mix(in srgb, var(--accent2) 12%, transparent);
+        }
+
+        .step.done {
+            border-color: color-mix(in srgb, var(--good) 35%, var(--border));
+            background: color-mix(in srgb, var(--good) 10%, transparent);
+        }
+
+        .badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel) 65%, transparent);
+            flex: 0 0 auto;
+            font-weight: 900;
+            color: var(--muted);
+        }
+
+        .step.done .badge {
+            color: #0a1a12;
+            background: color-mix(in srgb, var(--good) 65%, transparent);
+            border-color: color-mix(in srgb, var(--good) 45%, var(--border));
+        }
+
+        .step.active .badge {
+            color: #081018;
+            background: color-mix(in srgb, var(--accent2) 55%, var(--accent));
+            border-color: transparent;
+        }
+
+        .step h3 {
+            margin: 0 0 4px;
+            font-size: 13px;
+            letter-spacing: -0.2px;
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .step small {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Right column widgets */
+        textarea {
+            width: 100%;
+            min-height: 92px;
+            resize: vertical;
+            padding: 10px 10px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 85%, transparent);
+            color: var(--text);
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+        }
+
+        .label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .callout {
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px 12px;
+            background: color-mix(in srgb, var(--warn) 12%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .callout b {
+            color: var(--text);
+        }
+
+        .log {
+            margin-top: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel2) 85%, transparent);
+            padding: 12px;
+        }
+
+        .logItem {
+            padding: 10px 10px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+        }
+
+        .logItem:hover {
+            border-color: var(--border);
+            background: color-mix(in srgb, var(--panel) 55%, transparent);
+        }
+
+        .logItem b {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 13px;
+        }
+
+        .logItem small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .logItem p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 18px 0 28px;
+            color: var(--muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+            background: color-mix(in srgb, var(--bg) 85%, transparent);
+            margin-top: 18px;
+        }
+
+        /* Modal */
+        .modalBack {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 80;
+            padding: 20px;
+        }
+
+        .modal {
+            width: min(760px, 96vw);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: color-mix(in srgb, var(--panel) 92%, transparent);
+            box-shadow: var(--shadow);
+            padding: 14px;
+        }
+
+        .modalHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .modalHeader b {
+            font-size: 14px;
+        }
+
+        .modalBody {
+            color: var(--muted);
+            font-size: 13px;
+            white-space: pre-wrap;
+            max-height: 60vh;
+            overflow: auto;
+            padding-right: 6px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 90;
+            min-width: 260px;
+            max-width: 420px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--panel) 92%, transparent);
+            box-shadow: var(--shadow);
+            padding: 12px 12px;
+            display: none;
+        }
+
+        .toast strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .toast p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="topbar">
+                <div class="brand">
+                    <div class="logo" aria-hidden="true"></div>
+                    <div class="title">
+                        <strong>공정문화 대화형 안전보고 데모</strong>
+                        <span>제출 완료 · 진행 단계 타임라인</span>
+                    </div>
+                </div>
+
+                <nav aria-label="주요 메뉴">
+                    <a class="navlink" href="index.html">홈</a>
+                    <a class="navlink" href="report.html">보고하기</a>
+                    <a class="navlink" href="draft.html">초안 결과</a>
+                    <a class="navlink" href="#" data-nav="review">심의용 보기(데모)</a>
+                </nav>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+                    <button class="btnGhost" id="btnShowJSON" type="button">🧾 JSON 보기</button>
+                    <button class="btnGhost" id="btnPrint" type="button">🖨️ 인쇄</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="banner" role="note" aria-label="중요 안내">
+            <div class="container">
+                <div class="bannerInner">
+                    <span class="pill">안내</span>
+                    <div class="bannerText">
+                        본 페이지는 “<strong>진행 상태의 투명성</strong>”을 제공하여, 보고자 신뢰를 높이고 보고 활성화를 지원합니다.
+                    </div>
+                    <div>
+                        <button class="btnGhost" id="btnPrinciples" type="button">원칙 보기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="pageTitle">
+                <div>
+                    <h1>제출 완료</h1>
+                    <p>접수 이후 처리 단계와 다음 조치를 확인할 수 있습니다.</p>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="btnPrimary" id="btnNew" type="button">➕ 새 보고 시작</button>
+                    <button class="btnDanger" id="btnReset" type="button">🧹 저장 데이터 삭제</button>
+                </div>
+            </div>
+
+            <section class="grid" aria-label="진행 단계">
+                <!-- Left: Timeline -->
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h2>진행 단계 타임라인</h2>
+                        <span class="chip" id="statusChip">상태: -</span>
+                    </div>
+
+                    <div class="metaGrid">
+                        <div class="metaBox">
+                            <b>사건 ID</b><br />
+                            <span id="caseId">-</span>
+                        </div>
+                        <div class="metaBox">
+                            <b>제출 시각</b><br />
+                            <span id="submittedAt">-</span>
+                        </div>
+                    </div>
+
+                    <div class="metaGrid">
+                        <div class="metaBox">
+                            <b>현재 단계</b><br />
+                            <span id="currentStepText">-</span>
+                        </div>
+                        <div class="metaBox">
+                            <b>다음 조치(보고자)</b><br />
+                            <span id="nextActionText">-</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline" id="timeline"></div>
+
+                    <div class="callout">
+                        <b>정책 포인트</b><br />
+                        “처리 단계의 가시화”는 보고자의 불신/불안을 줄여 보고율을 높이는 핵심 장치입니다. 또한, 지연/반려 사유를 표준 문구로 제공하면 일관성이 강화됩니다.
+                    </div>
+                </div>
+
+                <!-- Right: Current stage + messaging -->
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h2>현재 단계 상세</h2>
+                        <span class="chip" id="stageChip">-</span>
+                    </div>
+
+                    <div class="metaBox" id="stageDetailBox">
+                        <b>로딩 중…</b><br />
+                        <span>저장된 제출 정보를 불러오고 있습니다.</span>
+                    </div>
+
+                    <div class="callout" id="requestBox" style="display:none;">
+                        <b>추가자료 요청(데모)</b><br />
+                        심층 분석을 위해 자료가 필요할 수 있습니다. 요청 시점에 표준 요청서가 생성됩니다.
+                    </div>
+
+                    <div style="margin-top:12px;">
+                        <label class="label" for="msg">담당자에게 메시지(데모)</label>
+                        <textarea id="msg" placeholder="예: 당시 ATC 지시 여부를 추가로 설명드립니다…"></textarea>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                            <button class="btnPrimary" id="btnSend" type="button">📨 전송(데모)</button>
+                            <button class="btnGhost" id="btnAttach" type="button">📎 추가자료 업로드(데모)</button>
+                        </div>
+                        <div class="callout">
+                            <b>운영 설계</b><br />
+                            실제 서비스에서는 “추가자료 업로드”가 로그/사진/기록을 안전하게 수집하고, RAG가 해당 자료를 구조화하여 분석자의 초안 품질을 표준화합니다.
+                        </div>
+                    </div>
+
+                    <div class="log" aria-label="활동 로그">
+                        <div class="sectionHeader" style="margin-top:0;">
+                            <h2 style="font-size:13px;">활동 로그</h2>
+                            <span class="chip">최근 5건</span>
+                        </div>
+                        <div id="log"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" style="margin-top:14px;">
+                <div class="sectionHeader">
+                    <h2>다음 단계(데모 안내)</h2>
+                    <span class="chip">심의용 보기/대시보드 연결</span>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="btnGhost" id="btnGoDraft" type="button">↩️ 초안 결과로</button>
+                    <button class="btnGhost" id="btnGoHome" type="button">🏠 홈으로</button>
+                    <button class="btnGhost" id="btnGoReview" type="button">📊 심의 대시보드(데모)</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+                <div>© 2026 공정문화 데모 · Page 4(제출 완료/타임라인) 목업</div>
+                <div>저장소: <code>localStorage["jc_demo_case_v1"]</code></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modalBack" id="modalBack" role="dialog" aria-modal="true" aria-label="모달">
+        <div class="modal">
+            <div class="modalHeader">
+                <b id="modalTitle">제목</b>
+                <button class="btnGhost" id="btnCloseModal" type="button">닫기</button>
+            </div>
+            <div class="modalBody" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <strong id="toastTitle">알림</strong>
+        <p id="toastMsg"></p>
+    </div>
+
+    <script>
+        // -----------------------------
+        // Toast
+        // -----------------------------
+        const toast = document.getElementById("toast");
+        const toastTitle = document.getElementById("toastTitle");
+        const toastMsg = document.getElementById("toastMsg");
+        function showToast(title, msg) {
+            toastTitle.textContent = title;
+            toastMsg.textContent = msg;
+            toast.style.display = "block";
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.style.display = "none", 2900);
+        }
+
+        // -----------------------------
+        // Modal
+        // -----------------------------
+        const modalBack = document.getElementById("modalBack");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+        document.getElementById("btnCloseModal").addEventListener("click", () => modalBack.style.display = "none");
+        modalBack.addEventListener("click", (e) => { if (e.target === modalBack) modalBack.style.display = "none"; });
+        function openModal(title, body) {
+            modalTitle.textContent = title;
+            modalBody.textContent = body;
+            modalBack.style.display = "flex";
+        }
+
+        // -----------------------------
+        // Load packet
+        // -----------------------------
+        const KEY = "jc_demo_case_v1";
+        function safeJsonParse(s) { try { return JSON.parse(s); } catch (_) { return null; } }
+
+        function ensureCaseId(packet) {
+            if (packet._case_id) return packet._case_id;
+            const d = new Date(packet.meta?.created_at || Date.now());
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const da = String(d.getDate()).padStart(2, "0");
+            const r = Math.floor(Math.random() * 9000) + 1000;
+            packet._case_id = `JC-${y}${m}${da}-${r}`;
+            return packet._case_id;
+        }
+
+        // 단계 정의
+        const STEPS = [
+            { key: "RECEIVED", title: "접수 완료", desc: "보고가 접수되었습니다. 기본 유효성(필수 항목/민감정보) 확인을 진행합니다." },
+            { key: "TRIAGE", title: "초도분석(분류/우선순위)", desc: "사실/불확실 분리, 위험도/긴급도, 추가자료 필요성을 판단합니다." },
+            { key: "EVIDENCE", title: "추가자료 요청/확보(조건부)", desc: "로그/기록/교육 이력 등 객관자료를 확보하여 판단 근거를 강화합니다." },
+            { key: "REVIEW", title: "심의 상정", desc: "위원회/협의체가 일관된 기준으로 고의·중과실 여부 및 학습조치를 심의합니다." },
+            { key: "CLOSE", title: "결과 통보 · 학습 환류", desc: "결과를 통보하고, 익명화된 학습/개선 조치를 조직에 환류합니다." }
+        ];
+
+        // 데모 상태 → 현재 단계 매핑
+        function mapStatusToIndex(status) {
+            // draft.html 제출 직후에는 SUBMITTED_DEMO 하나만 있으므로 0으로 처리
+            if (!status) return 0;
+            if (status === "SUBMITTED_DEMO") return 0;
+            if (status === "TRIAGE") return 1;
+            if (status === "EVIDENCE_REQUESTED") return 2;
+            if (status === "IN_REVIEW") return 3;
+            if (status === "CLOSED") return 4;
+            return 0;
+        }
+
+        function nowLog(ts, title, msg) {
+            return { ts, title, msg };
+        }
+
+        // -----------------------------
+        // Render
+        // -----------------------------
+        const statusChip = document.getElementById("statusChip");
+        const stageChip = document.getElementById("stageChip");
+        const caseIdEl = document.getElementById("caseId");
+        const submittedAtEl = document.getElementById("submittedAt");
+        const currentStepText = document.getElementById("currentStepText");
+        const nextActionText = document.getElementById("nextActionText");
+        const timelineEl = document.getElementById("timeline");
+        const stageDetailBox = document.getElementById("stageDetailBox");
+        const requestBox = document.getElementById("requestBox");
+        const logEl = document.getElementById("log");
+
+        function render() {
+            const packetStr = localStorage.getItem(KEY);
+            const packet = safeJsonParse(packetStr);
+
+            if (!packet) {
+                statusChip.textContent = "상태: 데이터 없음";
+                caseIdEl.textContent = "-";
+                submittedAtEl.textContent = "-";
+                currentStepText.textContent = "데이터 없음";
+                nextActionText.textContent = "report.html에서 보고를 제출해 주세요.";
+                timelineEl.innerHTML = "";
+                stageChip.textContent = "-";
+                stageDetailBox.innerHTML = "<b>저장된 데이터가 없습니다.</b><br/><span>report.html → draft.html에서 제출(데모) 후 이 페이지로 이동해 주세요.</span>";
+                logEl.innerHTML = `<div class="logItem"><b>안내</b><small>-</small><p>저장 키: ${KEY}</p></div>`;
+                return;
+            }
+
+            const caseId = ensureCaseId(packet);
+            const submission = packet.submission || null;
+
+            // 제출 정보가 없다면(직접 이 페이지를 열었을 때)
+            if (!submission) {
+                statusChip.textContent = "상태: 미제출";
+                caseIdEl.textContent = caseId;
+                submittedAtEl.textContent = "-";
+                currentStepText.textContent = "미제출";
+                nextActionText.textContent = "draft.html에서 제출(데모) 후 확인해 주세요.";
+                stageChip.textContent = "미제출";
+                stageDetailBox.innerHTML = "<b>제출 기록이 없습니다.</b><br/><span>draft.html에서 제출 후 다시 열어주세요.</span>";
+                timelineEl.innerHTML = "";
+                logEl.innerHTML = `<div class="logItem"><b>미제출 상태</b><small>-</small><p>제출 전에는 타임라인이 생성되지 않습니다.</p></div>`;
+                return;
+            }
+
+            // 현재 상태/단계
+            const status = submission.status || "SUBMITTED_DEMO";
+            const idx = mapStatusToIndex(status);
+            const current = STEPS[idx];
+
+            statusChip.textContent = "상태: " + status;
+            stageChip.textContent = "현재: " + current.title;
+            caseIdEl.textContent = caseId;
+
+            const submittedAt = new Date(submission.submitted_at || Date.now());
+            submittedAtEl.textContent = submittedAt.toLocaleString();
+
+            currentStepText.textContent = current.title;
+
+            // 다음 조치(보고자)
+            let nextAction = "대기(필요 시 담당자의 추가 질문에 응답)";
+            if (idx === 2) nextAction = "추가자료 업로드/설명 제공(요청이 있을 경우)";
+            if (idx === 4) nextAction = "결과 확인 및 학습조치 이행(해당 시)";
+            nextActionText.textContent = nextAction;
+
+            // timeline render
+            timelineEl.innerHTML = "";
+            STEPS.forEach((s, i) => {
+                const div = document.createElement("div");
+                div.className = "step" + (i < idx ? " done" : i === idx ? " active" : "");
+                const badge = document.createElement("div");
+                badge.className = "badge";
+                badge.textContent = i < idx ? "✓" : (i === idx ? "●" : String(i + 1));
+
+                const body = document.createElement("div");
+                const h = document.createElement("h3");
+                h.textContent = s.title;
+                const p = document.createElement("p");
+                p.textContent = s.desc;
+
+                const small = document.createElement("small");
+                if (i < idx) {
+                    small.textContent = "상태: 완료";
+                } else if (i === idx) {
+                    small.textContent = "상태: 진행 중";
+                } else {
+                    small.textContent = "상태: 예정";
+                }
+
+                body.appendChild(h);
+                body.appendChild(p);
+                body.appendChild(small);
+
+                div.appendChild(badge);
+                div.appendChild(body);
+
+                // 클릭 시 설명 모달
+                div.addEventListener("click", () => {
+                    openModal(s.title, s.desc + "\n\n(데모) 이 단계에서 표준화된 체크리스트와 근거 문서 연결(RAG)이 수행됩니다.");
+                });
+
+                timelineEl.appendChild(div);
+            });
+
+            // stage detail box
+            stageDetailBox.innerHTML = `
+      <b>${current.title}</b><br/>
+      <span>${current.desc}</span>
+      <div style="margin-top:10px; color: var(--muted); font-size:12px;">
+        <b style="color:var(--text);">권장 처리</b><br/>
+        - 사실/불확실 분리 유지<br/>
+        - 근거(문서/기록) 없는 결론 금지<br/>
+        - 유사사례 대비 ‘차이점’ 문서화
+      </div>
+    `;
+
+            // 추가자료 요청 박스는 “조건부 단계”를 데모로 표현
+            requestBox.style.display = (idx >= 2 && idx < 4) ? "block" : "none";
+
+            // logs (demo)
+            const logs = [];
+            logs.push(nowLog(submittedAt.toISOString(), "접수 완료", "보고가 접수되었습니다. (데모 상태 저장)"));
+            logs.push(nowLog(new Date(submittedAt.getTime() + 2 * 60 * 1000).toISOString(), "자동 품질 점검", "필수 항목/민감정보 체크가 완료되었습니다. (데모)"));
+            logs.push(nowLog(new Date(submittedAt.getTime() + 6 * 60 * 1000).toISOString(), "초도분석 대기", "분석자가 사건 요약/불확실 항목을 확인 중입니다. (데모)"));
+
+            // 조건부: 통신/주파수 단서가 있으면 추가자료 요청 로그(데모)
+            const tr = packet.input?.transcript_masked || "";
+            if (/\b(주파수|교신|통신)\b/.test(tr)) {
+                logs.push(nowLog(new Date(submittedAt.getTime() + 10 * 60 * 1000).toISOString(), "추가자료 가능성", "ATC 기록/주파수 변경 전후 정보가 필요할 수 있습니다. (데모)"));
+            }
+            // 마지막 로그
+            logs.push(nowLog(new Date(submittedAt.getTime() + 14 * 60 * 1000).toISOString(), "안내", "진행 단계는 상황에 따라 달라질 수 있습니다."));
+
+            // render recent 5
+            logEl.innerHTML = "";
+            logs.slice(-5).reverse().forEach(l => {
+                const div = document.createElement("div");
+                div.className = "logItem";
+                div.innerHTML = `
+        <b>${l.title}</b>
+        <small>${new Date(l.ts).toLocaleString()}</small>
+        <p>${l.msg}</p>
+      `;
+                logEl.appendChild(div);
+            });
+
+            // write back caseId if needed
+            try { localStorage.setItem(KEY, JSON.stringify(packet, null, 2)); } catch (_) { }
+        }
+
+        render();
+
+        // -----------------------------
+        // Buttons & actions
+        // -----------------------------
+        document.querySelectorAll("[data-nav]").forEach(a => {
+            a.addEventListener("click", (e) => {
+                e.preventDefault();
+                showToast("데모 안내", "심의 대시보드(리뷰어/분석자)는 다음 단계에서 구현합니다.");
+            });
+        });
+
+        document.getElementById("btnPrinciples").addEventListener("click", () => {
+            showToast("원칙", "AI는 초안(후보)을 지원하며, 최종 처분/비처벌 판단은 인간 심의기구가 수행합니다.");
+        });
+
+        document.getElementById("btnShowJSON").addEventListener("click", () => {
+            const s = localStorage.getItem(KEY);
+            if (!s) {
+                showToast("JSON 없음", "저장된 데이터가 없습니다.");
+                return;
+            }
+            openModal("심의 패킷(JSON) · " + KEY, s);
+        });
+
+        document.getElementById("btnPrint").addEventListener("click", () => {
+            showToast("인쇄", "브라우저 인쇄 기능을 실행합니다.");
+            window.print();
+        });
+
+        document.getElementById("btnNew").addEventListener("click", () => {
+            window.location.href = "report.html";
+        });
+
+        document.getElementById("btnReset").addEventListener("click", () => {
+            const ok = confirm("저장된 데모 데이터(jc_demo_case_v1)를 삭제하시겠습니까?");
+            if (!ok) return;
+            localStorage.removeItem(KEY);
+            showToast("삭제", "저장 데이터가 삭제되었습니다.");
+            setTimeout(() => location.reload(), 600);
+        });
+
+        document.getElementById("btnGoDraft").addEventListener("click", () => {
+            window.location.href = "draft.html";
+        });
+        document.getElementById("btnGoHome").addEventListener("click", () => {
+            window.location.href = "index.html";
+        });
+        document.getElementById("btnGoReview").addEventListener("click", () => {
+            showToast("데모 안내", "심의 대시보드(review.html)는 다음 단계에서 구현합니다.");
+        });
+
+        // 메시지/첨부(데모)
+        document.getElementById("btnSend").addEventListener("click", () => {
+            const msg = (document.getElementById("msg").value || "").trim();
+            if (!msg) {
+                showToast("전송 실패", "메시지를 입력해 주세요.");
+                return;
+            }
+            showToast("전송(데모)", "담당자에게 메시지가 전송되었습니다(데모).");
+            document.getElementById("msg").value = "";
+        });
+
+        document.getElementById("btnAttach").addEventListener("click", () => {
+            showToast("업로드(데모)", "파일 업로드 UI/보안 정책 적용은 다음 단계에서 구현합니다.");
+        });
+    </script>
+</body>
+
+</html>

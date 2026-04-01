@@ -1,0 +1,544 @@
+{% extends "base.html" %}
+
+{% block header %}Flight Debriefing{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+    .kpi-card {
+        background: #f8fafc;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .kpi-val {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .kpi-label {
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+
+    <!-- Top Row: Flight Selector & KPIs -->
+    <div
+        style="grid-column: 1 / -1; display: flex; gap: 1rem; align-items: center; background: white; padding: 1rem; border-radius: 0.75rem;">
+        <select id="flightSelect"
+            style="padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 0.375rem; min-width: 300px;">
+            <option>Loading Flight Logs...</option>
+        </select>
+        <div style="margin-left: auto; display: flex; gap: 2rem;">
+            <div class="kpi-card" id="kpiLocationCard">
+                <div class="kpi-val" id="kpiLocation">-</div>
+                <div class="kpi-label">이륙 - 착륙</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-val" id="kpiDuration">-</div>
+                <div class="kpi-label">Duration</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-val" id="kpiMaxAlt">-</div>
+                <div class="kpi-label">Max Altitude (ft)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-val" id="kpiMaxSpeed">-</div>
+                <div class="kpi-label">Max Speed (kts)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map & Charts -->
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="card" style="background: white; border-radius: 0.75rem; height: 350px; position: relative;">
+            <div id="map" style="width: 100%; height: 100%; border-radius: 0.75rem;"></div>
+        </div>
+
+        <div class="card" style="background: white; border-radius: 0.75rem; padding: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="margin: 0;">Altitude & Speed</h4>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <button id="playbackToggle" class="btn btn-secondary" style="padding: 0.25rem 0.75rem;"><i
+                            class="fas fa-play"></i></button>
+                    <input type="range" id="playbackSlider" style="width: 200px;" value="0" min="0" max="100">
+                    <span id="playbackTime" style="font-size: 0.8rem; min-width: 60px;">00:00:00</span>
+                </div>
+            </div>
+            <div style="height: 400px;">
+                <canvas id="comboChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analysis & Grading -->
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="card" style="background: white; border-radius: 0.75rem; padding: 1.5rem; flex: 1;">
+            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-robot" style="color: #6366f1;"></i> AI Analysis
+            </h3>
+            <div style="background: #f1f5f9; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <strong>Summary:</strong>
+                <p style="margin: 0.5rem 0; font-size: 0.9rem; white-space: pre-wrap;" id="aiSummary">Select a flight to
+                    view analysis.</p>
+            </div>
+
+            <h4 style="margin-bottom: 0.5rem;">FAA ACS Grading</h4>
+
+            <!-- Standardized 6-Segment Scorecard -->
+            <div id="acsScorecard"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
+                <!-- Populate via JS -->
+            </div>
+
+            <div id="overallScoreBox"
+                style="background: white; border: 2px solid #6366f1; border-radius: 0.5rem; padding: 1rem; text-align: center; margin-bottom: 1.5rem; display: none;">
+                <div style="font-size: 0.8rem; color: #64748b; text-transform: uppercase; font-weight: 600;">Overall ACS
+                    Score</div>
+                <div style="font-size: 2rem; font-weight: 800; color: #6366f1;" id="overallScore">-</div>
+            </div>
+
+            <h4 style="margin-bottom: 0.5rem;">Maneuver Analysis</h4>
+            <div id="acsList" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <!-- Grading Items -->
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    let map, comboChart, flightMarker, currentLogData = [];
+    let playbackInterval = null;
+    let currentIndex = 0;
+    let flightRecords = {}; // New: store DB records by filename
+    let currentLogInfo = null; // Store info of the currently loaded flight
+
+    // Custom Chart.js plugin for vertical line
+    const verticalLinePlugin = {
+        id: 'verticalLine',
+        afterDatasetsDraw(chart, args, options) {
+            const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+            if (options.index === undefined || options.index < 0) return;
+
+            const xPos = x.getPixelForValue(options.index);
+            if (xPos < chart.chartArea.left || xPos > chart.chartArea.right) return;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.moveTo(xPos, top);
+            ctx.lineTo(xPos, bottom);
+            ctx.stroke();
+            ctx.restore();
+        }
+    };
+    Chart.register(verticalLinePlugin);
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        initMap();
+        initChart();
+        loadFlightList();
+
+        document.getElementById('flightSelect').addEventListener('change', (e) => loadFlightData(e.target.value));
+        document.getElementById('playbackSlider').addEventListener('input', (e) => updatePlaybackIndex(parseInt(e.target.value)));
+        document.getElementById('playbackToggle').addEventListener('click', togglePlayback);
+    });
+
+    function initMap() {
+        map = L.map('map').setView([37.5, 127.0], 10);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    }
+
+    function initChart() {
+        const ctx = document.getElementById('comboChart').getContext('2d');
+        comboChart = new Chart(ctx, {
+            type: 'line',
+            data: { labels: [], datasets: [] },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Altitude (ft)' }
+                    },
+                    ySpeed: {
+                        position: 'right',
+                        beginAtZero: true,
+                        title: { display: true, text: 'Speed (kts)' },
+                        grid: { drawOnChartArea: false }
+                    },
+                    x: {
+                        ticks: {
+                            maxRotation: 0,
+                            autoSkip: true,
+                            maxTicksLimit: 10
+                        }
+                    }
+                },
+                plugins: {
+                    verticalLine: { index: -1 }
+                }
+            }
+        });
+    }
+
+    function loadFlightList() {
+        const url = `/api/logs?_=${new Date().getTime()}`;
+        fetch(url).then(r => r.json()).then(res => {
+            console.log("Debriefing list received:", res);
+            if (!res.ok) return;
+            const sel = document.getElementById('flightSelect');
+            sel.innerHTML = '<option value="">-- Select Flight --</option>';
+            res.data.forEach(log => {
+                const filename = log.jsonl_path ? log.jsonl_path.split(/[\\/]/).pop() : "unknown";
+                flightRecords[filename] = log;
+
+                const opt = document.createElement('option');
+                opt.value = filename;
+
+                // 1. Format fl_date: YYYYMMDD -> YYYY-MM-DD
+                let flDate = String(log.fl_date || "");
+                if (flDate.length === 8 && !flDate.includes('-')) {
+                    flDate = `${flDate.substring(0, 4)}-${flDate.substring(4, 6)}-${flDate.substring(6, 8)}`;
+                }
+
+                // 2. Format dep_time: Already formatted as HH:MM:SS or HH:MM by server
+                let hhmm = String(log.dep_time || "00:00");
+                if (hhmm.includes(':')) {
+                    const parts = hhmm.split(':');
+                    hhmm = `${parts[0].padStart(2, '0')}:${parts[1].padStart(2, '0')}`;
+                }
+
+                opt.textContent = `${flDate}/${hhmm}/${log.ac_type}`;
+                sel.appendChild(opt);
+            });
+        });
+    }
+
+    function togglePlayback() {
+        const btn = document.getElementById('playbackToggle');
+        if (playbackInterval) {
+            clearInterval(playbackInterval);
+            playbackInterval = null;
+            btn.innerHTML = '<i class="fas fa-play"></i>';
+        } else {
+            if (currentIndex >= currentLogData.length - 1) currentIndex = 0;
+            btn.innerHTML = '<i class="fas fa-pause"></i>';
+            playbackInterval = setInterval(() => {
+                if (currentIndex < currentLogData.length - 1) {
+                    updatePlaybackIndex(currentIndex + 1);
+                } else {
+                    togglePlayback();
+                }
+            }, 100);
+        }
+    }
+
+    function updatePlaybackIndex(index) {
+        if (!currentLogData || currentLogData.length === 0) return;
+        currentIndex = index;
+        const point = currentLogData[index];
+        const slider = document.getElementById('playbackSlider');
+        slider.value = index;
+
+        // Update Time
+        const date = new Date(point.timestamp * 1000);
+        document.getElementById('playbackTime').innerText = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+
+        // Update Map Marker
+        if (flightMarker) {
+            flightMarker.setLatLng([point.position.lat_deg, point.position.lon_deg]);
+            const iconElem = flightMarker.getElement().querySelector('i');
+            if (iconElem) {
+                const config = getIconConfig(currentLogInfo ? currentLogInfo.ac_type : "");
+                iconElem.className = `fas ${config.icon}`;
+                iconElem.style.transform = `rotate(${point.attitude.heading_deg + config.offset}deg)`;
+            }
+        } else {
+            const config = getIconConfig(currentLogInfo ? currentLogInfo.ac_type : "");
+            const planeIcon = L.divIcon({
+                html: `<i class="fas ${config.icon}" style="color: #1d4ed8; font-size: 1.5rem; transform: rotate(${point.attitude.heading_deg + config.offset}deg);"></i>`,
+                className: 'plane-icon-container',
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            });
+            flightMarker = L.marker([point.position.lat_deg, point.position.lon_deg], { icon: planeIcon }).addTo(map);
+        }
+
+        // Update Chart
+        comboChart.options.plugins.verticalLine.index = index;
+        comboChart.update('none'); // Update without animation for performance
+    }
+
+    function loadFlightData(filename) {
+        if (!filename) return;
+
+        // Reset playback
+        if (playbackInterval) togglePlayback();
+        currentIndex = 0;
+        currentLogInfo = flightRecords[filename];
+        if (flightMarker) { map.removeLayer(flightMarker); flightMarker = null; }
+
+        fetch(`/api/flights/${filename}`).then(r => r.json()).then(res => {
+            if (!res.ok) { alert("Error reading log file"); return; }
+
+            const data = res.data;
+            if (data.length === 0) return;
+            currentLogData = data;
+
+            // Slider setup
+            const slider = document.getElementById('playbackSlider');
+            slider.max = data.length - 1;
+            slider.value = 0;
+
+            // KPI & Metrics
+            const record = flightRecords[filename];
+            if (record) {
+                // Debug: Log raw values
+                console.log(`[Flight Data] depAp: '${record.depAp}', arrAp: '${record.arrAp}'`);
+                
+                // Use depAp/arrAp directly (4-char ICAO codes from DB)
+                let dep = (record.depAp && record.depAp.trim()) ? record.depAp.trim() : "Unknown";
+                let arr = (record.arrAp && record.arrAp.trim()) ? record.arrAp.trim() : "-";
+                
+                console.log(`[Display] dep: '${dep}', arr: '${arr}'`);
+                document.getElementById('kpiLocation').innerText = `${dep} - ${arr}`;
+            } else {
+                document.getElementById('kpiLocation').innerText = "-";
+            }
+
+            const altitudes = data.map(p => p.position.alt_msl_ft);
+            const speeds_kts = data.map(p => p.speeds.ias_kts);
+
+            const duration = Math.round((data[data.length - 1].timestamp - data[0].timestamp) / 60);
+            const maxAlt = Math.max(...altitudes);
+            const maxSpeed = Math.max(...speeds_kts);
+
+            document.getElementById('kpiDuration').innerText = duration + " min";
+            document.getElementById('kpiMaxAlt').innerText = Math.round(maxAlt).toLocaleString();
+            document.getElementById('kpiMaxSpeed').innerText = Math.round(maxSpeed);
+
+            // Perform AI Analysis against ACS
+            const aiRecord = flightRecords[filename]; // Renamed for clarity or just use existing
+            let aiAnalysis = null;
+            if (aiRecord && aiRecord.ai_analysis) {
+                try {
+                    aiAnalysis = JSON.parse(aiRecord.ai_analysis);
+                } catch (e) { console.error("AI Parse Error", e); }
+            }
+
+            try {
+                performAIAnalysis(data, altitudes, speeds_kts, aiAnalysis);
+            } catch (e) { console.error("Analysis Error", e); }
+
+            try {
+                // Map
+                const latlngs = data.map(p => [p.position.lat_deg, p.position.lon_deg]);
+                L.polyline(latlngs, { color: 'red' }).addTo(map);
+                map.fitBounds(L.polyline(latlngs).getBounds());
+
+                // Chart
+                const labels = data.map(p => {
+                    const date = new Date(p.timestamp * 1000);
+                    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+                });
+                comboChart.data.labels = labels;
+                comboChart.data.datasets = [
+                    { label: 'Altitude (ft)', data: altitudes, borderColor: '#6366f1', yAxisID: 'y', tension: 0.1 },
+                    { label: 'Speed (kts)', data: speeds_kts, borderColor: '#10b981', yAxisID: 'ySpeed', tension: 0.1 }
+                ];
+                comboChart.update();
+            } catch (e) { console.error("Rendering Error", e); }
+        });
+    }
+
+    function performAIAnalysis(data, altitudes, speeds, aiAnalysis = null) {
+        let segments = [];
+        let currentSegment = null;
+
+        // AMR State Machine: Segmenting the flight data with simplified categories
+        for (let i = 0; i < data.length; i++) {
+            const p = data[i];
+            const gs_kts = speeds[i];
+            const vsi_fpm = p.speeds.vsi_fpm;
+            const alt_agl = p.position.alt_agl_ft;
+            const bank = p.attitude.roll_deg;
+            const heading = p.attitude.heading_deg;
+
+            let maneuver = "수평비행"; // Default: Straight & Level
+
+            if (alt_agl < 5 && gs_kts > 1) {
+                maneuver = "지상활주";
+            } else if (alt_agl < 10) {
+                maneuver = "제자리비행";
+            } else if (alt_agl < 200 && vsi_fpm < -200) {
+                maneuver = "접근 및 착륙";
+            } else if (vsi_fpm > 200) {
+                maneuver = "상승비행";
+            } else if (vsi_fpm < -200) {
+                maneuver = "하강비행";
+            } else if (Math.abs(bank) > 5) {
+                maneuver = "선회비행";
+            }
+
+            if (!currentSegment || currentSegment.maneuver !== maneuver) {
+                if (currentSegment) segments.push(currentSegment);
+                currentSegment = { maneuver: maneuver, startIndex: i, dataPoints: [] };
+            }
+            currentSegment.dataPoints.push({ alt: altitudes[i], speed: gs_kts, bank: bank, pitch: p.attitude.pitch_deg, heading: heading, vsi: vsi_fpm });
+        }
+        if (currentSegment) segments.push(currentSegment);
+
+        // Merge logic: Combine short segments (< 10s) with neighbors if they are similar
+        let mergedSegments = [];
+        for (let i = 0; i < segments.length; i++) {
+            let seg = segments[i];
+            if (mergedSegments.length > 0) {
+                let last = mergedSegments[mergedSegments.length - 1];
+                if (last.maneuver === seg.maneuver || seg.dataPoints.length < 10) {
+                    last.dataPoints = last.dataPoints.concat(seg.dataPoints);
+                    continue;
+                }
+            }
+            mergedSegments.push(seg);
+        }
+        segments = mergedSegments.filter(s => s.dataPoints.length >= 30);
+
+        // 1. Render Standardized Scorecard
+        const scorecard = document.getElementById('acsScorecard');
+        scorecard.innerHTML = '';
+        if (aiAnalysis && aiAnalysis.acs_grading_summary) {
+            const gradingSummary = aiAnalysis.acs_grading_summary;
+            gradingSummary.segments.forEach(seg => {
+                const color = seg.grade === 'S' ? '#10b981' : '#ef4444';
+                const bg = seg.grade === 'S' ? '#ecfdf5' : '#fef2f2';
+                const item = document.createElement('div');
+                item.style = `background: ${bg}; border: 1px solid ${color}; border-radius: 0.5rem; padding: 0.75rem; display: flex; flex-direction: column; align-items: center; justify-content: center;`;
+                item.innerHTML = `
+                    <div style="font-size: 0.75rem; color: #64748b; font-weight: 600;">${seg.name}</div>
+                    <div style="display: flex; align-items: baseline; gap: 0.25rem;">
+                        <span style="font-size: 1.25rem; font-weight: 800; color: ${color};">${seg.grade}</span>
+                        <span style="font-size: 0.85rem; color: #64748b;">(${seg.score}점)</span>
+                    </div>
+                `;
+                scorecard.appendChild(item);
+            });
+            document.getElementById('overallScore').innerText = gradingSummary.overall_score;
+            document.getElementById('overallScoreBox').style.display = 'block';
+            document.getElementById('aiSummary').innerText = gradingSummary.summary_comment || aiAnalysis.overall_summary;
+        }
+
+        // 2. Render Detailed Maneuver List (Consolidated by 7 Categories)
+        let grading = [];
+        const maneuverGroups = {};
+
+        segments.forEach(seg => {
+            if (!maneuverGroups[seg.maneuver]) {
+                maneuverGroups[seg.maneuver] = { alts: [], spds: [], hdgs: [], rolls: [], pitches: [] };
+            }
+            const d = seg.dataPoints;
+            maneuverGroups[seg.maneuver].alts.push(...d.map(x => x.alt));
+            maneuverGroups[seg.maneuver].spds.push(...d.map(x => x.speed));
+            maneuverGroups[seg.maneuver].hdgs.push(...d.map(x => x.heading));
+            maneuverGroups[seg.maneuver].rolls.push(...d.map(x => x.bank));
+            maneuverGroups[seg.maneuver].pitches.push(...d.map(x => x.pitch));
+        });
+
+        Object.keys(maneuverGroups).forEach(mName => {
+            const group = maneuverGroups[mName];
+            const altDev = calculateStdDev(group.alts);
+            const spdDev = calculateStdDev(group.spds);
+            const hdgDev = calculateStdDev(group.hdgs);
+            const rollDev = calculateStdDev(group.rolls);
+            const pitchDev = calculateStdDev(group.pitches);
+
+            let segGrading = [];
+            segGrading.push({ category: "Altitude", status: altDev < (mName === "제자리비행" ? 3 : 100) ? "S" : "U", detail: `Dev: ${altDev.toFixed(1)}ft` });
+            segGrading.push({ category: "Speed", status: spdDev < 10 ? "S" : "U", detail: `Dev: ${spdDev.toFixed(1)}kts` });
+            segGrading.push({ category: "Heading", status: hdgDev < 10 ? "S" : "U", detail: `Dev: ${hdgDev.toFixed(1)}°` });
+            segGrading.push({ category: "Attitude", status: (rollDev < 5 && pitchDev < 5) ? "S" : "U", detail: `R:${rollDev.toFixed(1)}° P:${pitchDev.toFixed(1)}°` });
+
+            grading.push({ title: mName, items: segGrading });
+        });
+
+        // Generate Summary based on consolidated results
+        let amrSummaryList = [];
+        const uniqueManeuvers = Object.keys(maneuverGroups);
+        amrSummaryList.push(`비행 중 ${uniqueManeuvers.join(", ")} 부문에서 총 ${segments.length}개의 세부 구간이 분석되었습니다.`);
+
+        const totalFails = grading.reduce((acc, g) => acc + g.items.filter(i => i.status === 'U').length, 0);
+        if (totalFails > 0) {
+            amrSummaryList.push(`${totalFails}개의 기술적 오차 허용 범위 이탈이 확인되었습니다.`);
+        } else {
+            amrSummaryList.push("모든 분석 구간에서 ACS 표준에 부합하는 안정적인 조종을 보여주었습니다.");
+        }
+
+        // Update UI
+        const kpiResultCard = document.getElementById('kpiResultCard');
+        if (kpiResultCard) kpiResultCard.style.display = 'none';
+
+        if (aiAnalysis) {
+            const clean = (txt) => (txt || "").replace(/\*\*/g, "");
+            let detailedSummary = `<strong>비행 분석 요약:</strong><br>${clean(aiAnalysis.overall_summary)}<br>`;
+            if (aiAnalysis.acs_deviation_analysis) {
+                detailedSummary += `<br><strong>수치 오차 분석 (ACS Metrics):</strong><br>${clean(aiAnalysis.acs_deviation_analysis.performance_metrics)}`;
+                if (aiAnalysis.acs_deviation_analysis.stability_index_rmse) {
+                    detailedSummary += `<br><br><strong>안정성 분석 (RMSE):</strong><br>${clean(aiAnalysis.acs_deviation_analysis.stability_index_rmse)}`;
+                }
+            }
+            if (aiAnalysis.crm_analysis) detailedSummary += `<br><br><strong>CRM 분석:</strong><br>${clean(aiAnalysis.crm_analysis)}`;
+            if (aiAnalysis.detailed_feedback) detailedSummary += `<br><br><strong>개인별 피드백:</strong><br>${clean(aiAnalysis.detailed_feedback)}`;
+
+            document.getElementById('aiSummary').innerHTML = detailedSummary;
+        } else {
+            document.getElementById('aiSummary').innerText = amrSummaryList.join("\n");
+        }
+
+        const list = document.getElementById('acsList');
+        list.innerHTML = grading.map(g => `
+            <div style="margin-bottom: 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; overflow: hidden;">
+                <div style="background: #f1f5f9; padding: 0.5rem 0.75rem; font-weight: 700; font-size: 0.9rem; border-bottom: 1px solid #e2e8f0;">
+                    ${g.title}
+                </div>
+                <div style="padding: 0.25rem 0;">
+                    ${g.items.map(item => `
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.4rem 0.75rem; font-size: 0.9rem; border-bottom: 1px solid #f8fafc;">
+                            <span style="color: #475569;">${item.category}</span>
+                            <span style="color: #1e293b; font-weight: 600;">${item.detail}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function calculateStdDev(array) {
+        if (array.length === 0) return 0;
+        const n = array.length;
+        const mean = array.reduce((a, b) => a + b) / n;
+        return Math.sqrt(array.map(x => Math.pow(x - mean, 2)).reduce((a, b) => a + b) / n);
+    }
+
+    function getIconConfig(acType) {
+        // Use fa-plane (top-down view) for both airplanes and helicopters as fa-helicopter is a side-view icon.
+        return {
+            icon: 'fa-plane',
+            offset: -90 // fa-plane naturally points Right (90°), so -90 aligns it to North.
+        };
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,908 @@
+{
+    "schema": "ASI_OBL_REPORT_INTERVIEW_V1",
+    "meta": {
+        "title": "의무보고(항공안전장애 등) 대화형 인터뷰 질문 스크립트",
+        "version": "1.0.0",
+        "language": "ko-KR",
+        "created_at": "2026-01-01",
+        "design_goals": [
+            "외현요소(팩트) 우선 확보",
+            "발생유형/비행단계/고장·결함 등 분류 가능한 데이터 형태로 수집",
+            "원인·기여요인/위해요인/위험도/경감조치까지 연결",
+            "헬리콥터(회전익) 운항 특성(로터 회전, 호버, 외부인양물) 반영",
+            "증거자료(음성/사진/로그) 연계 가능"
+        ],
+        "privacy_notice": {
+            "principle": "개인정보는 최소 수집(필요 시에만), 비난·처벌 목적이 아닌 안전개선 목적의 사실 중심 인터뷰",
+            "contact_optional": true,
+            "allow_anonymous": false,
+            "notes": [
+                "연락처는 추가 확인이 필요한 경우에만 활용할 수 있도록 선택 입력을 권장합니다.",
+                "개인 건강/의학 정보는 안전상 필요한 범위에서만 질문하며, 원치 않으면 '응답 거부'를 선택할 수 있습니다."
+            ]
+        }
+    },
+    "enums": {
+        "reporter_role": [
+            "조종사",
+            "정비사",
+            "객실승무원",
+            "운항관리(Dispatcher/운항관리사)",
+            "관제사(ATC)",
+            "공항운영/지상조업",
+            "항행시설(CNS)",
+            "기타"
+        ],
+        "operation_type": [
+            "정기운송",
+            "부정기운송",
+            "훈련비행",
+            "관광/레저",
+            "응급의료(HEMS)",
+            "수색구조(SAR)",
+            "산불진화",
+            "외부인양물/슬링(External load)",
+            "점검/정비시험비행",
+            "공공/관용",
+            "기타"
+        ],
+        "aircraft_category": [
+            "비행기(고정익)",
+            "헬리콥터(회전익)",
+            "무인항공기/드론",
+            "기타"
+        ],
+        "severity_people": [
+            "사망(FATAL)",
+            "중상(SERIOUS)",
+            "경상(MINOR)",
+            "피해 없음(NONE)",
+            "미상"
+        ],
+        "severity_aircraft": [
+            "전파(DESTROYED)",
+            "대파(SUBSTANTIAL)",
+            "소파(MINOR)",
+            "피해 없음(NONE)",
+            "미상"
+        ],
+        "yes_no_unknown": [
+            "예",
+            "아니오",
+            "미상"
+        ],
+        "day_night": [
+            "주간",
+            "야간",
+            "미상"
+        ],
+        "phase_of_flight_icao_style": [
+            "STD(정지/주기/램프)",
+            "PBT(푸시백/견인)",
+            "TXI(지상활주/택시)",
+            "ROL(이륙활주/롤링)",
+            "TOF(이륙/양력획득)",
+            "ICL(초기상승)",
+            "ENR(항로/순항)",
+            "DES(하강)",
+            "APR(접근)",
+            "LDG(착륙/접지)",
+            "LND(착륙후 지상활주)",
+            "PRK(주기/셔트다운)",
+            "HOV(호버/저고도정지비행-회전익)",
+            "VTO(수직이륙-회전익)",
+            "VLD(수직착륙-회전익)",
+            "EXTL(외부인양물 작업-회전익)",
+            "기타/미상"
+        ],
+        "occurrence_top_level": [
+            "비행 중 이벤트",
+            "지상운항/공항 이동지역 이벤트",
+            "항공기 화재 및 고장",
+            "항행서비스/공항운영",
+            "기상/환경",
+            "보안(SEC)",
+            "원인미상(UNK)",
+            "기타"
+        ],
+        "atc_service": [
+            "ATIS",
+            "GND",
+            "TWR",
+            "DEP",
+            "ARR",
+            "APP",
+            "ACC",
+            "AFIS/비행정보",
+            "기타/해당없음"
+        ],
+        "weather_conditions": [
+            "VMC(시계비행기상)",
+            "IMC(계기비행기상)",
+            "저시정",
+            "강풍/윈드시어",
+            "난기류",
+            "뇌우",
+            "결빙/서리/눈",
+            "강우",
+            "우박",
+            "낙뢰",
+            "기타/미상"
+        ],
+        "human_factors_broad": [
+            "업무부하/시간압박",
+            "피로/수면부족",
+            "의사소통 문제(승무원/관제/지상)",
+            "상황인식 저하",
+            "절차/규정 이해 부족",
+            "훈련/숙련도 부족",
+            "장비/경보/자동화와의 상호작용 문제",
+            "조직요인(정책·절차·감독·문화)",
+            "환경요인(공항설계·지형·기상 등)",
+            "해당없음/미상"
+        ],
+        "evidence_types": [
+            "사진",
+            "동영상",
+            "CVR/음성기록",
+            "FDR/비행데이터",
+            "GPS 트랙/앱 로그",
+            "정비기록/결함기록",
+            "관제기록(교신/레이더)",
+            "기상자료(METAR/TAF/레이더)",
+            "기타 문서"
+        ]
+    },
+    "flow": [
+        {
+            "id": "start",
+            "type": "message",
+            "text": "의무보고 대화형 인터뷰를 시작합니다. 사실(언제/어디서/무엇이) 중심으로 질문드리며, 이후 원인·기여요인·개선조치를 위해 추가 질문이 이어집니다."
+        },
+        {
+            "id": "consent_contact",
+            "type": "single_choice",
+            "data_key": "contact_opt_in",
+            "question": "추가 확인이 필요할 때 연락드려도 되나요?",
+            "options": [
+                "예",
+                "아니오"
+            ],
+            "required": true
+        },
+        {
+            "id": "contact_info",
+            "type": "group",
+            "title": "연락처(선택)",
+            "show_if": {
+                "field": "contact_opt_in",
+                "equals": "예"
+            },
+            "items": [
+                {
+                    "id": "contact_name",
+                    "type": "text",
+                    "data_key": "contact_name",
+                    "question": "성명(또는 직책/호칭)",
+                    "required": false
+                },
+                {
+                    "id": "contact_org",
+                    "type": "text",
+                    "data_key": "contact_org",
+                    "question": "소속(회사/기관/부서)",
+                    "required": false
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "text",
+                    "data_key": "contact_phone",
+                    "question": "연락처(전화)",
+                    "required": false
+                },
+                {
+                    "id": "contact_email",
+                    "type": "text",
+                    "data_key": "contact_email",
+                    "question": "이메일",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "triage_immediate_risk",
+            "type": "single_choice",
+            "data_key": "immediate_risk",
+            "question": "현재도 위험이 지속되거나 즉시 안전조치가 필요한 상태인가요?",
+            "options": [
+                "예",
+                "아니오",
+                "미상"
+            ],
+            "required": true
+        },
+        {
+            "id": "triage_actions",
+            "type": "textarea",
+            "data_key": "immediate_actions_taken",
+            "show_if": {
+                "field": "immediate_risk",
+                "equals": "예"
+            },
+            "question": "이미 시행한 즉시 조치(운항중지/장비 격리/활주로 점검/통제/경보 등)를 시간순으로 적어주세요.",
+            "required": false
+        },
+        {
+            "id": "reporter_role",
+            "type": "single_choice",
+            "data_key": "reporter_role",
+            "question": "보고자 역할(직무)을 선택해 주세요.",
+            "options_from_enum": "reporter_role",
+            "required": true
+        },
+        {
+            "id": "aircraft_category",
+            "type": "single_choice",
+            "data_key": "aircraft_category",
+            "question": "관련 항공기 유형을 선택해 주세요.",
+            "options_from_enum": "aircraft_category",
+            "required": true
+        },
+        {
+            "id": "event_datetime",
+            "type": "group",
+            "title": "발생 일시/주야",
+            "items": [
+                {
+                    "id": "event_date",
+                    "type": "text",
+                    "data_key": "event_date_local",
+                    "question": "발생일(현지 기준, 예: 2026-01-01)",
+                    "required": true
+                },
+                {
+                    "id": "event_time",
+                    "type": "text",
+                    "data_key": "event_time_local",
+                    "question": "발생시각(현지 기준, 예: 14:35)",
+                    "required": false
+                },
+                {
+                    "id": "day_night",
+                    "type": "single_choice",
+                    "data_key": "day_night",
+                    "question": "주야 구분",
+                    "options_from_enum": "day_night",
+                    "required": true
+                },
+                {
+                    "id": "time_confidence",
+                    "type": "single_choice",
+                    "data_key": "time_confidence",
+                    "question": "발생시각의 정확도는 어느 정도인가요?",
+                    "options": [
+                        "정확(±5분)",
+                        "대략(±30분)",
+                        "불확실",
+                        "미상"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "event_location",
+            "type": "group",
+            "title": "발생 장소(공항/공역/좌표)",
+            "items": [
+                {
+                    "id": "airport_icao",
+                    "type": "text",
+                    "data_key": "airport_icao",
+                    "question": "공항 ICAO(해당 시, 예: RKSI). 공항 외이면 'N/A' 입력",
+                    "required": false
+                },
+                {
+                    "id": "location_detail",
+                    "type": "textarea",
+                    "data_key": "location_detail",
+                    "question": "장소 상세(활주로/유도로/주기장/특정 지점, 공항 외이면 지명/공역/지형지물 등)",
+                    "required": true
+                },
+                {
+                    "id": "runway_taxiway",
+                    "type": "text",
+                    "data_key": "movement_area_detail",
+                    "question": "활주로/유도로/대기지점 등 식별(예: RWY 33L, TWY A, holding point A1) (해당 시)",
+                    "required": false
+                },
+                {
+                    "id": "lat",
+                    "type": "text",
+                    "data_key": "latitude",
+                    "question": "위도(가능하면)",
+                    "required": false
+                },
+                {
+                    "id": "lon",
+                    "type": "text",
+                    "data_key": "longitude",
+                    "question": "경도(가능하면)",
+                    "required": false
+                },
+                {
+                    "id": "alt",
+                    "type": "text",
+                    "data_key": "altitude",
+                    "question": "고도/고도대(가능하면, 예: 2500ft, 800m, FL100 등)",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "flight_and_operator",
+            "type": "group",
+            "title": "운항/임무 정보",
+            "items": [
+                {
+                    "id": "operator",
+                    "type": "text",
+                    "data_key": "operator",
+                    "question": "운항사/기관(해당 시)",
+                    "required": false
+                },
+                {
+                    "id": "flight_id",
+                    "type": "text",
+                    "data_key": "flight_id",
+                    "question": "편명/콜사인/임무 식별자(해당 시)",
+                    "required": false
+                },
+                {
+                    "id": "operation_type",
+                    "type": "single_choice",
+                    "data_key": "operation_type",
+                    "question": "운항 형태/임무 유형",
+                    "options_from_enum": "operation_type",
+                    "required": true
+                },
+                {
+                    "id": "departure_arrival",
+                    "type": "text",
+                    "data_key": "route",
+                    "question": "출발지-도착지(또는 작업구역/임무구역)",
+                    "required": false
+                },
+                {
+                    "id": "flight_rules",
+                    "type": "single_choice",
+                    "data_key": "flight_rules",
+                    "question": "비행규칙(해당 시)",
+                    "options": [
+                        "VFR",
+                        "IFR",
+                        "혼합",
+                        "미상"
+                    ],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "aircraft_info",
+            "type": "group",
+            "title": "항공기 정보",
+            "items": [
+                {
+                    "id": "registration",
+                    "type": "text",
+                    "data_key": "aircraft_registration",
+                    "question": "등록부호(예: HLxxxx)",
+                    "required": false
+                },
+                {
+                    "id": "aircraft_type",
+                    "type": "text",
+                    "data_key": "aircraft_type",
+                    "question": "형식/기종(예: B737-800, AS350, Bell 505 등)",
+                    "required": false
+                },
+                {
+                    "id": "aircraft_config",
+                    "type": "textarea",
+                    "data_key": "aircraft_config",
+                    "question": "특이 구성(장비/개조/외부장착/임무장비/로프·호이스트·버킷 등) (해당 시)",
+                    "required": false
+                },
+                {
+                    "id": "people_onboard",
+                    "type": "text",
+                    "data_key": "people_onboard",
+                    "question": "탑승 인원(조종사/승무원/승객) (가능하면 구분)",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "phase_of_flight",
+            "type": "single_choice",
+            "data_key": "phase_of_flight",
+            "question": "이벤트 발생단계(비행단계)를 선택해 주세요.",
+            "options_from_enum": "phase_of_flight_icao_style",
+            "required": true
+        },
+        {
+            "id": "helicopter_specific",
+            "type": "group",
+            "title": "회전익(헬리콥터) 추가 정보",
+            "show_if": {
+                "field": "aircraft_category",
+                "equals": "헬리콥터(회전익)"
+            },
+            "items": [
+                {
+                    "id": "rotor_state",
+                    "type": "single_choice",
+                    "data_key": "rotor_state",
+                    "question": "당시 로터 상태는?",
+                    "options": [
+                        "로터 회전 전",
+                        "로터 회전 중(지상)",
+                        "호버/저고도 작업",
+                        "비행 중",
+                        "미상"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "external_load",
+                    "type": "single_choice",
+                    "data_key": "external_load",
+                    "question": "외부인양물/슬링(External load) 작업이 있었나요?",
+                    "options_from_enum": "yes_no_unknown",
+                    "required": false
+                },
+                {
+                    "id": "external_load_detail",
+                    "type": "textarea",
+                    "data_key": "external_load_detail",
+                    "show_if": {
+                        "field": "external_load",
+                        "equals": "예"
+                    },
+                    "question": "인양물 종류/중량(가능하면)/작업고도/작업형태(라인/호이스트/버킷 등)와 당시 절차를 적어주세요.",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "event_summary_30s",
+            "type": "textarea",
+            "data_key": "event_summary",
+            "question": "30초 요약: '무엇이 어떻게 발생했고, 어떤 결과(또는 회피/회복)가 있었는지'를 3~5문장으로 적어주세요.",
+            "required": true
+        },
+        {
+            "id": "timeline",
+            "type": "textarea",
+            "data_key": "timeline",
+            "question": "시간순 상세(가능한 한 객관적 사실 중심): ① 사건 전 징후/상태 → ② 트리거(변화) → ③ 승무원/관제/지상 조치 → ④ 결과/회복 과정을 순서대로 적어주세요.",
+            "required": true
+        },
+        {
+            "id": "consequences",
+            "type": "group",
+            "title": "결과(인명/기체/운항영향/피해)",
+            "items": [
+                {
+                    "id": "injury",
+                    "type": "single_choice",
+                    "data_key": "injury_severity",
+                    "question": "인명피해 정도",
+                    "options_from_enum": "severity_people",
+                    "required": true
+                },
+                {
+                    "id": "aircraft_damage",
+                    "type": "single_choice",
+                    "data_key": "aircraft_damage_severity",
+                    "question": "항공기 파손 정도",
+                    "options_from_enum": "severity_aircraft",
+                    "required": true
+                },
+                {
+                    "id": "operational_impact",
+                    "type": "multi_choice",
+                    "data_key": "operational_impact",
+                    "question": "운항 영향(복수 선택 가능)",
+                    "options": [
+                        "회항/목적지 변경",
+                        "이륙중지/착륙중지",
+                        "지연",
+                        "결항",
+                        "비상선언(PAN/MAYDAY)",
+                        "응급조치(소방/구급) 요청",
+                        "활주로/이동지역 일시 폐쇄",
+                        "기타",
+                        "해당없음"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "estimated_loss",
+                    "type": "text",
+                    "data_key": "estimated_loss",
+                    "question": "발생 피해(가능하면 금액 또는 정량화: 수리비/부품/운항손실 등)",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "occurrence_classification",
+            "type": "group",
+            "title": "이벤트 분류(보고자 관점의 1차 분류)",
+            "items": [
+                {
+                    "id": "occurrence_top",
+                    "type": "single_choice",
+                    "data_key": "occurrence_top_level",
+                    "question": "어느 범주의 이벤트로 보이나요?",
+                    "options_from_enum": "occurrence_top_level",
+                    "required": true
+                },
+                {
+                    "id": "occurrence_keyword",
+                    "type": "text",
+                    "data_key": "occurrence_keyword",
+                    "question": "핵심 키워드 3개(예: 활주로침범, UIMC, SCF-PP 등)",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "weather",
+            "type": "group",
+            "title": "기상/환경",
+            "items": [
+                {
+                    "id": "weather_condition",
+                    "type": "multi_choice",
+                    "data_key": "weather_conditions",
+                    "question": "당시 기상 특성(복수 선택 가능)",
+                    "options_from_enum": "weather_conditions",
+                    "required": false
+                },
+                {
+                    "id": "metar_taf",
+                    "type": "textarea",
+                    "data_key": "metar_taf",
+                    "question": "METAR/TAF 또는 관측/체감 기상(바람/시정/운고/강수/난기류 등)을 알고 있으면 적어주세요.",
+                    "required": false
+                },
+                {
+                    "id": "lighting_surface",
+                    "type": "textarea",
+                    "data_key": "lighting_surface",
+                    "question": "조명/활주로·유도로 상태(젖음/오염/제설/마찰계수/표지·표식 가시성 등) (해당 시)",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "atc_and_comms",
+            "type": "group",
+            "title": "관제/교신/절차(해당 시)",
+            "items": [
+                {
+                    "id": "atc_involved",
+                    "type": "single_choice",
+                    "data_key": "atc_involved",
+                    "question": "관제(또는 비행정보) 서비스가 관련되었나요?",
+                    "options_from_enum": "yes_no_unknown",
+                    "required": false
+                },
+                {
+                    "id": "atc_unit",
+                    "type": "multi_choice",
+                    "data_key": "atc_service_types",
+                    "show_if": {
+                        "field": "atc_involved",
+                        "equals": "예"
+                    },
+                    "question": "관련 관제 서비스(복수 선택 가능)",
+                    "options_from_enum": "atc_service",
+                    "required": false
+                },
+                {
+                    "id": "frequency_callsign",
+                    "type": "textarea",
+                    "data_key": "frequency_callsign",
+                    "show_if": {
+                        "field": "atc_involved",
+                        "equals": "예"
+                    },
+                    "question": "콜사인/주파수/주요 지시·복창 중 혼동 지점이 있다면 적어주세요(가능하면 문장 그대로).",
+                    "required": false
+                },
+                {
+                    "id": "readback_hearback",
+                    "type": "single_choice",
+                    "data_key": "readback_issue",
+                    "show_if": {
+                        "field": "atc_involved",
+                        "equals": "예"
+                    },
+                    "question": "Readback/Hearback(복창/확인) 문제 또는 교신 혼잡이 있었나요?",
+                    "options_from_enum": "yes_no_unknown",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "aircraft_systems",
+            "type": "group",
+            "title": "고장/결함/경보(해당 시)",
+            "items": [
+                {
+                    "id": "system_failure",
+                    "type": "single_choice",
+                    "data_key": "system_failure",
+                    "question": "장비/시스템 고장·결함·기능장애 또는 경보가 있었나요?",
+                    "options_from_enum": "yes_no_unknown",
+                    "required": true
+                },
+                {
+                    "id": "system_failure_detail",
+                    "type": "textarea",
+                    "data_key": "system_failure_detail",
+                    "show_if": {
+                        "field": "system_failure",
+                        "equals": "예"
+                    },
+                    "question": "경고/고장 내용(ECAM/EICAS/경고등/계기 이상/로터·드라이브·엔진 등)과 발생 시점, 조치를 적어주세요.",
+                    "required": false
+                },
+                {
+                    "id": "system_code_hint",
+                    "type": "textarea",
+                    "data_key": "system_code_hint",
+                    "show_if": {
+                        "field": "system_failure",
+                        "equals": "예"
+                    },
+                    "question": "가능하면 관련 계통(예: Electrical Power, Flight Controls, Rotors, Engine 등)을 적어주세요. (추후 별표 5 코드 분류에 도움)",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "human_factors",
+            "type": "group",
+            "title": "인적요인/조직요인(비난이 아닌 '조건' 중심)",
+            "items": [
+                {
+                    "id": "hf_present",
+                    "type": "single_choice",
+                    "data_key": "hf_present",
+                    "question": "인적요인 또는 조직/환경 요인이 영향을 주었나요?",
+                    "options": [
+                        "예",
+                        "아니오",
+                        "미상"
+                    ],
+                    "required": true
+                },
+                {
+                    "id": "hf_categories",
+                    "type": "multi_choice",
+                    "data_key": "hf_categories",
+                    "show_if": {
+                        "field": "hf_present",
+                        "equals": "예"
+                    },
+                    "question": "해당되는 항목을 선택해 주세요(복수 선택 가능).",
+                    "options_from_enum": "human_factors_broad",
+                    "required": false
+                },
+                {
+                    "id": "fatigue_check",
+                    "type": "single_choice",
+                    "data_key": "fatigue_related",
+                    "show_if": {
+                        "field": "hf_present",
+                        "equals": "예"
+                    },
+                    "question": "피로/수면(각성 저하, 졸림, 장시간 근무 등) 관련 가능성이 있나요?",
+                    "options_from_enum": "yes_no_unknown",
+                    "required": false
+                },
+                {
+                    "id": "workload_time_pressure",
+                    "type": "textarea",
+                    "data_key": "workload_time_pressure",
+                    "show_if": {
+                        "field": "hf_present",
+                        "equals": "예"
+                    },
+                    "question": "업무부하/시간압박/업무중단·교대·동시과업 등 맥락을 구체적으로 적어주세요.",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "barriers_and_recovery",
+            "type": "group",
+            "title": "방어벽(Barriers)·회복(Recovery)·대응",
+            "items": [
+                {
+                    "id": "what_prevented_worse",
+                    "type": "textarea",
+                    "data_key": "what_prevented_worse",
+                    "question": "더 큰 사고로 진행되지 않도록 '막아준 것'은 무엇이었나요? (예: 경보, SOP, CRM, 관제 개입, 기상 회피, 대체 시스템 등)",
+                    "required": false
+                },
+                {
+                    "id": "procedures_used",
+                    "type": "textarea",
+                    "data_key": "procedures_used",
+                    "question": "사용한 절차/체크리스트/비상절차가 있다면 명칭과 적용 여부(완료/부분/미적용)를 적어주세요.",
+                    "required": false
+                },
+                {
+                    "id": "lessons_learned",
+                    "type": "textarea",
+                    "data_key": "lessons_learned",
+                    "question": "보고자 관점에서의 교훈(재발 방지 관점): 다음번에는 무엇을 다르게 하겠습니까?",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "hazards_risk_mitigation",
+            "type": "group",
+            "title": "위해요인·위험도·경감조치(가능한 범위)",
+            "items": [
+                {
+                    "id": "hazards_identified",
+                    "type": "textarea",
+                    "data_key": "hazards_identified",
+                    "question": "이 사건에서 드러난 '위해요인(잠재 위험의 원천)'을 문장으로 적어주세요(여러 개 가능).",
+                    "required": false
+                },
+                {
+                    "id": "risk_level_reporter_view",
+                    "type": "single_choice",
+                    "data_key": "risk_level_reporter_view",
+                    "question": "보고자 관점 위험도(주관 평가)",
+                    "options": [
+                        "낮음",
+                        "중간",
+                        "높음",
+                        "매우 높음",
+                        "미상"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "mitigation_actions",
+                    "type": "textarea",
+                    "data_key": "mitigation_actions",
+                    "question": "이미 시행했거나 필요하다고 생각하는 위험도 경감조치(단기/중기/장기)를 적어주세요.",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "tem_management_check",
+            "type": "group",
+            "title": "안전관리(TEM) 대응 평가",
+            "items": [
+                {
+                    "id": "tem_briefing",
+                    "type": "single_choice",
+                    "data_key": "tem_briefing",
+                    "question": "1. [위협 관리] 비행 전/작업 전, 위협요소에 대한 브리핑(논의)이 있었나요?",
+                    "options": [
+                        "예(구체적 논의)",
+                        "아니오(일반적 브리핑만)",
+                        "전혀 없었음",
+                        "해당없음"
+                    ],
+                    "required": true
+                },
+                {
+                    "id": "tem_detection",
+                    "type": "single_choice",
+                    "data_key": "tem_detection",
+                    "question": "2. [에러 관리] 발생한 문제(에러/고장)를 언제 인지했나요?",
+                    "options": [
+                        "발생 즉시 (Self-detection)",
+                        "발생 후 시간이 지나서",
+                        "관제/타항공기 등 외부 통보로",
+                        "인지 못함"
+                    ],
+                    "required": true
+                },
+                {
+                    "id": "tem_recovery",
+                    "type": "textarea",
+                    "data_key": "tem_recovery",
+                    "question": "3. [UAS 관리] 상황 복구를 위해 어떤 절차(SOP/QRH/비상절차)를 적용했나요?",
+                    "required": false
+                },
+                {
+                    "id": "tem_feedback",
+                    "type": "single_choice",
+                    "data_key": "tem_feedback",
+                    "question": "4. [피드백] 비행 후 디브리핑이나 안전보고를 통해 공유했나요?",
+                    "options": [
+                        "예",
+                        "아니오",
+                        "계획 없음"
+                    ],
+                    "required": true
+                }
+            ]
+        },
+        {
+            "id": "compliance",
+            "type": "group",
+            "title": "규정·절차 준수(필요 시)",
+            "items": [
+                {
+                    "id": "non_compliance",
+                    "type": "single_choice",
+                    "data_key": "non_compliance",
+                    "question": "법령·규정·절차 미준수 가능성이 있나요? (확정이 아니어도 됩니다)",
+                    "options_from_enum": "yes_no_unknown",
+                    "required": false
+                },
+                {
+                    "id": "non_compliance_detail",
+                    "type": "textarea",
+                    "data_key": "non_compliance_detail",
+                    "show_if": {
+                        "field": "non_compliance",
+                        "equals": "예"
+                    },
+                    "question": "어떤 규정/절차가 어떤 상황에서 어떻게 미준수되었는지 '사실' 중심으로 적어주세요.",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "evidence",
+            "type": "group",
+            "title": "증거자료/첨부(가능한 범위)",
+            "items": [
+                {
+                    "id": "evidence_available",
+                    "type": "multi_choice",
+                    "data_key": "evidence_types",
+                    "question": "보유/확보 가능한 자료(복수 선택 가능)",
+                    "options_from_enum": "evidence_types",
+                    "required": false
+                },
+                {
+                    "id": "evidence_notes",
+                    "type": "textarea",
+                    "data_key": "evidence_notes",
+                    "question": "자료 위치/파일명/담당자/확보 방법 등(가능하면)",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "final_check",
+            "type": "textarea",
+            "data_key": "final_check",
+            "question": "마지막 확인: 지금까지 질문에서 빠졌지만, 안전상 중요하다고 생각하는 사실/맥락/제안이 있으면 자유롭게 적어주세요.",
+            "required": false
+        },
+        {
+            "id": "end",
+            "type": "message",
+            "text": "인터뷰가 완료되었습니다. 제공해 주신 내용은 외현요소 확인 및 분류/분석을 통해 안전개선에 활용됩니다."
+        }
+    ]
+}

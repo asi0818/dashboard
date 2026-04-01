@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+_notes/
+.vs/
+.claude/
+*.log
+*.bak
+*.new
+node_modules/
+*.map
+google_credentials.json

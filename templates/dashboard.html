@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQup Analytics Dashboard</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/static/img/logo.png" alt="AQup Logo" class="brand-logo">
+        </div>
+
+        <ul class="menu">
+            <li class="menu-item">
+                <a href="#" class="menu-link active">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fas fa-graduation-cap"></i> FAA ACS Curriculum
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fas fa-book-open"></i> Flight Log
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fas fa-chart-line"></i> Analysis
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <div class="header-title">Flight Briefing / Debriefing</div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <span id="headerUserName">Administrator</span>
+                    <small>Instructor</small>
+                </div>
+                <div class="avatar">AD</div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+
+            <!-- Flight Selector -->
+            <div class="flight-selector">
+                <label><i class="fas fa-history"></i> Select Session:</label>
+                <select id="flightSelect">
+                    <option>Loading flights...</option>
+                </select>
+                <div style="margin-left:auto; text-align:right;">
+                    <div style="font-weight:700;" id="studentName">-</div>
+                    <div style="font-size:0.8rem; color:#64748b;" id="sessionInfo">-</div>
+                    <div style="font-size:0.8rem; color:#64748b;" id="flightDate">-</div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="card map-card">
+                <div id="map"></div>
+                <div
+                    style="position:absolute; top:10px; right:10px; z-index:999; background:white; padding:5px; border-radius:4px; font-size:0.8rem; font-weight:600;">
+                    <i class="fas fa-map-marker-alt" style="color:#ef4444;"></i> Flight Path
+                </div>
+            </div>
+
+            <!-- Grading -->
+            <div class="card acs-card">
+                <div class="card-header">
+                    <h3 class="card-title">FAA ACS Grading</h3>
+                    <i class="fas fa-clipboard-check" style="color:#10b981;"></i>
+                </div>
+                <div class="acs-list" id="acsList">
+                    <div style="text-align:center; color:#94a3b8; padding:2rem;">Select flight to see grading</div>
+                </div>
+            </div>
+
+            <!-- Telemetry -->
+            <div class="full-width">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Altitude Profile</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="altChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Airspeed Profile</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="speedChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+
+</html>

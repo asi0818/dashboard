@@ -1,0 +1,794 @@
+{
+    "schema": "ASI_TEM2_MGMT_CODES_V1",
+    "meta": {
+        "title_ko": "TEM2 기반 Threat(위협)·Unsafe Act(오류/위반)·UAS(불요구 항공기 상태) 관리 수행 여부 판정 코드북",
+        "language": "ko-KR",
+        "created_at": "2026-01-01",
+        "source_note_ko": [
+            "Practical Human Factors for Pilots (2015) Chapter 3: Error management and standard operating procedures for pilots",
+            "특히 TEM2: Threat management(3.5.1), Unsafe act management(3.5.2), UAS management(3.5.3) 및 요약 표(표 3.2~3.5) 기반으로 코드화"
+        ],
+        "intended_use_ko": [
+            "AI가 전사/보고서/LOSA 관찰기록에서 ‘관리 활동이 수행되었는지(0/1/2)’를 일관되게 판정하도록 지원",
+            "사건 단위(briefing, 비정상상황, 접근/착륙 등)로 코드를 부여하여 품질관리 및 교육 피드백에 활용"
+        ],
+        "version": "1.0.0"
+    },
+    "scoring": {
+        "scale": [
+            0,
+            1,
+            2
+        ],
+        "labels_ko": {
+            "0": "미수행/증거 없음",
+            "1": "부분 수행/불충분(누락 또는 모호)",
+            "2": "충분 수행/명확한 증거"
+        },
+        "evidence_principles_ko": [
+            "가능하면 ‘발화(briefing 문장), 체크리스트 수행 로그, 시스템 경고 대응 기록’ 등 객관적 근거를 우선한다.",
+            "‘의도/계획’ 표현만 있고 실행·확인이 없으면 1 이하로 제한한다.",
+            "동일 활동이라도 ‘시점(예: briefing 종료 전 요약), 상호 확인(상대방의 응답)’이 있으면 2로 상향한다."
+        ]
+    },
+    "instance_format": {
+        "required_fields": [
+            "code_id",
+            "score"
+        ],
+        "optional_fields": [
+            "timestamp",
+            "phase",
+            "actor",
+            "target",
+            "evidence_text",
+            "confidence",
+            "notes"
+        ],
+        "field_notes_ko": {
+            "phase": "예: PRE-FLT, TAXI, T/O, CLB, CRZ, DES, APP, LDG, GA, POST",
+            "actor": "예: PF, PM, CAPT, FO, ATC, CABIN, MX",
+            "target": "해당 코드가 특정 위협/오류/UAS에 연결될 때 식별자(예: THREAT:TM_THR_WINDSHEAR)",
+            "confidence": "0.0~1.0 권장",
+            "evidence_text": "전사 문장/관찰 메모 중 핵심 근거(원문 일부)"
+        },
+        "example_instance": {
+            "code_id": "TM_PROC_BRIEF_INTERACTIVE",
+            "score": 2,
+            "phase": "PRE-FLT",
+            "actor": "CAPT",
+            "evidence_text": "“오늘 위협요인 뭐가 있지? METAR/TAF부터 같이 보자. … NOTAM은 활주로 1개 폐쇄야.”",
+            "confidence": 0.84
+        }
+    },
+    "codebooks": {
+        "THREAT_MANAGEMENT": {
+            "summary_ko": [
+                "교재의 TEM2는 위협 관리를 ‘주로 departure/arrival briefing’에서 수행하도록 제시한다.",
+                "위협 식별 프레임워크(L-M-N-O-P-Q-R-S-T-U)와, 대응 전략(ABC: Avoid/Buffer/Contingency plan)을 핵심으로 한다."
+            ],
+            "framework_LMNOPQRSTU": [
+                {
+                    "id": "TM_SRC_L",
+                    "name_ko": "Low visibility(저시정) 검토",
+                    "prompt_ko": "가시/시정 저하가 있거나 예상되는가?"
+                },
+                {
+                    "id": "TM_SRC_M",
+                    "name_ko": "Meteorology(기상) 검토",
+                    "prompt_ko": "METAR/TAF/ATIS/SIGMET/유의기상도/종관·풍도에서 위협은?"
+                },
+                {
+                    "id": "TM_SRC_N",
+                    "name_ko": "NOTAM 검토",
+                    "prompt_ko": "운항에 영향 주는 NOTAM이 있는가?"
+                },
+                {
+                    "id": "TM_SRC_O",
+                    "name_ko": "Other traffic(타 항공기/지상교통) 검토",
+                    "prompt_ko": "지상/공중 분리 손실 위험이 증가했는가?"
+                },
+                {
+                    "id": "TM_SRC_P",
+                    "name_ko": "Performance(성능) 검토",
+                    "prompt_ko": "거리/상승률 등 성능 제한이 있는가? 활주로 상태는?"
+                },
+                {
+                    "id": "TM_SRC_Q",
+                    "name_ko": "QNH/고도계 설정 검토",
+                    "prompt_ko": "현 QNH 변화? QNE↔QNH 전환 및 레벨버스트 위험?"
+                },
+                {
+                    "id": "TM_SRC_R",
+                    "name_ko": "Radiotelephony/ATC 품질 검토",
+                    "prompt_ko": "ATC 품질 문제, 이중언어, 오인청취 위험은?"
+                },
+                {
+                    "id": "TM_SRC_S",
+                    "name_ko": "Systems/Technical defects(시스템/결함) 검토",
+                    "prompt_ko": "GPWS/TCAS/기상레이더/자동화 등 결함·제한은?"
+                },
+                {
+                    "id": "TM_SRC_T",
+                    "name_ko": "Terrain/Obstacles(지형/장애물) 검토",
+                    "prompt_ko": "경로 주변 지형/장애물 위협은?"
+                },
+                {
+                    "id": "TM_SRC_U",
+                    "name_ko": "Unfamiliarity(비익숙) 검토",
+                    "prompt_ko": "공항/공역/절차 비익숙 요소는?"
+                }
+            ],
+            "codes": [
+                {
+                    "id": "TM_PROC_BRIEF_INTERACTIVE",
+                    "name_ko": "위협관리: 상호작용적 브리핑 수행",
+                    "definition_ko": "브리핑을 ‘스크립트 낭독’이 아니라 질문·응답과 상호 확인을 포함한 대화형으로 수행했는지.",
+                    "done_criteria_ko": [
+                        "질문 형태로 상대의 참여를 유도(‘어떤 위협이 있지?’, ‘대안은?’ 등)",
+                        "상대의 응답·동의/이견이 기록됨"
+                    ],
+                    "partial_criteria_ko": [
+                        "일방향 설명은 있으나 상대 참여/확인이 약함"
+                    ],
+                    "indicators_ko": [
+                        "질문-응답",
+                        "상대 동의/보완",
+                        "공유된 정신모형 언급"
+                    ]
+                },
+                {
+                    "id": "TM_PROC_LOGICAL_CHRONO",
+                    "name_ko": "위협관리: 논리·시간 순서로 계획/위협/대응 설명",
+                    "definition_ko": "출발/도착 단계 흐름에 따라 위협과 대응을 ‘연대기적으로’ 정리했는지.",
+                    "done_criteria_ko": [
+                        "지상→이륙→상승→접근/착륙 등 단계별로 위협을 위치시킴"
+                    ],
+                    "partial_criteria_ko": [
+                        "위협 나열만 있고 단계 연결이 약함"
+                    ]
+                },
+                {
+                    "id": "TM_PROC_RECAP_END",
+                    "name_ko": "위협관리: 브리핑 종료 시 위협·대응 재요약(Recap)",
+                    "definition_ko": "브리핑 마지막에 핵심 위협과 관리전략을 다시 정리했는지.",
+                    "done_criteria_ko": [
+                        "‘요약하면…’ 형태의 재정리 또는 체크백(상대 반복/확인)"
+                    ],
+                    "partial_criteria_ko": [
+                        "부분 요약(일부 위협만) 또는 모호"
+                    ]
+                },
+                {
+                    "id": "TM_PROC_LMNOPQRSTU_USED",
+                    "name_ko": "위협관리: L-M-N-O-P-Q-R-S-T-U 프레임워크 적용",
+                    "definition_ko": "저시정/기상/NOTAM/교통/성능/QNH/ATC/시스템/지형/비익숙 항목을 체계적으로 스캔했는지.",
+                    "done_criteria_ko": [
+                        "10개 중 8개 이상 명시적으로 검토(‘없음’ 포함)"
+                    ],
+                    "partial_criteria_ko": [
+                        "4~7개 항목만 언급",
+                        "핵심 3개 이상 누락"
+                    ]
+                },
+                {
+                    "id": "TM_STRATEGY_AVOID_DEFINED",
+                    "name_ko": "위협대응: Avoid(회피) 전략 수립",
+                    "definition_ko": "위협을 완전히 피하는 조치(지연, 우회, 대체 활주로/절차 등)를 명시했는지.",
+                    "done_criteria_ko": [
+                        "‘어떻게 회피할지’가 구체적(조건/트리거 포함)"
+                    ],
+                    "partial_criteria_ko": [
+                        "회피 의사만 있고 구체성 부족"
+                    ]
+                },
+                {
+                    "id": "TM_STRATEGY_BUFFER_DEFINED",
+                    "name_ko": "위협대응: Buffer(완충) 전략 수립",
+                    "definition_ko": "위협 영향 완화를 위해 자원(승무원·SOP·하드웨어·외부조직)을 추가 투입/조정했는지.",
+                    "done_criteria_ko": [
+                        "Liveware/SOP/Hardware/외부조직 중 1개 이상 구체 조치"
+                    ],
+                    "partial_criteria_ko": [
+                        "‘주의하자/조심하자’ 수준"
+                    ]
+                },
+                {
+                    "id": "TM_STRATEGY_CONTINGENCY_DEFINED",
+                    "name_ko": "위협대응: Contingency plan(비상계획) 수립",
+                    "definition_ko": "위협이 불안전행위 또는 UAS로 이어질 경우의 ‘즉시 행동 계획’(예: windshear recovery, go-around) 을 사전 합의했는지.",
+                    "done_criteria_ko": [
+                        "트리거(조건) + 수행 절차(누가/무엇) 포함"
+                    ],
+                    "partial_criteria_ko": [
+                        "‘필요시’ 언급만 있고 실행계획 불명확"
+                    ]
+                },
+                {
+                    "id": "TM_THR_LOW_VISIBILITY",
+                    "name_ko": "핵심 위협 식별: Low visibility(저시정)",
+                    "definition_ko": "저시정/가시 제한이 비행안전에 영향 주는 위협으로 명시되었는지.",
+                    "done_criteria_ko": [
+                        "RVR/시정/운고/야간조명/센터라인 추적 어려움 등 구체 언급"
+                    ],
+                    "partial_criteria_ko": [
+                        "‘날씨 안 좋다’ 정도의 포괄 표현"
+                    ]
+                },
+                {
+                    "id": "TM_THR_ATC_QUALITY",
+                    "name_ko": "핵심 위협 식별: ATC 품질/의사소통 문제",
+                    "definition_ko": "관제 품질, 이중언어, 오인청취/오해 위험을 위협으로 언급했는지.",
+                    "done_criteria_ko": [
+                        "오인청취 위험 + 체크백/읽어주기/확인 절차 포함"
+                    ],
+                    "partial_criteria_ko": [
+                        "막연한 불신/불만 표현"
+                    ]
+                },
+                {
+                    "id": "TM_THR_UNFAMILIARITY",
+                    "name_ko": "핵심 위협 식별: 비익숙(공항/공역/지형·기상)",
+                    "definition_ko": "공항 레이아웃, 공역, 지형/기상 특성 등 비익숙 요소를 위협으로 다뤘는지.",
+                    "done_criteria_ko": [
+                        "‘둘 다 처음/오랜만’ 가정 하에 상세 브리핑 수행"
+                    ],
+                    "partial_criteria_ko": [
+                        "비익숙 언급만 있고 구체 대책 없음"
+                    ]
+                },
+                {
+                    "id": "TM_THR_PROCEDURAL_COMPLEXITY",
+                    "name_ko": "핵심 위협 식별: 절차 복잡성(택시/출발/접근/GA)",
+                    "definition_ko": "복잡한 택시루트, 출발·접근·복행(go-around) 절차 등을 위협으로 다뤘는지.",
+                    "done_criteria_ko": [
+                        "핵심 제한(고도/속도/항로)과 함정(핫스팟) 명시"
+                    ],
+                    "partial_criteria_ko": [
+                        "절차가 복잡하다는 언급만"
+                    ]
+                },
+                {
+                    "id": "TM_THR_DEGRADED_MANUAL_SKILLS",
+                    "name_ko": "핵심 위협 식별: 수동조종 숙련도 저하",
+                    "definition_ko": "자동화 의존/최근 수동조종 연습 부족으로 인한 위험을 위협으로 언급했는지.",
+                    "done_criteria_ko": [
+                        "어떤 구간에서 수동조종/오토파일럿 사용 여부 계획"
+                    ],
+                    "partial_criteria_ko": [
+                        "일반적 ‘수동조종 어렵다’ 수준"
+                    ]
+                },
+                {
+                    "id": "TM_THR_WINDSHEAR",
+                    "name_ko": "핵심 위협 식별: Wind shear(윈드시어)",
+                    "definition_ko": "윈드시어/돌풍/뇌우 관련 위험을 명시했는지.",
+                    "done_criteria_ko": [
+                        "탐지(ATIS/레이더/PIREP) + 회피/복구 계획 포함"
+                    ],
+                    "partial_criteria_ko": [
+                        "바람 세다 정도"
+                    ]
+                },
+                {
+                    "id": "TM_THR_PERFORMANCE_LIMIT",
+                    "name_ko": "핵심 위협 식별: 성능 제한(거리/상승률/제동)",
+                    "definition_ko": "활주로 거리, 상승률, 제동거리, 오염 활주로 등 성능 관련 제한을 위협으로 다뤘는지.",
+                    "done_criteria_ko": [
+                        "성능 계산/여유도 + 대안(중량/추력/플랩) 포함"
+                    ],
+                    "partial_criteria_ko": [
+                        "계산 수행 여부 불명확"
+                    ]
+                },
+                {
+                    "id": "TM_THR_ALTIMETRY",
+                    "name_ko": "핵심 위협 식별: Altimetry(QNH/QNE 전환)",
+                    "definition_ko": "QNH 설정 누락/저기압(QNH low) 또는 전환고도 근접으로 인한 고도 오차 위험을 언급했는지.",
+                    "done_criteria_ko": [
+                        "전환고도/절차 제한과 함께 ‘교차확인’ 계획 포함"
+                    ],
+                    "partial_criteria_ko": [
+                        "QNH 값만 읽고 끝"
+                    ]
+                },
+                {
+                    "id": "TM_THR_AUTOMATION_PROBLEMS",
+                    "name_ko": "핵심 위협 식별: 자동화/시스템 문제",
+                    "definition_ko": "자동화 모드 혼동, 오토파일럿/경보(TCAS/GPWS) 등 시스템 문제를 위협으로 언급했는지.",
+                    "done_criteria_ko": [
+                        "모드 확인·호출어/경보 대응 원칙 포함"
+                    ],
+                    "partial_criteria_ko": [
+                        "‘고장 없겠지’ 수준"
+                    ]
+                }
+            ]
+        },
+        "UNSAFE_ACT_MANAGEMENT": {
+            "summary_ko": [
+                "교재는 ‘오류(error) + 위반(violation)’을 합쳐 unsafe act로 보고, 수행 수준(SB/RB/KB)에 따라 발생·탐지·관리 전략이 달라진다고 설명한다.",
+                "핵심은 (1) 예방, (2) 탐지(자기/타인/SOP/하드웨어), (3) 수정, 그리고 (4) UAS 발생 시 즉시 UAS 관리로 전환이다."
+            ],
+            "codes": [
+                {
+                    "id": "UA_TYPE_SB_ERROR_SLIP",
+                    "name_ko": "불안전행위 유형: SB 오류-실수(slip)",
+                    "definition_ko": "계획은 맞으나 실행에서 잘못된 조작/행동(예: 다른 스위치 조작)."
+                },
+                {
+                    "id": "UA_TYPE_SB_ERROR_LAPSE",
+                    "name_ko": "불안전행위 유형: SB 오류-망각(lapse)",
+                    "definition_ko": "해야 할 행동을 빠뜨림(중단/주의분산 등으로 인한 미실행)."
+                },
+                {
+                    "id": "UA_TYPE_SB_VIOL_ROUTINE",
+                    "name_ko": "불안전행위 유형: SB 위반-일상적(습관) 위반",
+                    "definition_ko": "무의식적 습관화된 절차 이탈(예: 과속 지상활주)."
+                },
+                {
+                    "id": "UA_TYPE_RB_ERROR",
+                    "name_ko": "불안전행위 유형: RB 오류(부적절한 규칙 적용)",
+                    "definition_ko": "유사성 매칭/빈도 도박/과신 등으로 부적절한 규칙을 적용한 착오."
+                },
+                {
+                    "id": "UA_TYPE_RB_VIOL_SITUATIONAL",
+                    "name_ko": "불안전행위 유형: RB 위반-상황적(ETTO) 위반",
+                    "definition_ko": "시간압박 등으로 절차를 의도적으로 단축/생략(효율-철저성 트레이드오프)."
+                },
+                {
+                    "id": "UA_TYPE_KB_ERROR",
+                    "name_ko": "불안전행위 유형: KB 오류(지식 부족/처리 한계 등)",
+                    "definition_ko": "새롭고 복잡한 문제 해결 과정에서 잘못된 결론/계획."
+                },
+                {
+                    "id": "UA_TYPE_KB_VIOL_EXCEPTIONAL",
+                    "name_ko": "불안전행위 유형: KB 위반-예외적 위반",
+                    "definition_ko": "절차상 대안이 거의 없을 때의 위반(정당화 가능) 또는 정당화 없는 무모한 위반."
+                },
+                {
+                    "id": "UA_PREVENT_CONFIRM_CRITICAL_SELECTIONS",
+                    "name_ko": "오류 예방: 중요 스위치/시스템 선택 전 확인 수행",
+                    "definition_ko": "업무부하가 높을수록 중요 조작 전 ‘확인-지적-수행’으로 SB 실수 위험을 줄였는지.",
+                    "done_criteria_ko": [
+                        "중요 조작 전 ‘confirm’ 발화 또는 지칭 확인(예: 손가락 지적+상대 확인)"
+                    ],
+                    "partial_criteria_ko": [
+                        "가끔만 수행 또는 중요 조작 일부만"
+                    ]
+                },
+                {
+                    "id": "UA_PREVENT_ONE_SWITCH_AT_A_TIME",
+                    "name_ko": "오류 예방: 다중 스위치 동시 조작 회피(1개씩)",
+                    "definition_ko": "여러 스위치를 한 번에 조작하지 않고 순차적으로 수행했는지.",
+                    "done_criteria_ko": [
+                        "절차상 여러 조작을 단계적으로 수행하며 각 단계 확인"
+                    ],
+                    "partial_criteria_ko": [
+                        "순차 조작이지만 확인/호출어 없음"
+                    ]
+                },
+                {
+                    "id": "UA_PREVENT_WORKLOAD_REDUCTION",
+                    "name_ko": "오류 예방: 업무부하 감소 조치(위임/지연/감속 등)",
+                    "definition_ko": "RB 오류 가능성이 높은 상황에서 문제 해결 전 업무부하를 줄이려 했는지.",
+                    "done_criteria_ko": [
+                        "업무 위임 또는 ATC에 ‘standby/extend vectors’ 요청 등 구체 조치"
+                    ],
+                    "partial_criteria_ko": [
+                        "‘바쁘다’ 언급만, 실제 조치 불명"
+                    ]
+                },
+                {
+                    "id": "UA_PREVENT_TDODAR_APPLIED",
+                    "name_ko": "오류 예방: TDODAR 기반 의사결정 적용",
+                    "definition_ko": "복잡/비정상 상황에서 TDODAR(Time, Diagnose, Options, Decide, Assign, Review)를 적용했는지.",
+                    "done_criteria_ko": [
+                        "진단-대안-결정-업무배분-재검토 단계가 기록/발화로 확인"
+                    ],
+                    "partial_criteria_ko": [
+                        "일부 단계만(예: 진단/결정만)"
+                    ]
+                },
+                {
+                    "id": "UA_DETECT_SELF",
+                    "name_ko": "탐지: 자기 탐지(self-detection)",
+                    "definition_ko": "조종사가 자신의 unsafe act를 즉시 인지·언급했는지.",
+                    "done_criteria_ko": [
+                        "‘내가 ~를 잘못했다/놓쳤다’ 형태의 자인 + 즉시 수정 시도"
+                    ],
+                    "partial_criteria_ko": [
+                        "수정은 했으나 자인/공유가 불명확"
+                    ]
+                },
+                {
+                    "id": "UA_DETECT_CHECKLIST",
+                    "name_ko": "탐지: 체크리스트(SOP)로 탐지",
+                    "definition_ko": "do–confirm 또는 read–do–confirm 체크리스트가 누락(망각)을 탐지했는지.",
+                    "done_criteria_ko": [
+                        "체크리스트 항목에서 누락 발견 + 해당 항목 수정"
+                    ],
+                    "partial_criteria_ko": [
+                        "체크리스트 수행은 있으나 누락 탐지 증거 없음"
+                    ]
+                },
+                {
+                    "id": "UA_DETECT_CREW_CROSSCHECK",
+                    "name_ko": "탐지: 승무원 상호교차확인(crew cross-check)",
+                    "definition_ko": "타 승무원이 unsafe act를 지적하고 공유했는지.",
+                    "done_criteria_ko": [
+                        "PM이 PF의 오류/위반 가능성을 명확히 지적 + 대응 합의"
+                    ],
+                    "partial_criteria_ko": [
+                        "간접 힌트/우회적 표현으로 명확성 부족"
+                    ]
+                },
+                {
+                    "id": "UA_DETECT_HARDWARE",
+                    "name_ko": "탐지: 항공기 시스템/경고로 탐지(hardware)",
+                    "definition_ko": "TCAS/GPWS/경보/모드 경고 등 하드웨어가 문제를 탐지했는지.",
+                    "done_criteria_ko": [
+                        "경고 수신 + 해당 경고를 인지·호출 + 조치"
+                    ],
+                    "partial_criteria_ko": [
+                        "경고는 있었으나 조치가 늦거나 불완전"
+                    ]
+                },
+                {
+                    "id": "UA_MGMT_DO_NOT_RUSH",
+                    "name_ko": "관리: 수정 시 급히 처리하지 않음(추가 오류 방지)",
+                    "definition_ko": "수정 과정에서 서두르지 않고 확인·협의를 거쳤는지.",
+                    "done_criteria_ko": [
+                        "수정 전 확인/재확인(상대 확인 포함) 수행"
+                    ],
+                    "partial_criteria_ko": [
+                        "일부 확인은 했으나 급박한 조치로 재확인 부족"
+                    ]
+                },
+                {
+                    "id": "UA_MGMT_GET_COLLEAGUE_PERSPECTIVE",
+                    "name_ko": "관리: 동료 관점 요청/대안 제시(‘fresh perspective’)",
+                    "definition_ko": "RB/KB 오류 가능 시 다른 조종사의 진단/대안을 적극 활용했는지.",
+                    "done_criteria_ko": [
+                        "‘너는 어떻게 보나?’ + 대안 비교 후 합의"
+                    ],
+                    "partial_criteria_ko": [
+                        "질문은 했으나 대안 비교/합의 불명확"
+                    ]
+                },
+                {
+                    "id": "UA_MGMT_OFFER_ALTERNATIVE_SOLUTION",
+                    "name_ko": "관리: 대안 해석/해결책 제시",
+                    "definition_ko": "RB/KB 오류를 발견했을 때 단순 지적이 아니라 대안 해석/해결책을 함께 제시했는지.",
+                    "done_criteria_ko": [
+                        "대안 제시 + 이유 + 실행"
+                    ],
+                    "partial_criteria_ko": [
+                        "대안 없이 ‘아닌 것 같다’만"
+                    ]
+                },
+                {
+                    "id": "UA_MGMT_HIGHLIGHT_ROUTINE_VIOLATION_UNTIL_STOP",
+                    "name_ko": "관리: 일상적 위반(습관) 반복 지적 및 교정",
+                    "definition_ko": "SB routine violation을 발견할 때까지 반복적으로 지적해 습관을 끊도록 했는지.",
+                    "done_criteria_ko": [
+                        "반복 피드백 + 절차 준수로 행동 변화 확인"
+                    ],
+                    "partial_criteria_ko": [
+                        "1회 지적만 또는 행동 변화 확인 불가"
+                    ]
+                },
+                {
+                    "id": "UA_MGMT_HIGHLIGHT_SITUATIONAL_VIOLATION_ONLY_IF_ALTERNATIVE",
+                    "name_ko": "관리: 상황적 위반(ETTO) 대안 있을 때만 지적",
+                    "definition_ko": "시간압박 등 상황적 위반에 대해, 대안이 있을 때 구체 대안과 함께 지적했는지.",
+                    "done_criteria_ko": [
+                        "대안 절차 제시 + 위반 억제/수정"
+                    ],
+                    "partial_criteria_ko": [
+                        "대안 없는 지적(갈등만 유발) 또는 방치"
+                    ]
+                },
+                {
+                    "id": "UA_MGMT_PREVENT_NEGLIGENT_KB_VIOLATION",
+                    "name_ko": "관리: 정당화 없는 KB 위반을 ‘어떤 수단으로든’ 차단",
+                    "definition_ko": "정당화 없는 위험한 위반이 발생할 때, 적극적 개입(통제 인수 포함)을 했는지.",
+                    "done_criteria_ko": [
+                        "명확한 중지 요구 + ATC 통보/조종 인수 등 실질 차단"
+                    ],
+                    "partial_criteria_ko": [
+                        "구두 경고만, 위험 행위 지속"
+                    ]
+                },
+                {
+                    "id": "UA_MGMT_RETURN_TO_ORIGINAL_CONFIG_IF_IN_DOUBT",
+                    "name_ko": "관리: 불확실 시 원 구성으로 복귀 후 재평가",
+                    "definition_ko": "문제 해결이 불명확할 때 가능한 범위에서 원래 구성으로 되돌린 후 재평가했는지.",
+                    "done_criteria_ko": [
+                        "복귀 조치 + 재평가(진단/대안) 수행"
+                    ],
+                    "partial_criteria_ko": [
+                        "복귀 없이 임기응변 지속"
+                    ]
+                },
+                {
+                    "id": "UA_MGMT_SWITCH_TO_UAS_WHEN_NEEDED",
+                    "name_ko": "관리: UAS 발생 시 unsafe act 관리 중단 후 즉시 UAS 관리로 전환",
+                    "definition_ko": "unsafe act 수정에 매달리지 않고, UAS가 확인되면 즉시 UAS 복구에 우선순위를 둔 것인지.",
+                    "done_criteria_ko": [
+                        "‘UAS다/unstable/GPWS’ 등 인지 후 즉시 복구 기동/GA 수행"
+                    ],
+                    "partial_criteria_ko": [
+                        "원인 분석(‘왜 그랬지’)에 매달려 전환 지연"
+                    ]
+                }
+            ]
+        },
+        "UAS_MANAGEMENT": {
+            "summary_ko": [
+                "UAS(Undesired Aircraft State)는 지속되면 near-miss/incident/accident로 이어질 수 있는 ‘상태’이다.",
+                "교재는 UAS 관리의 핵심을: (1) 탐지, (2) 즉시 복구(Recover immediately), (3) unsafe act 원인 분석은 지상에서로 제시한다."
+            ],
+            "uas_taxonomy": {
+                "AIRCRAFT_HANDLING": [
+                    "UAS_AH_PATH_DEV",
+                    "UAS_AH_SPEED_DEV",
+                    "UAS_AH_UNUSUAL_ATT",
+                    "UAS_AH_UNSTABLE_APP_HIGH_ENERGY",
+                    "UAS_AH_UNSTABLE_APP_LOW_ENERGY",
+                    "UAS_AH_CONTINUE_LDG_UNSTABLE",
+                    "UAS_AH_LONG_FLOAT_FIRM_OFFCL",
+                    "UAS_AH_NOT_TRACK_CENTERLINE",
+                    "UAS_AH_HS_RTO",
+                    "UAS_AH_WEATHER_PENETRATION",
+                    "UAS_AH_WINDSHEAR_ENCOUNTER"
+                ],
+                "GROUND_NAV": [
+                    "UAS_GN_TOWARDS_WRONG_TWY_RWY",
+                    "UAS_GN_ON_WRONG_TWY",
+                    "UAS_GN_RWY_INCURSION",
+                    "UAS_GN_TAXI_TOO_FAST"
+                ],
+                "AIRCRAFT_CONFIG": [
+                    "UAS_ACFG_INCORRECT_CONFIG",
+                    "UAS_ACFG_INCORRECT_SYS_CFG",
+                    "UAS_ACFG_INCORRECT_AUTOMATION",
+                    "UAS_ACFG_INCORRECT_PERFORMANCE"
+                ],
+                "LOSS_OF_SEPARATION": [
+                    "UAS_LOS_GROUND",
+                    "UAS_LOS_AIR",
+                    "UAS_LOS_TERRAIN"
+                ]
+            },
+            "codes": [
+                {
+                    "id": "UAS_DETECT_SELF",
+                    "name_ko": "UAS 탐지: 자기 탐지",
+                    "definition_ko": "조종사가 UAS(예: unstable approach, speed deviation 등)를 스스로 인지·호출했는지.",
+                    "done_criteria_ko": [
+                        "UAS 명시 호출 + 즉시 복구 조치"
+                    ],
+                    "partial_criteria_ko": [
+                        "인지했으나 복구 지연"
+                    ]
+                },
+                {
+                    "id": "UAS_DETECT_OTHER_CREW",
+                    "name_ko": "UAS 탐지: 타 승무원 탐지/호출",
+                    "definition_ko": "PM/다른 승무원이 UAS를 먼저 탐지하고 명확히 호출했는지.",
+                    "done_criteria_ko": [
+                        "PM이 ‘unstable, go-around’ 등 명확 호출"
+                    ],
+                    "partial_criteria_ko": [
+                        "모호한 암시/늦은 호출"
+                    ]
+                },
+                {
+                    "id": "UAS_DETECT_SOP",
+                    "name_ko": "UAS 탐지: SOP/체크리스트로 탐지",
+                    "definition_ko": "landing checklist, stabilized approach 기준 등 절차가 UAS를 탐지했는지.",
+                    "done_criteria_ko": [
+                        "절차 기준 미충족 인지 + 즉시 GA/복구"
+                    ],
+                    "partial_criteria_ko": [
+                        "기준 미충족 인지했으나 계속 진행"
+                    ]
+                },
+                {
+                    "id": "UAS_DETECT_HARDWARE",
+                    "name_ko": "UAS 탐지: 하드웨어(TCAS/GPWS 등) 경고로 탐지",
+                    "definition_ko": "TCAS RA/GPWS 경고 등이 UAS를 탐지하고 이를 즉시 따랐는지.",
+                    "done_criteria_ko": [
+                        "경고 즉시 수행(우선) + 호출어 포함"
+                    ],
+                    "partial_criteria_ko": [
+                        "경고 무시/지연/오해"
+                    ]
+                },
+                {
+                    "id": "UAS_MGMT_COMMUNICATE",
+                    "name_ko": "UAS 관리: UAS 사실을 즉시 공유(Communicate)",
+                    "definition_ko": "UAS를 발견한 즉시 조종실 내에서 ‘UAS 발생’ 사실을 명확히 공유했는지.",
+                    "done_criteria_ko": [
+                        "UAS 호출어 + 우선순위 선언(‘recover now’)"
+                    ],
+                    "partial_criteria_ko": [
+                        "개인 인지에 그치거나 모호한 공유"
+                    ]
+                },
+                {
+                    "id": "UAS_MGMT_RECOVER_IMMEDIATELY",
+                    "name_ko": "UAS 관리: 즉시 복구(Recover immediately)",
+                    "definition_ko": "UAS 복구가 최우선이며, 즉시 안정 상태로 회복하려 했는지.",
+                    "done_criteria_ko": [
+                        "GA/탈출기동/정상 속도·자세 회복 등 즉시 행동"
+                    ],
+                    "partial_criteria_ko": [
+                        "원인 분석/지연 후 복구"
+                    ]
+                },
+                {
+                    "id": "UAS_MGMT_RELY_ON_HARDWARE_SYSTEMS",
+                    "name_ko": "UAS 관리: 하드웨어 경고·보호 기능에 의존/활용",
+                    "definition_ko": "TCAS/GPWS/비행보호 등 하드웨어 탐지·지시를 우선하여 복구했는지.",
+                    "done_criteria_ko": [
+                        "TCAS RA, GPWS ‘Pull Up!’ 등 즉각 준수"
+                    ],
+                    "partial_criteria_ko": [
+                        "‘왜 울리지?’ 등 분석으로 대응 지연"
+                    ]
+                },
+                {
+                    "id": "UAS_MGMT_DO_NOT_REVERT_TO_UNSAFE_ACT_MANAGEMENT",
+                    "name_ko": "UAS 관리: unsafe act 원인추적(‘왜?’)으로 되돌아가지 않음",
+                    "definition_ko": "UAS 상황에서 원인 추적은 중단하고, 우선 복구에 집중했는지.",
+                    "done_criteria_ko": [
+                        "복구 후(또는 지상) 분석으로 미룸을 명시"
+                    ],
+                    "partial_criteria_ko": [
+                        "복구 중 원인 추적/논쟁 지속"
+                    ]
+                },
+                {
+                    "id": "UAS_AH_PATH_DEV",
+                    "name_ko": "UAS 유형: 항공기 조종-경로 이탈(수직/수평)",
+                    "definition_ko": "원하는 비행경로에서 수직 또는 수평으로 벗어남."
+                },
+                {
+                    "id": "UAS_AH_SPEED_DEV",
+                    "name_ko": "UAS 유형: 항공기 조종-속도 이탈",
+                    "definition_ko": "목표/제한 속도에서 과대·과소 이탈."
+                },
+                {
+                    "id": "UAS_AH_UNUSUAL_ATT",
+                    "name_ko": "UAS 유형: 항공기 조종-비정상 자세",
+                    "definition_ko": "기대 범위를 벗어난 과도한 자세(뱅크/피치 등)."
+                },
+                {
+                    "id": "UAS_AH_UNSTABLE_APP_HIGH_ENERGY",
+                    "name_ko": "UAS 유형: 불안정 접근-고에너지",
+                    "definition_ko": "고속/고하강률/경로 상방 등(오버런 위험)."
+                },
+                {
+                    "id": "UAS_AH_UNSTABLE_APP_LOW_ENERGY",
+                    "name_ko": "UAS 유형: 불안정 접근-저에너지",
+                    "definition_ko": "저속/경로 하방 등(CFIT 위험)."
+                },
+                {
+                    "id": "UAS_AH_CONTINUE_LDG_UNSTABLE",
+                    "name_ko": "UAS 유형: 불안정 접근 이후 착륙 계속",
+                    "definition_ko": "안정화 기준 미충족 상태에서 GA 없이 착륙을 지속."
+                },
+                {
+                    "id": "UAS_AH_LONG_FLOAT_FIRM_OFFCL",
+                    "name_ko": "UAS 유형: 장거리/플로트/강착/센터라인 이탈 착지",
+                    "definition_ko": "착지 품질 저하로 안전 여유 감소."
+                },
+                {
+                    "id": "UAS_AH_NOT_TRACK_CENTERLINE",
+                    "name_ko": "UAS 유형: T/O·LDG 런 중 센터라인 미추종",
+                    "definition_ko": "이륙/착륙 활주 중 중심선에서 벗어남."
+                },
+                {
+                    "id": "UAS_AH_HS_RTO",
+                    "name_ko": "UAS 유형: 고속 RTO",
+                    "definition_ko": "고속에서의 이륙중단(오버런 위험)."
+                },
+                {
+                    "id": "UAS_AH_WEATHER_PENETRATION",
+                    "name_ko": "UAS 유형: 불필요한 악기상 관통",
+                    "definition_ko": "뇌우/난기류 등 위험 기상 불필요 관통."
+                },
+                {
+                    "id": "UAS_AH_WINDSHEAR_ENCOUNTER",
+                    "name_ko": "UAS 유형: 윈드시어 조우",
+                    "definition_ko": "윈드시어에 실제로 조우하여 성능·제어 여유 감소."
+                },
+                {
+                    "id": "UAS_GN_TOWARDS_WRONG_TWY_RWY",
+                    "name_ko": "UAS 유형: 지상항법-잘못된 유도로/활주로로 진행",
+                    "definition_ko": "잘못된 진입/전진으로 침범 위험."
+                },
+                {
+                    "id": "UAS_GN_ON_WRONG_TWY",
+                    "name_ko": "UAS 유형: 지상항법-잘못된 유도로에 위치",
+                    "definition_ko": "허가/계획과 다른 유도로에 진입."
+                },
+                {
+                    "id": "UAS_GN_RWY_INCURSION",
+                    "name_ko": "UAS 유형: 지상항법-활주로 침범",
+                    "definition_ko": "활주로 보호구역 침범/충돌 위험."
+                },
+                {
+                    "id": "UAS_GN_TAXI_TOO_FAST",
+                    "name_ko": "UAS 유형: 지상항법-과속 지상활주",
+                    "definition_ko": "지상활주 속도 과다로 제동/회피 여유 감소."
+                },
+                {
+                    "id": "UAS_ACFG_INCORRECT_CONFIG",
+                    "name_ko": "UAS 유형: 구성-플랩/슬랫/기어 등 구성 오류",
+                    "definition_ko": "착륙/이륙 구성 또는 장치 설정 오류."
+                },
+                {
+                    "id": "UAS_ACFG_INCORRECT_SYS_CFG",
+                    "name_ko": "UAS 유형: 구성-고도계/여압 등 시스템 설정 오류",
+                    "definition_ko": "예: QNH/QNE 설정 오류, 여압 설정 오류."
+                },
+                {
+                    "id": "UAS_ACFG_INCORRECT_AUTOMATION",
+                    "name_ko": "UAS 유형: 구성-자동화 모드/사용 오류",
+                    "definition_ko": "부적절 모드 선택/모드 혼동."
+                },
+                {
+                    "id": "UAS_ACFG_INCORRECT_PERFORMANCE",
+                    "name_ko": "UAS 유형: 구성-성능 설정 오류(추력/중량·평형)",
+                    "definition_ko": "추력 설정, 중량·평형, 성능 입력 오류."
+                },
+                {
+                    "id": "UAS_LOS_GROUND",
+                    "name_ko": "UAS 유형: 분리 손실-지상(항공기/차량)",
+                    "definition_ko": "지상에서 다른 항공기/차량과 분리 상실."
+                },
+                {
+                    "id": "UAS_LOS_AIR",
+                    "name_ko": "UAS 유형: 분리 손실-공중(항공기)",
+                    "definition_ko": "공중에서 타 항공기와 분리 상실."
+                },
+                {
+                    "id": "UAS_LOS_TERRAIN",
+                    "name_ko": "UAS 유형: 분리 손실-지형/장애물",
+                    "definition_ko": "지형/장애물과 분리 상실(CFIT 경향 포함)."
+                },
+                {
+                    "id": "UAS_STABLE_APP_CHECK_1000FT",
+                    "name_ko": "안정화 접근 확인: 1000 feet (300m) 기준 충족 확인",
+                    "definition_ko": "안정화 접근의 핵심 기준을 1000 feet (300m)에서 점검했는지.",
+                    "done_criteria_ko": [
+                        "경로/속도/구성/하강률(≤1000 feet per minute) 등 핵심 항목 점검 발화/기록",
+                        "미충족 시 GA 결정"
+                    ],
+                    "partial_criteria_ko": [
+                        "점검은 했으나 미충족에도 계속 진행",
+                        "점검 항목이 불완전"
+                    ]
+                },
+                {
+                    "id": "UAS_GA_EXECUTED_WHEN_UNSTABLE",
+                    "name_ko": "불안정 접근 대응: Go-around 실행",
+                    "definition_ko": "안정화 기준 미충족(또는 상실) 시 GA를 실행했는지.",
+                    "done_criteria_ko": [
+                        "‘Go-around’ 호출 + 기동 수행 + ATC 통보"
+                    ],
+                    "partial_criteria_ko": [
+                        "호출만 있고 수행 불명확 또는 지연"
+                    ]
+                }
+            ]
+        }
+    },
+    "notes_ko": [
+        "본 코드북은 ‘수행 여부 판정’을 위한 최소/핵심 코드 세트이다. 조직/기종/SOP에 따라 세부 코드는 확장 가능하다.",
+        "위협/불안전행위/UAS의 ‘내용(무엇이었나)’과 ‘관리 활동(무엇을 했나)’을 분리하여 기록하면 AI 판정의 일관성이 높아진다."
+    ]
+}

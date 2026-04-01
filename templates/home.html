@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block header %}Home{% endblock %}
+
+{% block content %}
+<div class="card" style="background: white; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem;">
+    <h2 style="font-size: 1.5rem; font-weight: 600; margin-top: 0;">Welcome, {{ user.userName }}</h2>
+    <p style="color: #64748b;">Current Semester: 2025-2 | Assessment Phase</p>
+</div>
+
+{% if is_instructor %}
+<!-- Instructor View -->
+<div class="card" style="background: white; border-radius: 0.75rem; padding: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-size: 1.25rem; font-weight: 600; margin: 0;">Student Status</h3>
+        <div style="display: flex; gap: 0.5rem;">
+            <select style="padding: 0.5rem; border-radius: 0.375rem; border: 1px solid #cbd5e1;">
+                <option>All Years</option>
+                <option>2025</option>
+            </select>
+            <select style="padding: 0.5rem; border-radius: 0.375rem; border: 1px solid #cbd5e1;">
+                <option>All Courses</option>
+                <option>Hovering</option>
+            </select>
+            <button class="btn btn-primary">Search</button>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Progress</th>
+                <th>Avg. Score</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentListBody">
+            <!-- Dynamic Content -->
+            <tr>
+                <td colspan="6" style="text-align:center;">Loading...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+<!-- Student View -->
+<div class="card" style="background: white; border-radius: 0.75rem; padding: 1.5rem;">
+    <h3>My Progress</h3>
+    <!-- Quick stats or graph -->
+    <div
+        style="height: 200px; background: #f8fafc; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;">
+        <span style="color: #94a3b8;">Progress Chart Coming Soon</span>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    {% if is_instructor %}
+    fetch('/api/students')
+        .then(r => r.json())
+        .then(res => {
+            if (!res.ok) return;
+            const tbody = document.getElementById('studentListBody');
+            tbody.innerHTML = '';
+            res.data.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                <td>${s.userId}</td>
+                <td>${s.userName}</td>
+                <td>R22 Pilot Course</td>
+                <td><span class="badge badge-warning">In Progress</span></td>
+                <td>-</td>
+                <td><button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">View</button></td>
+            `;
+                tbody.appendChild(tr);
+            });
+        });
+    {% endif %}
+</script>
+{% endblock %}

@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>초안 결과 · 공정문화 대화형 안전보고 데모</title>
+    <meta name="description" content="초안 결과(Draft Report): 요약/사실/불확실/분류/근거/유사사례" />
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --panel: #111522;
+            --panel2: #0f1320;
+            --text: #e9ecf1;
+            --muted: #b9c0cc;
+            --border: rgba(255, 255, 255, 0.10);
+            --accent: #7aa2ff;
+            --accent2: #7cf0c7;
+            --warn: #ffd57a;
+            --bad: #ff7a7a;
+            --good: #77ffb1;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --radius2: 22px;
+            --max: 1120px;
+            --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f6f7fb;
+                --panel: #ffffff;
+                --panel2: #ffffff;
+                --text: #0f172a;
+                --muted: #475569;
+                --border: rgba(2, 6, 23, 0.10);
+                --accent: #2f6bff;
+                --accent2: #0fb981;
+                --warn: #b45309;
+                --bad: #b91c1c;
+                --good: #0f9b67;
+                --shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            background: radial-gradient(1200px 600px at 20% -10%, rgba(122, 162, 255, 0.18), transparent 60%),
+                radial-gradient(1000px 500px at 90% 0%, rgba(124, 240, 199, 0.14), transparent 55%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: color-mix(in srgb, var(--bg) 82%, transparent);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo:after {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 45%);
+            transform: rotate(25deg);
+        }
+
+        .brand .title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand .title strong {
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .brand .title span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .navlink {
+            padding: 8px 10px;
+            border-radius: 10px;
+            color: var(--muted);
+            border: 1px solid transparent;
+        }
+
+        .navlink:hover {
+            color: var(--text);
+            border-color: var(--border);
+            background: color-mix(in srgb, var(--panel) 65%, transparent);
+        }
+
+        .rightBox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 240px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        select,
+        input,
+        textarea,
+        button {
+            font: inherit;
+        }
+
+        button {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.08s ease, background 0.15s ease;
+            background: transparent;
+            color: var(--text);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:hover {
+            background: color-mix(in srgb, var(--panel) 60%, transparent);
+        }
+
+        .btnPrimary {
+            background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent2) 55%, var(--accent)));
+            color: #081018;
+            font-weight: 800;
+            border-color: transparent;
+        }
+
+        .btnPrimary:hover {
+            filter: brightness(1.03);
+        }
+
+        .btnGhost {
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .btnGhost:hover {
+            color: var(--text);
+        }
+
+        .btnDanger {
+            background: color-mix(in srgb, var(--bad) 14%, transparent);
+            border-color: color-mix(in srgb, var(--bad) 35%, var(--border));
+        }
+
+        .banner {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(90deg,
+                    color-mix(in srgb, var(--panel) 90%, transparent),
+                    color-mix(in srgb, var(--panel2) 90%, transparent));
+        }
+
+        .bannerInner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 10px 0;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel) 75%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .bannerText {
+            font-size: 13px;
+            color: var(--text);
+            opacity: 0.95;
+        }
+
+        .bannerText strong {
+            color: var(--accent2);
+            font-weight: 700;
+        }
+
+        main {
+            padding: 22px 0 44px;
+        }
+
+        .pageTitle {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .pageTitle h1 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .pageTitle p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel) 85%, transparent);
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 980px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .brand {
+                min-width: auto;
+            }
+
+            .rightBox {
+                min-width: auto;
+            }
+        }
+
+        .summary h2 {
+            margin: 0 0 8px;
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .summary ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .summary li {
+            margin: 6px 0;
+        }
+
+        .metaGrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .metaBox {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--panel2) 85%, transparent);
+            padding: 12px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .metaBox b {
+            color: var(--text);
+        }
+
+        .tabs {
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .tabBtn {
+            border-radius: 999px;
+            padding: 8px 12px;
+            color: var(--muted);
+            background: transparent;
+        }
+
+        .tabBtn.active {
+            color: #081018;
+            font-weight: 900;
+            border-color: transparent;
+            background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent2) 55%, var(--accent)));
+        }
+
+        .panel {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .sectionHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .sectionHeader h3 {
+            margin: 0;
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 80%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .list {
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            background: color-mix(in srgb, var(--panel2) 85%, transparent);
+            padding: 12px;
+        }
+
+        .item {
+            padding: 10px 10px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .item:hover {
+            border-color: var(--border);
+            background: color-mix(in srgb, var(--panel) 55%, transparent);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            margin-top: 6px;
+            background: color-mix(in srgb, var(--accent2) 70%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent2) 55%, var(--border));
+            flex: 0 0 auto;
+        }
+
+        .dot.warn {
+            background: color-mix(in srgb, var(--warn) 60%, transparent);
+            border-color: color-mix(in srgb, var(--warn) 45%, var(--border));
+        }
+
+        .dot.bad {
+            background: color-mix(in srgb, var(--bad) 55%, transparent);
+            border-color: color-mix(in srgb, var(--bad) 45%, var(--border));
+        }
+
+        .item b {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .item small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 980px) {
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .callout {
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px 12px;
+            background: color-mix(in srgb, var(--warn) 12%, transparent);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .callout b {
+            color: var(--text);
+        }
+
+        .docLink {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel) 60%, transparent);
+            margin: 8px 0;
+        }
+
+        .docLink:hover {
+            background: color-mix(in srgb, var(--panel) 75%, transparent);
+        }
+
+        .docLink span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .submitCard {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        @media (max-width: 980px) {
+            .submitCard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkRow {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 10px 10px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--panel2) 80%, transparent);
+            margin: 8px 0;
+        }
+
+        .checkRow input {
+            margin-top: 3px;
+        }
+
+        .checkRow label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .checkRow b {
+            color: var(--text);
+        }
+
+        .footActions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        footer {
+            padding: 18px 0 28px;
+            color: var(--muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+            background: color-mix(in srgb, var(--bg) 85%, transparent);
+            margin-top: 18px;
+        }
+
+        /* Modal */
+        .modalBack {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 80;
+            padding: 20px;
+        }
+
+        .modal {
+            width: min(760px, 96vw);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: color-mix(in srgb, var(--panel) 92%, transparent);
+            box-shadow: var(--shadow);
+            padding: 14px;
+        }
+
+        .modalHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .modalHeader b {
+            font-size: 14px;
+        }
+
+        .modalBody {
+            color: var(--muted);
+            font-size: 13px;
+            white-space: pre-wrap;
+            max-height: 60vh;
+            overflow: auto;
+            padding-right: 6px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 90;
+            min-width: 260px;
+            max-width: 420px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--panel) 92%, transparent);
+            box-shadow: var(--shadow);
+            padding: 12px 12px;
+            display: none;
+        }
+
+        .toast strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .toast p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="topbar">
+                <div class="brand">
+                    <div class="logo" aria-hidden="true"></div>
+                    <div class="title">
+                        <strong>공정문화 대화형 안전보고 데모</strong>
+                        <span>초안 결과 · Draft Report</span>
+                    </div>
+                </div>
+
+                <nav aria-label="주요 메뉴">
+                    <a class="navlink" href="index.html">홈</a>
+                    <a class="navlink" href="report.html">보고하기</a>
+                    <a class="navlink" href="#" data-nav="my">내 보고서(데모)</a>
+                    <a class="navlink" href="review.html">심의용 보기(데모)</a>
+                </nav>
+
+                <div class="rightBox">
+                    <button class="btnGhost" id="btnLoadDemo" type="button">🧪 데모 데이터 생성</button>
+                    <button class="btnGhost" id="btnShowJSON" type="button">🧾 JSON 보기</button>
+                    <button class="btnGhost" id="btnPrint" type="button">🖨️ PDF(인쇄)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="banner" role="note" aria-label="중요 안내">
+            <div class="container">
+                <div class="bannerInner">
+                    <span class="pill">원칙</span>
+                    <div class="bannerText">
+                        본 화면의 분류/권고는 <strong>초안(후보)</strong>이며, 처분/비처벌 판단은 <strong>인간 심의기구</strong>가 수행합니다.
+                    </div>
+                    <div class="bannerActions">
+                        <button class="btnGhost" id="btnPrinciples" type="button">원칙 보기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="pageTitle">
+                <div>
+                    <h1>초안 결과(Draft Report)</h1>
+                    <p>요약 → 사실/불확실 분리 → 분류 후보 → 근거/유사사례(데모) → 제출 전 확인</p>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="btnDanger" id="btnReset" type="button">🧹 저장 데이터 삭제</button>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <section class="summary">
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h3>초안 보고서 요약(5줄)</h3>
+                        <span class="chip" id="caseIdChip">사건 ID: -</span>
+                    </div>
+                    <ul id="summaryList">
+                        <li>데이터를 불러오는 중입니다…</li>
+                    </ul>
+
+                    <div class="metaGrid">
+                        <div class="metaBox">
+                            <b>확정(Confirmed)</b><br />
+                            보고자 확인 질문으로 확정된 핵심 사실을 중심으로 정리합니다.
+                        </div>
+                        <div class="metaBox">
+                            <b>불확실(Unknown)</b><br />
+                            모호 표현/숫자 불명확/증거 부족 항목은 “추가 확인 필요”로 분리합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h3>메타 정보</h3>
+                        <span class="chip" id="createdAtChip">생성일: -</span>
+                    </div>
+                    <ul id="metaList">
+                        <li>역할: -</li>
+                        <li>사건 태그: -</li>
+                        <li>장소/공항: -</li>
+                        <li>운항단계: -</li>
+                        <li>절차 인지 여부: -</li>
+                    </ul>
+                    <div class="callout">
+                        <b>설명 가능성(Explainability)</b><br />
+                        이 초안은 “근거(문서/질문)–사실–불확실–후보 분류”의 연결을 남겨, 심의의 일관성과 신뢰성을 높이기 위한 구조입니다.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabs -->
+            <div class="tabs" role="tablist" aria-label="초안 탭">
+                <button class="tabBtn active" data-tab="facts" type="button">1) 사실관계(확정)</button>
+                <button class="tabBtn" data-tab="unknown" type="button">2) 불확실/추가 확인</button>
+                <button class="tabBtn" data-tab="classify" type="button">3) 분류 초안</button>
+                <button class="tabBtn" data-tab="evidence" type="button">4) 근거/유사사례</button>
+            </div>
+
+            <!-- Panel 1: Facts -->
+            <section class="panel active" id="panel-facts" role="tabpanel" aria-label="사실관계">
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h3>확정 사실(보고자 확인 완료)</h3>
+                        <span class="chip" id="factsCountChip">0건</span>
+                    </div>
+                    <div class="list" id="factsList"></div>
+                    <div class="callout">
+                        <b>핵심 원칙</b>: 확정 사실은 “보고자 확인 질문”으로 잠금(기준점) 역할을 하며, 이후 심의에서 해석이 흔들리지 않게 합니다.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 2: Unknown -->
+            <section class="panel" id="panel-unknown" role="tabpanel" aria-label="불확실/추가 확인">
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h3>추가 확인이 필요한 항목</h3>
+                        <span class="chip" id="unknownCountChip">0건</span>
+                    </div>
+                    <div class="list" id="unknownList"></div>
+                    <div class="callout">
+                        <b>대응</b>: 불확실 항목은 추가 질문 또는 자료(로그/기록)로 확정한 뒤, 초안을 갱신합니다.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 3: Classification -->
+            <section class="panel" id="panel-classify" role="tabpanel" aria-label="분류 초안">
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h3>분류 초안(TEM/오류·위반 후보)</h3>
+                        <span class="chip">※ 후보이며 최종 판단이 아님</span>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="list" id="temBox"></div>
+                        <div class="list" id="typeBox"></div>
+                    </div>
+
+                    <div class="callout" id="classifyCallout">
+                        <b>주의</b>: 본 분류는 “전사 기반 키워드/확인 질문”으로 만든 데모 초안입니다. 실제 운영에서는 RAG로 규정/절차 근거를 인용하여 일관성을 강화합니다.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 4: Evidence / Similar -->
+            <section class="panel" id="panel-evidence" role="tabpanel" aria-label="근거/유사사례">
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h3>근거(규정/절차) · 유사 사례(데모)</h3>
+                        <span class="chip">RAG는 이 구간에서 ‘근거 연결’을 수행</span>
+                    </div>
+
+                    <div class="grid2">
+                        <div>
+                            <div class="sectionHeader" style="margin-top:2px;">
+                                <h3 style="font-size:13px;">근거 문서 링크(데모)</h3>
+                                <span class="chip">버전 표기 포함</span>
+                            </div>
+
+                            <div id="docLinks"></div>
+                            <div class="callout">
+                                <b>정책 포인트</b>: “근거 없는 결론 금지(No citation, no claim)”를 시스템 규칙으로 구현하면 주관성이 줄어듭니다.
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="sectionHeader" style="margin-top:2px;">
+                                <h3 style="font-size:13px;">유사 사례 비교(데모 2건)</h3>
+                                <span class="chip">형평성/일관성 강화</span>
+                            </div>
+
+                            <div class="list" id="similarList"></div>
+                            <div class="callout">
+                                <b>주의</b>: 유사사례는 참고자료입니다. 사건의 맥락 차이를 검토하고, 차이를 문서로 남기는 것이 핵심입니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit -->
+            <section class="submitCard">
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h3>제출 전 확인(보고자)</h3>
+                        <span class="chip">필수 3개</span>
+                    </div>
+
+                    <div class="checkRow">
+                        <input type="checkbox" id="chk1" />
+                        <label for="chk1"><b>사실관계 확인</b> — 본 초안의 확정 사실을 확인했습니다.</label>
+                    </div>
+                    <div class="checkRow">
+                        <input type="checkbox" id="chk2" />
+                        <label for="chk2"><b>민감정보 확인</b> — 개인정보/민감정보가 포함되지 않았음을 확인했습니다.</label>
+                    </div>
+                    <div class="checkRow">
+                        <input type="checkbox" id="chk3" />
+                        <label for="chk3"><b>AI 역할 이해</b> — AI 초안은 최종 판단이 아니며, 심의로 결정됨을 이해했습니다.</label>
+                    </div>
+
+                    <div class="footActions">
+                        <button class="btnPrimary" id="btnSubmit" type="button">✅ 제출(데모)</button>
+                        <button id="btnBackToReport" type="button">↩️ 추가 답변(보고하기)</button>
+                    </div>
+
+                    <div class="callout" id="submitWarn" style="display:none;">
+                        <b>제출 불가</b>: 필수 체크 3개를 모두 확인해 주세요.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="sectionHeader">
+                        <h3>심의 패킷(JSON) 요약</h3>
+                        <span class="chip" id="packetKeyChip">키: jc_demo_case_v1</span>
+                    </div>
+                    <div class="list" id="packetSummary"></div>
+                    <div class="footActions">
+                        <button class="btnGhost" id="btnCopyId" type="button">📌 사건 ID 복사</button>
+                        <button class="btnGhost" id="btnExport" type="button">⬇️ JSON 내보내기</button>
+                    </div>
+                    <div class="callout">
+                        <b>권장</b>: 실제 운영에서는 사건별로 JSON을 저장하고, 심의 결과를 다시 DB에 환류하여 유사사례 기반 일관성을 강화합니다.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+                <div>© 2026 공정문화 데모 · Page 3(초안 결과) 목업</div>
+                <div>데모 저장소: <code>localStorage["jc_demo_case_v1"]</code></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modalBack" id="modalBack" role="dialog" aria-modal="true" aria-label="모달">
+        <div class="modal">
+            <div class="modalHeader">
+                <b id="modalTitle">제목</b>
+                <button class="btnGhost" id="btnCloseModal" type="button">닫기</button>
+            </div>
+            <div class="modalBody" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <strong id="toastTitle">알림</strong>
+        <p id="toastMsg"></p>
+    </div>
+
+    <script>
+        // -----------------------------
+        // Toast
+        // -----------------------------
+        const toast = document.getElementById("toast");
+        const toastTitle = document.getElementById("toastTitle");
+        const toastMsg = document.getElementById("toastMsg");
+        function showToast(title, msg) {
+            toastTitle.textContent = title;
+            toastMsg.textContent = msg;
+            toast.style.display = "block";
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.style.display = "none", 2900);
+        }
+
+        // -----------------------------
+        // Modal
+        // -----------------------------
+        const modalBack = document.getElementById("modalBack");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+        document.getElementById("btnCloseModal").addEventListener("click", () => {
+            modalBack.style.display = "none";
+        });
+        modalBack.addEventListener("click", (e) => {
+            if (e.target === modalBack) modalBack.style.display = "none";
+        });
+        function openModal(title, body) {
+            modalTitle.textContent = title;
+            modalBody.textContent = body;
+            modalBack.style.display = "flex";
+        }
+
+        // -----------------------------
+        // Tabs
+        // -----------------------------
+        const tabBtns = document.querySelectorAll(".tabBtn");
+        const panels = {
+            facts: document.getElementById("panel-facts"),
+            unknown: document.getElementById("panel-unknown"),
+            classify: document.getElementById("panel-classify"),
+            evidence: document.getElementById("panel-evidence"),
+        };
+        tabBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                tabBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const tab = btn.getAttribute("data-tab");
+                Object.values(panels).forEach(p => p.classList.remove("active"));
+                panels[tab].classList.add("active");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        });
+
+        // -----------------------------
+        // Load packet
+        // -----------------------------
+        const KEY = "jc_demo_case_v1";
+        function safeJsonParse(s) {
+            try { return JSON.parse(s); } catch (_) { return null; }
+        }
+
+        function makeCaseId(meta) {
+            // 데모용: 날짜+난수
+            const d = new Date(meta.created_at || Date.now());
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const da = String(d.getDate()).padStart(2, "0");
+            const r = Math.floor(Math.random() * 9000) + 1000;
+            return `JC-${y}${m}${da}-${r}`;
+        }
+
+        function extractSignals(text) {
+            const t = (text || "");
+            const times = [...t.matchAll(/\b([01]?\d|2[0-3]):[0-5]\d\b/g)].map(x => x[0]);
+            const freqs = [...t.matchAll(/\b(1[01]\d\.\d{1,3}|12\d\.\d{1,3}|13[0-6]\d\.\d{1,3})\b/g)].map(x => x[0]);
+            const amb = ["대충", "아마", "그쯤", "정도", "같은", "비슷", "대략", "어느정도", "모르겠", "기억이"]
+                .filter(w => t.includes(w));
+            return { times, freqs, amb };
+        }
+
+        function buildDraft(packet) {
+            const meta = packet.meta || {};
+            const conf = packet.confirmations || {};
+            const transcript = (packet.input && packet.input.transcript_masked) ? packet.input.transcript_masked : "";
+
+            const signals = extractSignals(transcript);
+
+            const caseId = packet._case_id || makeCaseId(meta);
+            packet._case_id = caseId;
+
+            // Facts(확정): 확인 질문 기반
+            const facts = [
+                { title: "발생 시각", text: conf.event_time ? conf.event_time : "미상", source: "출처: 보고자 확인 질문(확정)" },
+                { title: "운항단계", text: conf.phase ? conf.phase : "미상", source: "출처: 보고자 확인 질문(확정)" },
+                { title: "절차/규정 인지", text: conf.rule_awareness ? conf.rule_awareness : "미상", source: "출처: 보고자 확인 질문(확정)" },
+            ];
+            if (meta.location_tag) facts.push({ title: "장소/공항", text: meta.location_tag, source: "출처: 보고자 입력(확정)" });
+            if (meta.case_tag) facts.push({ title: "사건 태그", text: meta.case_tag, source: "출처: 보고자 입력(확정)" });
+            if (conf.recent_training) facts.push({ title: "최근 교육/브리핑", text: conf.recent_training, source: "출처: 보고자 확인 질문(확정/선택)" });
+
+            // Unknowns(불확실): 규칙 기반(데모)
+            const unknowns = [];
+            if (signals.amb.length) {
+                unknowns.push({
+                    title: "모호 표현 포함",
+                    text: `전사에 모호 표현(${signals.amb.join(", ")})이 포함되어 사실 확정이 필요합니다.`,
+                    need: "구체적 수치/시각/절차명으로 재확인(추가 질문)"
+                });
+            }
+            // 주파수 언급은 있는데 확인 질문이 없음 → 불확실로 (데모 기준)
+            if (signals.freqs.length) {
+                unknowns.push({
+                    title: "주파수(통신) 관련 확인 필요",
+                    text: `전사에서 주파수 후보(${[...new Set(signals.freqs)].slice(0, 3).join(", ")})가 탐지되었습니다.`,
+                    need: "변경 전/후 주파수, 변경 시각, 승인/지시 여부(ATC 기록 포함) 확인"
+                });
+            }
+            // 시간 패턴이 전사에 없는데 확인 질문만 있음(혹은 반대) → 일관성 점검
+            if (!signals.times.length && conf.event_time) {
+                unknowns.push({
+                    title: "전사 원문에서 시각 근거 부족",
+                    text: `확정 시각은 ${conf.event_time}이나 전사 원문에서 시간 패턴이 탐지되지 않습니다.`,
+                    need: "보고자 재진술 또는 로그/기록으로 시각 근거 확보"
+                });
+            }
+            if (transcript.length < 40) {
+                unknowns.push({
+                    title: "전사 내용이 짧음",
+                    text: "사건 맥락(직전 상황/조치/결과)이 충분히 포함되지 않았을 수 있습니다.",
+                    need: "타임라인(직전→이상징후→조치→결과)을 30초 추가 설명"
+                });
+            }
+            if (unknowns.length === 0) {
+                unknowns.push({
+                    title: "추가 확인 항목 없음(데모 기준)",
+                    text: "현재 입력 범위 내에서는 큰 불확실 항목이 자동 탐지되지 않았습니다.",
+                    need: "필요 시 추가 자료(로그/기록) 첨부"
+                });
+            }
+
+            // Classification (데모용 규칙 기반)
+            // TEM: 키워드 기반 매우 단순
+            const threat = [];
+            const error = [];
+            const undesired = [];
+            const mitigation = [];
+
+            const s = transcript;
+            if (/기상|시정|난기류|강풍|비|안개/.test(s)) threat.push("기상/시정 관련 위협(추정)");
+            if (/업무부하|바빴|급했|시간압박|서둘/.test(s)) threat.push("시간 압박/업무부하(추정)");
+            if (/주파수|교신|통신/.test(s)) threat.push("통신 환경/주파수 전환(맥락)");
+
+            if (/실수|잘못|헷갈|착각/.test(s)) error.push("인적 오류(실수/착오) 가능성");
+            if (/놓쳤|깜빡|망각/.test(s)) error.push("인적 오류(망각) 가능성");
+            if (/절차|규정|매뉴얼/.test(s) && (conf.rule_awareness === "예")) error.push("절차는 인지하나 수행 과정에서 오류 가능성");
+
+            if (/충돌|근접|활주로|침범|이탈/.test(s)) undesired.push("안전 여유 감소/운항 안전상 불안전 상태 가능성");
+            if (/경고|알람|경보/.test(s)) undesired.push("시스템 경고 발생(추정)");
+
+            if (/중단|회항|복행|정지|재확인|확인/.test(s)) mitigation.push("회복/완화 조치 수행 언급");
+            if (conf.rule_awareness === "예") mitigation.push("절차 인지(기준점 확보) — 적절한 회복 가능성");
+            if (mitigation.length === 0) mitigation.push("완화 조치 언급이 부족함(추가 확인 필요)");
+
+            // Error/Violation 후보(데모)
+            let typeCandidate = "오류(Error) 후보";
+            let typeDetail = "의도 없는 인적 오류 가능성(데모 추정)";
+            if (conf.rule_awareness === "예" && /규정을 알았|알고 있었|알면서/.test(s)) {
+                typeCandidate = "위반(Violation) 후보";
+                typeDetail = "인지 상태에서의 비준수 가능성(상황/관행 여부 추가 확인 필요)";
+            }
+            if (conf.rule_awareness === "아니오") {
+                typeCandidate = "오류(Error) 후보";
+                typeDetail = "절차 지식 부족/오해 가능성(교육/절차 전달 체계 점검 필요)";
+            }
+
+            // 근거 문장 1~2줄(전사 일부)
+            const snippet = transcript.length > 180 ? transcript.slice(0, 180) + "…" : transcript;
+
+            // Evidence docs (demo)
+            const docs = [
+                {
+                    title: "운항 절차서(FOM/OM) §2.3 통신·주파수 전환",
+                    version: "v2025.12",
+                    body:
+                        `[요약(데모)]
+- 주파수 전환 시점/승인/확인 절차를 표준화
+- 주파수 변경 후 교신 확인 및 콜사인/호출 규칙 준수
+- 숫자/주파수 오류 예방을 위한 재확인 구문 사용
+
+[적용 포인트]
+- 전사에 주파수 후보가 존재할 경우, 변경 전/후 주파수와 시각을 확정해야 함.`
+                },
+                {
+                    title: "공정문화 판단 질문 세트 v1 (인지/대안/반복성)",
+                    version: "v2026.01",
+                    body:
+                        `[요약(데모)]
+- 절차/규정 인지 여부(교육·브리핑 포함)
+- 당시 절차 준수 가능성(시간/자원/도구)
+- 대안 존재 여부
+- 반복/관행 여부 및 감독/관리 신호
+
+[적용 포인트]
+- ‘인지’는 확인되었으나, 준수 가능성/대안/반복성 질문이 추가로 필요할 수 있음.`
+                },
+                {
+                    title: "TEM 적용 요약 가이드(Threat–Error–Undesired State–Mitigation)",
+                    version: "v2025.10",
+                    body:
+                        `[요약(데모)]
+- 사건을 위협/오류/불안전 상태/완화조치로 재구성
+- 결과 중심(사후편향) 대신 ‘당시 맥락’ 중심으로 분석
+
+[적용 포인트]
+- 전사에 기상/업무부하/통신 등의 맥락 단서가 있으면 Threat로 분류하여 누락을 방지.`
+                }
+            ];
+
+            // Similar cases (demo)
+            const similar = [
+                {
+                    sim: 0.82,
+                    title: "유사사례 A: 지상활주 중 주파수 전환 지연",
+                    summary: "지상활주 중 관제 주파수 전환이 지연되어 교신 공백이 발생.",
+                    same: "운항단계(지상활주) 및 통신 이슈",
+                    diff: "해당 사례는 ATC 기록으로 시각/지시가 확정됨",
+                    action: "주파수 전환 체크(콜아웃) 표준화 + 교육 강화"
+                },
+                {
+                    sim: 0.76,
+                    title: "유사사례 B: 절차 인지 부족으로 체크 누락",
+                    summary: "신규 인력이 절차를 충분히 이해하지 못해 체크 항목을 누락.",
+                    same: "절차 관련 확인(인지/교육)",
+                    diff: "운항단계가 ‘준비’ 단계였음",
+                    action: "절차 전달 방식 개선 + 퀵레퍼런스 카드 도입"
+                }
+            ];
+
+            // Summary 5 lines
+            const summary = [];
+            const phase = conf.phase || "미상";
+            const loc = meta.location_tag ? meta.location_tag : "미상";
+            const tag = meta.case_tag ? meta.case_tag : "미상";
+            summary.push(`사건 개요: ${tag} 관련 보고(데모 초안).`);
+            summary.push(`발생 시각/장소/단계: ${conf.event_time || "미상"} · ${loc} · ${phase}.`);
+            summary.push(`핵심 전사 요약: ${snippet || "전사 내용 없음"}`);
+            summary.push(`불확실 항목: ${unknowns.length}건(추가 확인 필요).`);
+            summary.push(`분류 후보: ${typeCandidate} — ${typeDetail}.`);
+
+            return { caseId, facts, unknowns, summary, tem: { threat, error, undesired, mitigation }, typeCandidate, typeDetail, snippet, docs, similar };
+        }
+
+        // -----------------------------
+        // Render
+        // -----------------------------
+        const summaryList = document.getElementById("summaryList");
+        const metaList = document.getElementById("metaList");
+        const factsList = document.getElementById("factsList");
+        const unknownList = document.getElementById("unknownList");
+        const factsCountChip = document.getElementById("factsCountChip");
+        const unknownCountChip = document.getElementById("unknownCountChip");
+        const caseIdChip = document.getElementById("caseIdChip");
+        const createdAtChip = document.getElementById("createdAtChip");
+        const packetSummary = document.getElementById("packetSummary");
+        const docLinks = document.getElementById("docLinks");
+        const similarList = document.getElementById("similarList");
+        const temBox = document.getElementById("temBox");
+        const typeBox = document.getElementById("typeBox");
+
+        function renderList(container, items, mode) {
+            container.innerHTML = "";
+            items.forEach(it => {
+                const div = document.createElement("div");
+                div.className = "item";
+                const dot = document.createElement("div");
+                dot.className = "dot" + (mode === "unknown" ? " warn" : "");
+                div.appendChild(dot);
+
+                const body = document.createElement("div");
+                const title = document.createElement("b");
+                title.textContent = it.title || "항목";
+                const p = document.createElement("p");
+                p.textContent = it.text || "";
+                body.appendChild(title);
+                body.appendChild(p);
+
+                if (it.need) {
+                    const s = document.createElement("small");
+                    s.textContent = "추가 확인: " + it.need;
+                    body.appendChild(document.createElement("br"));
+                    body.appendChild(s);
+                }
+                if (it.source) {
+                    const s2 = document.createElement("small");
+                    s2.textContent = it.source;
+                    body.appendChild(document.createElement("br"));
+                    body.appendChild(s2);
+                }
+                div.appendChild(body);
+                container.appendChild(div);
+            });
+        }
+
+        function render() {
+            const packetStr = localStorage.getItem(KEY);
+            let packet = safeJsonParse(packetStr);
+
+            if (!packet) {
+                summaryList.innerHTML = "<li>저장된 데이터가 없습니다. 상단의 ‘데모 데이터 생성’을 누르거나, 보고하기(report.html)에서 데이터를 생성해 주세요.</li>";
+                document.getElementById("caseIdChip").textContent = "사건 ID: -";
+                createdAtChip.textContent = "생성일: -";
+                factsList.innerHTML = "<div class='item'><div class='dot warn'></div><div><b>데이터 없음</b><p>report.html에서 심의 패킷(JSON)을 저장한 뒤 이동해 주세요.</p></div></div>";
+                unknownList.innerHTML = factsList.innerHTML;
+                packetSummary.innerHTML = "<div class='item'><div class='dot warn'></div><div><b>localStorage 데이터 없음</b><p>키: jc_demo_case_v1</p></div></div>";
+                return;
+            }
+
+            const draft = buildDraft(packet);
+
+            // chips
+            caseIdChip.textContent = "사건 ID: " + draft.caseId;
+            document.getElementById("caseIdChip").dataset.caseId = draft.caseId;
+            const createdAt = packet.meta && packet.meta.created_at ? new Date(packet.meta.created_at) : new Date();
+            createdAtChip.textContent = "생성일: " + createdAt.toLocaleString();
+
+            // summary 5 lines
+            summaryList.innerHTML = "";
+            draft.summary.forEach(line => {
+                const li = document.createElement("li");
+                li.textContent = line;
+                summaryList.appendChild(li);
+            });
+
+            // meta list
+            const meta = packet.meta || {};
+            const conf = packet.confirmations || {};
+            metaList.innerHTML = `
+      <li>역할: ${meta.role || "-"}</li>
+      <li>사건 태그: ${meta.case_tag || "-"}</li>
+      <li>장소/공항: ${meta.location_tag || "-"}</li>
+      <li>운항단계: ${conf.phase || "-"}</li>
+      <li>절차 인지 여부: ${conf.rule_awareness || "-"} ${conf.recent_training ? "(교육: " + conf.recent_training + ")" : ""}</li>
+    `;
+
+            // facts
+            factsCountChip.textContent = draft.facts.length + "건";
+            renderList(factsList, draft.facts, "facts");
+
+            // unknowns
+            unknownCountChip.textContent = draft.unknowns.length + "건";
+            renderList(unknownList, draft.unknowns, "unknown");
+
+            // classification: TEM
+            const tem = draft.tem;
+            temBox.innerHTML = `
+      <div class="sectionHeader"><h3 style="font-size:13px;">TEM 초안 요약</h3><span class="chip">데모</span></div>
+      <div class="item"><div class="dot"></div><div><b>Threat(위협)</b><p>${tem.threat.length ? tem.threat.join(" · ") : "탐지된 위협 단서가 부족함(추가 확인 필요)"}</p></div></div>
+      <div class="item"><div class="dot"></div><div><b>Error(오류)</b><p>${tem.error.length ? tem.error.join(" · ") : "탐지된 오류 단서가 부족함(추가 확인 필요)"}</p></div></div>
+      <div class="item"><div class="dot"></div><div><b>Undesired State(불안전 상태)</b><p>${tem.undesired.length ? tem.undesired.join(" · ") : "불안전 상태 단서가 부족함(추가 확인 필요)"}</p></div></div>
+      <div class="item"><div class="dot"></div><div><b>Mitigation(완화/회복)</b><p>${tem.mitigation.length ? tem.mitigation.join(" · ") : "완화 조치 단서가 부족함(추가 확인 필요)"}</p></div></div>
+    `;
+
+            typeBox.innerHTML = `
+      <div class="sectionHeader"><h3 style="font-size:13px;">오류/위반 유형 후보</h3><span class="chip">후보</span></div>
+      <div class="item"><div class="dot"></div><div><b>${draft.typeCandidate}</b><p>${draft.typeDetail}</p><small>근거(전사 일부): ${draft.snippet || "-"}</small></div></div>
+      <div class="item"><div class="dot warn"></div><div><b>추가 확인 질문(자동)</b><p>① 절차대로 수행 가능했는가(시간/자원/도구)? ② 대안은 무엇이었나? ③ 반복/관행 여부는?</p><small>※ 실제 운영에서는 RAG가 해당 질문을 문서 기반으로 생성</small></div></div>
+    `;
+
+            // evidence docs
+            docLinks.innerHTML = "";
+            draft.docs.forEach((d, idx) => {
+                const el = document.createElement("div");
+                el.className = "docLink";
+                el.innerHTML = `
+        <div>
+          <b>${d.title}</b><br/>
+          <span>버전: ${d.version}</span>
+        </div>
+        <button class="btnGhost" type="button">미리보기</button>
+      `;
+                el.querySelector("button").addEventListener("click", () => {
+                    openModal(d.title + " (" + d.version + ")", d.body);
+                });
+                docLinks.appendChild(el);
+            });
+
+            // similar cases
+            similarList.innerHTML = "";
+            draft.similar.forEach(sc => {
+                const div = document.createElement("div");
+                div.className = "item";
+                const dot = document.createElement("div");
+                dot.className = "dot";
+                div.appendChild(dot);
+
+                const body = document.createElement("div");
+                body.innerHTML = `
+        <b>${sc.title} (유사도 ${sc.sim})</b>
+        <p>${sc.summary}</p>
+        <small>동일점: ${sc.same}</small><br/>
+        <small>차이점: ${sc.diff}</small><br/>
+        <small>개선조치: ${sc.action}</small>
+      `;
+                div.appendChild(body);
+                similarList.appendChild(div);
+            });
+
+            // packet summary
+            packetSummary.innerHTML = "";
+            const ps = [
+                { title: "전사 텍스트 길이", text: (packet.quality && packet.quality.transcript_length) ? String(packet.quality.transcript_length) : "-", source: "자동 산출" },
+                { title: "확정 시각", text: conf.event_time || "-", source: "확인 질문" },
+                { title: "운항단계", text: conf.phase || "-", source: "확인 질문" },
+                { title: "인지 여부", text: conf.rule_awareness || "-", source: "확인 질문" },
+            ];
+            renderList(packetSummary, ps, "facts");
+
+            // store back updated packet with caseId
+            try {
+                localStorage.setItem(KEY, JSON.stringify(packet, null, 2));
+            } catch (_) { }
+        }
+
+        render();
+
+        // -----------------------------
+        // Buttons
+        // -----------------------------
+        document.getElementById("btnPrinciples").addEventListener("click", () => {
+            showToast("원칙", "AI는 초안(후보)을 작성합니다. 처분/비처벌 판단은 인간 심의기구가 수행합니다.");
+        });
+
+        document.querySelectorAll("[data-nav]").forEach(a => {
+            a.addEventListener("click", (e) => {
+                e.preventDefault();
+                showToast("데모 안내", "해당 페이지는 다음 단계에서 구현합니다.");
+            });
+        });
+
+        document.getElementById("btnBackToReport").addEventListener("click", () => {
+            window.location.href = "report.html";
+        });
+
+        document.getElementById("btnShowJSON").addEventListener("click", () => {
+            const packetStr = localStorage.getItem(KEY);
+            if (!packetStr) {
+                showToast("JSON 없음", "저장된 패킷이 없습니다.");
+                return;
+            }
+            openModal("심의 패킷(JSON) · " + KEY, packetStr);
+        });
+
+        document.getElementById("btnPrint").addEventListener("click", () => {
+            showToast("PDF(인쇄)", "브라우저 인쇄 기능으로 PDF 저장이 가능합니다.");
+            window.print();
+        });
+
+        document.getElementById("btnReset").addEventListener("click", () => {
+            const ok = confirm("저장된 데모 데이터(jc_demo_case_v1)를 삭제하시겠습니까?");
+            if (!ok) return;
+            localStorage.removeItem(KEY);
+            showToast("삭제", "저장 데이터가 삭제되었습니다.");
+            setTimeout(() => location.reload(), 600);
+        });
+
+        document.getElementById("btnCopyId").addEventListener("click", async () => {
+            const id = (document.getElementById("caseIdChip").dataset.caseId || "").trim();
+            if (!id) {
+                showToast("복사 실패", "사건 ID가 없습니다.");
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(id);
+                showToast("복사 완료", "사건 ID가 클립보드에 복사되었습니다.");
+            } catch (e) {
+                showToast("복사 실패", "클립보드 접근이 제한되었습니다.");
+            }
+        });
+
+        document.getElementById("btnExport").addEventListener("click", () => {
+            const packetStr = localStorage.getItem(KEY);
+            if (!packetStr) {
+                showToast("내보내기 실패", "저장된 패킷이 없습니다.");
+                return;
+            }
+            const blob = new Blob([packetStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "jc_demo_case_v1.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast("내보내기", "JSON 파일이 다운로드되었습니다.");
+        });
+
+        document.getElementById("btnSubmit").addEventListener("click", () => {
+            const c1 = document.getElementById("chk1").checked;
+            const c2 = document.getElementById("chk2").checked;
+            const c3 = document.getElementById("chk3").checked;
+            const warn = document.getElementById("submitWarn");
+
+            if (!(c1 && c2 && c3)) {
+                warn.style.display = "block";
+                showToast("제출 불가", "필수 체크 3개를 모두 확인해 주세요.");
+                return;
+            }
+            warn.style.display = "none";
+
+            // 데모 제출 처리: 상태 플래그 저장
+            const packetStr = localStorage.getItem(KEY);
+            const packet = packetStr ? safeJsonParse(packetStr) : null;
+            if (packet) {
+                packet.submission = {
+                    submitted_at: new Date().toISOString(),
+                    confirm: { facts: true, sensitive: true, ai_role: true },
+                    status: "SUBMITTED_DEMO"
+                };
+                try { localStorage.setItem(KEY, JSON.stringify(packet, null, 2)); } catch (_) { }
+            }
+            showToast("제출 완료(데모)", "접수되었습니다. 제출 완료 화면으로 이동합니다.");
+
+            // 0.8초 후 제출완료 페이지로 이동
+            setTimeout(() => {
+                window.location.href = "submitted.html";
+            }, 800);
+        });
+
+        // Demo data generator
+        document.getElementById("btnLoadDemo").addEventListener("click", () => {
+            const demo = {
+                schema: "JC_DEMO_CASE_V1",
+                meta: {
+                    created_at: new Date().toISOString(),
+                    role: "reporter",
+                    case_tag: "주파수 전환/교신 이슈",
+                    location_tag: "RKSI"
+                },
+                input: {
+                    transcript_masked:
+                        "15:32에 RKSI 지상활주 중, 주파수 전환을 하려다가 아마 119.75로 바꾸는 과정에서 확인 콜이 늦었습니다. " +
+                        "대충 그쯤에 교신 공백이 있었고, 이후 재확인 후 정상 교신을 했습니다. " +
+                        "절차는 알고 있었는데 당시 시간이 급했고 업무부하가 높았습니다."
+                },
+                confirmations: {
+                    event_time: "15:32",
+                    phase: "지상활주",
+                    rule_awareness: "예",
+                    recent_training: "최근 90일 이내"
+                },
+                quality: {
+                    has_time_in_transcript: true,
+                    transcript_length: 0
+                }
+            };
+            demo.quality.transcript_length = demo.input.transcript_masked.length;
+            localStorage.setItem(KEY, JSON.stringify(demo, null, 2));
+            showToast("데모 생성", "데모 데이터가 저장되었습니다. 페이지를 갱신합니다.");
+            setTimeout(() => location.reload(), 600);
+        });
+
+        // -----------------------------
+        // Prevent printing UI noise a bit
+        // -----------------------------
+        // (Optional) you can add @media print rules if needed later.
+    </script>
+</body>
+
+</html>
